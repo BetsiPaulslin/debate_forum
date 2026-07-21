@@ -1,0 +1,18 @@
+<% last_submitted_at = @debate.final_votes.order(updated_at: :desc).first%>
+<div id="submittedVoteStickyBar" class="sticky-bottom-bar visible">
+    <div class="flex items-center gap-4 text-sm flex-1 min-w-0">
+        <span class="text-green-400 font-medium">✓</span>
+        <span class="text-secondary whitespace-nowrap">Votes Submitted</span>
+        <span class="block mt-1 text-xs text-muted">
+          Last submitted:
+          <span id="lastSubmittedTime">
+            <%= last_submitted_at.updated_at&.strftime("%A at %-l:%M %p") || "Just now" %>
+          </span>
+        </span>
+        <div class="mini-progress hidden md:block">
+            <div id="stickyMiniProgress" class="mini-fill" style="width: 100%"></div>
+        </div>
+    </div>
+    <!-- No button in submitted state (button appears only when pending changes exist) -->
+    <div id="stickyActions"></div>
+</div>

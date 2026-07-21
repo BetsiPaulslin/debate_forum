@@ -1,0 +1,14 @@
+<%= turbo_frame_tag "tab-content" do %>
+  <% case @tab %>
+    <% when "overview" %>
+      <%= render "admin/dashboard/overview_tab", active_tab: @tab %>
+    <% when "users" %>
+      <%= render "admin/dashboard/users_tab", active_tab: @tab %>
+    <% when "moderation" %>
+      <%= render "admin/dashboard/moderation_tab", active_tab: @tab %>
+    <% when "debates" %>
+      <%= render "admin/dashboard/debates_tab", active_tab: @tab %>
+    <% else %>
+      <%= render "admin/dashboard/overview_tab", active_tab: @tab %>
+    <% end %>
+<% end %>

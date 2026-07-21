@@ -1,0 +1,42 @@
+<section class="pt-8 border-t border-border">
+  <h3 class="text-lg font-semibold text-primary mb-4">Submit an Argument</h3>
+
+  <%= form_with model: [@debate, Claim.new], method: :post, id: "claimForm", class: "space-y-4" do |f| %>
+    <div>
+      <%= f.label :title, "Claim Title",
+          class: "block text-xs font-medium text-secondary mb-2 uppercase tracking-wide" %>
+
+      <%= f.text_field :title,
+          placeholder: "Summarize your argument in one sentence...",
+          required: true,
+          class: "w-full bg-surface border border-border rounded-md px-4 py-3 text-primary placeholder-muted/50 focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-premium text-sm" %>
+    </div>
+
+    <div>
+      <%= f.label :stance, "Stance",
+          class: "block text-xs font-medium text-secondary mb-2 uppercase tracking-wide" %>
+
+      <%= f.select :stance,
+        [["Supporting (Pro)", "pro"], ["Opposing (Con)", "con"]],
+        { prompt: "Choose your stance" },
+        required: true,
+        class: "w-full bg-surface border border-border rounded-md px-4 py-3 text-primary focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-premium text-sm appearance-none" %>
+    </div>
+
+    <div>
+      <%= f.label :body, "Elaboration",
+          class: "block text-xs font-medium text-secondary mb-2 uppercase tracking-wide" %>
+
+      <%= f.text_area :body,
+          rows: 4,
+          placeholder: "Provide evidence, reasoning, or context...",
+          required: true,
+          class: "w-full bg-surface border border-border rounded-md px-4 py-3 text-primary placeholder-muted/50 focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-premium text-sm resize-y" %>
+    </div>
+
+    <div class="flex justify-end">
+      <%= f.submit "Publish Claim",
+          class: "bg-gold hover:bg-gold-light text-black font-semibold py-2 px-6 rounded-md transition-premium shadow-sm text-sm cursor-pointer" %>
+    </div>
+  <% end %>
+</section>

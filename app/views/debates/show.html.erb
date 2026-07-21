@@ -1,0 +1,12 @@
+<% case @debate.phase %>
+<% when "upcoming" %>
+  <%= render "debates/show/partials/upcoming" %>
+<% when "discussion" %>
+  <%= render "debates/show/partials/discussion" %>
+<% when "voting" %>
+  <%= render "debates/show/partials/voting" %>
+<% when "verdict" %>
+  <%= render "debates/show/partials/verdict" %>
+<% when "archived" %>
+  <%= render "debates/show/partials/archived" %>
+<% end %>

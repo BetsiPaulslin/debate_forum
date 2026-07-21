@@ -1,0 +1,43 @@
+<div data-controller="interest-tags">
+  <label class="form-label">Discussion Tags</label>
+
+  <!-- Selected tags -->
+  <div
+    class="flex flex-wrap gap-2 mb-3"
+    data-interest-tags-target="tagContainer">
+  </div>
+
+  <!-- Search -->
+  <div class="relative">
+    <%= text_field_tag nil,
+          nil,
+          class: "form-input",
+          placeholder: "Search tags...",
+          autocomplete: "off",
+          data: {
+            interest_tags_target: "search",
+            action: "input->interest-tags#filter keydown->interest-tags#keydown"
+          } %>
+
+    <div
+      class="autocomplete-list hidden"
+      data-interest-tags-target="results">
+    </div>
+  </div>
+
+  <!-- Hidden fields -->
+  <div data-interest-tags-target="hiddenFields">
+    <% @debate.tags.each do |tag| %>
+      <%= hidden_field_tag "debate[tag_ids][]", tag.id %>
+    <% end %>
+  </div>
+
+  <!-- Available tags -->
+  <%= hidden_field_tag :available_tags,
+        @tags.map { |tag| { id: tag.id, name: tag.name } }.to_json,
+        data: { interest_tags_target: "tags" } %>
+
+  <p class="form-hint">
+    Search and select discussion tags.
+  </p>
+</div>

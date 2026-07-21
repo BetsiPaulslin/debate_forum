@@ -1,0 +1,70 @@
+<%# app/views/admin/dashboard/index.html.erb %>
+<div class="space-y-1 mb-6">
+  <h1 class="text-2xl font-bold text-primary">Administration</h1>
+  <p class="text-secondary text-sm">Manage debates, moderate discussions, and oversee platform activity.</p>
+</div>
+
+<%# Tab Navigation with admin_tabs controller %>
+<div class="border-b border-border mb-6 flex gap-1 overflow-x-auto" 
+     data-controller="admin-tabs">
+  
+  <%= link_to admin_dashboard_tab_path(tab: "overview"), 
+      class: "tab-btn active", 
+      data: { 
+        admin_tabs_target: "tab", 
+        tab: "overview",
+        action: "click->admin-tabs#switch",
+        turbo_frame: "tab-content"
+      } do %>
+    Overview
+  <% end %>
+  
+  <%= link_to admin_dashboard_tab_path(tab: "debates"), 
+      class: "tab-btn", 
+      data: { 
+        admin_tabs_target: "tab", 
+        tab: "debates",
+        action: "click->admin-tabs#switch",
+        turbo_frame: "tab-content"
+      } do %>
+    Debates
+  <% end %>
+  
+  <%= link_to admin_dashboard_tab_path(tab: "moderation"), 
+      class: "tab-btn", 
+      data: { 
+        admin_tabs_target: "tab", 
+        tab: "moderation",
+        action: "click->admin-tabs#switch",
+        turbo_frame: "tab-content"
+      } do %>
+    Moderation
+  <% end %>
+  
+  <%= link_to admin_dashboard_tab_path(tab: "users"), 
+      class: "tab-btn", 
+      data: { 
+        admin_tabs_target: "tab", 
+        tab: "users",
+        action: "click->admin-tabs#switch",
+        turbo_frame: "tab-content"
+      } do %>
+    Users
+  <% end %>
+</div>
+
+<%# Turbo Frame for lazy loading %>
+<%= turbo_frame_tag "tab-content", 
+    src: admin_dashboard_tab_path(tab: params[:tab] || "overview"),
+    loading: :lazy do %>
+  
+  <div class="space-y-6 animate-pulse">
+    <div class="bg-surface border border-border rounded-lg p-6">
+      <div class="h-4 bg-gray-700 rounded w-1/4 mb-4"></div>
+      <div class="space-y-3">
+        <div class="h-3 bg-gray-700 rounded w-3/4"></div>
+        <div class="h-3 bg-gray-700 rounded w-1/2"></div>
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,22 @@
+<main class="flex-grow w-full max-w-[1150px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+  <!-- Content Column -->
+  <section class="lg:col-span-8 space-y-7">
+    <header class="space-y-4">
+      <!-- debate header -->
+      <%= render "debates/show/partials/phase_header" %>
+
+      <!-- Compact metadata row -->
+      <%= render "debates/show/partials/meta_row" %>
+
+      <!-- Lifecycle Tracker -->
+      <%= render "debates/show/partials/lifecycle_tracker" %>
+    </header>
+    <%= render "debates/show/partials/discussion_list" %>
+    <!-- Submit Claim Form -->
+    <%= render "claims/form" %>
+  </section>
+  <!-- Sidebar Column -->
+  <aside class="lg:col-span-4 space-y-8">
+    <%= render "shared/live_activity" %>
+  </aside>
+</main>

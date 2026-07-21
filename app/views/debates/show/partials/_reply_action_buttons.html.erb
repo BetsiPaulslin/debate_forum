@@ -1,0 +1,28 @@
+<div id="<%= dom_id(item, 'replies-action') %>" 
+  class="flex items-center gap-2 pt-1 flex-wrap">
+  <!-- Reply Toggle Button -->
+  <% if item.reply_count > 0 %>
+    <button data-action="click->reply#toggleReplies"
+            data-reply-target="button"
+            class="text-xs font-medium text-muted hover:text-accent transition-colors flex items-center gap-1 cursor-pointer">
+      <%= heroicon "chat-bubble-bottom-center-text", variant: :outline, options: { class: "h-4 w-4" } %>
+      <span data-reply-target="count">
+        <%= pluralize(item.reply_count, "Reply") %>
+      </span>
+    </button>
+  <% end %>
+
+  <!-- Separator -->
+  <% if item.reply_count > 0 && @debate.discussion? %>
+    <span class="text-muted text-[11px]">•</span>
+  <% end %>
+
+  <!-- Reply Button -->
+  <% if @debate.discussion? %>
+    <button data-action="click->reply#showReplyForm"
+            class="text-xs font-medium text-muted hover:text-accent transition-colors flex items-center gap-1 cursor-pointer">
+      <%= heroicon "arrow-uturn-left", variant: :outline, options: { class: "h-4 w-4" } %>
+      Reply
+    </button>
+  <% end %>
+</div>

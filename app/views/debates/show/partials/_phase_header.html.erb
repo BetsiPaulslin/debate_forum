@@ -1,0 +1,17 @@
+<div class="space-y-1.5">
+  <div class="flex items-center gap-3 text-xs text-muted uppercase tracking-wider">
+    <span>
+      <%= @debate.phase == "upcoming" ? "Upcoming Debate" : "Debate" %>
+    </span>
+
+    <span class="w-px h-3.5 bg-border"></span>
+  </div>
+
+  <h1 class="text-3xl md:text-4xl font-bold text-primary leading-tight">
+    <%= @debate.title %>
+  </h1>
+
+  <p class="text-secondary text-base leading-relaxed max-w-2xl">
+    <%= @debate.description %>
+  </p>
+</div>

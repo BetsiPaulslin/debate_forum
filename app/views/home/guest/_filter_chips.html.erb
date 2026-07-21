@@ -1,0 +1,16 @@
+<div class="flex flex-wrap justify-center gap-2 mb-8">
+    <span class="filter-chip bg-gold/10 text-gold border-gold/20">🔥 Trending</span>
+    <div class="filter-group-inline">
+      <% @categories.each do |category| %>
+        <%# active = selected_category == category.id.to_s %>
+        <% active = false %>
+        <%= link_to debates_path(category: category.id), 
+                    class: "filter-chip #{'active' if active}" do %>
+          <%= category.name %>
+          <% if active %>
+            <span class="remove">×</span>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>

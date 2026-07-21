@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./components.css";
+@import "./utilities.css";
+@import "./users.css";
+@import "./admin.css";
+@import "./debate.css";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg: #0F0F10;
+  --color-surface: #171717;
+  --color-surfaceAlt: #1F1F20;
+  --color-surfaceHover: rgba(255, 255, 255, 0.01);
+  --color-accent: #D4A017;
+  --color-accentHover: #E7B93A;
+  --color-border: rgba(255,255,255,0.06);
+  --color-borderHover: rgba(255, 255, 255, 0.08);
+  --color-primary: #F5F5F5;
+  --color-secondary: #B6B6B6;
+  --color-muted: #777777;
+  --color-danger: #CF6679;
+  --color-dangerBg: rgba(207, 102, 121, 0.06);
+  --color-dangerBgHover: rgba(207, 102, 121, 0.12);
+  --color-dangerBorder: rgba(207, 102, 121, 0.08);
+  /* Colors */
+  
+  --color-gold: #D4A017;
+  --color-gold-light: #E7B93A;
+  --color-gold-dark: #9E7B11;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+    min-height: 100vh;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

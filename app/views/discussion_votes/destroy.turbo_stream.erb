@@ -1,0 +1,3 @@
+<%= turbo_stream.replace dom_id(@claim, :discussion_vote) do %>
+  <%= render "debates/show/partials/discussion_vote_buttons", claim: @claim, discussion_vote: nil %>
+<% end %>

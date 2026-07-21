@@ -1,0 +1,21 @@
+<% last_submitted_at = @debate.final_votes.order(updated_at: :desc).first%>
+<div class="success-banner border border-border rounded-lg p-5 flex items-start gap-4">
+  <div class="text-green-400 text-sm font-medium">✓</div>
+
+  <div>
+    <div class="text-sm font-semibold text-primary">
+      Votes submitted successfully
+    </div>
+
+    <div class="text-secondary text-sm leading-relaxed">
+      You may continue reviewing arguments. Ratings can be modified until voting ends.
+
+      <span class="block mt-1 text-xs text-muted">
+        Last submitted:
+        <span id="lastSubmittedTime">
+          <%= last_submitted_at.updated_at&.strftime("%A at %-l:%M %p") || "Just now" %>
+        </span>
+      </span>
+    </div>
+  </div>
+</div>

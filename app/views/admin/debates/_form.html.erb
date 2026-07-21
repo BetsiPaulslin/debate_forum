@@ -1,0 +1,72 @@
+<%= form_with model: [:admin, debate], class: "grid grid-cols-1 md:grid-cols-2 gap-4" do |f| %>
+  <div class="md:col-span-2">
+    <%= f.label :title, "Debate Title", class: "form-label" %>
+    <%= f.text_field :title, placeholder: "e.g., The Future of AI in Software Engineering", class: "form-input", required: true %>
+  </div>
+
+  <div class="md:col-span-2">
+    <%= f.label :description, "Description", class: "form-label" %>
+    <%= f.text_area :description, rows: 2, placeholder: "Describe the debate topic and context...", class: "form-input resize-y", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :category_id, "Category", class: "form-label" %>
+    <%= f.collection_select :category_id, @categories, :id, :name, { prompt: "Select Category" }, class: "w-full bg-surface border border-border rounded-md px-4 py-3 text-primary focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-premium text-sm appearance-none", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :tags, "Tags", class: "form-label" %>
+    
+    <div class="tag-input-wrapper" data-controller="tag-input">
+      <!-- Tag List -->
+      <div class="tag-list mb-2" data-tag-input-target="tagList"></div>
+      
+      <!-- Hidden Field for Form Submission -->
+      <%= f.hidden_field :tags, value: debate.tags.join(", "), data: { tag_input_target: "hidden" } %>
+      
+      <!-- Tag Input Field -->
+      <input type="text" 
+             data-tag-input-target="input"
+             data-action="keydown->tag-input#handleKeydown input->tag-input#handleInput blur->tag-input#handleBlur"
+             placeholder="Type #tag and press Enter"
+             class="tag-input-field w-full text-xs bg-surface border border-border rounded-md px-4 py-3 text-primary focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-premium text-sm appearance-none"
+             autocomplete="off" />
+    </div>
+    
+    <!-- Helper Text -->
+    <div class="flex items-center justify-between mt-1.5">
+      <p class="text-xs text-muted">
+        Press Enter to add a tag
+      </p>
+      <span class="tag-count text-xs font-medium text-muted">0/10</span>
+    </div>
+  </div>
+  
+
+  <div>
+    <%= f.label :starts_at, "Start Date", class: "form-label" %>
+    <%= f.datetime_field :starts_at, value: Time.now, class: "form-input", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :discussion_duration, "Discussion Duration (hours)", class: "form-label" %>
+    <%= f.number_field :discussion_duration, value: 24, min: 1, max: 168, class: "form-input", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :voting_duration, "Voting Duration (hours)", class: "form-label" %>
+    <%= f.number_field :voting_duration, value: 24, min: 1, max: 168, class: "form-input", required: true %>
+  </div>
+
+  <div class="md:col-span-2 flex items-center gap-3 pt-2">
+    <%= f.submit debate.persisted? ? "Update Debate" : "Create Debate", class: "btn btn-primary" %>
+    <% if debate.persisted? %>
+      <%= link_to "Cancel",
+          new_admin_debate_path,
+          data: { turbo_frame: "debate_form" },
+          class: "btn btn-secondary" %>
+    <% else %>
+      <%= f.button "Reset", type: :reset, class: "btn btn-secondary" %>
+    <% end %>
+  </div>
+<% end %>

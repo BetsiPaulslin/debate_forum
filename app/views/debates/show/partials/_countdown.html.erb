@@ -1,0 +1,58 @@
+<div
+  class="bg-surface border border-border rounded-lg p-6 text-center relative overflow-hidden"
+  data-controller="countdown"
+  data-countdown-target-time-value="<%= @debate.starts_at.iso8601 %>">
+
+  <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+
+  <div class="text-xs text-muted uppercase tracking-widest mb-2.5">
+    Debate Begins In
+  </div>
+
+  <div class="flex justify-center items-center gap-4 sm:gap-6 countdown-gap">
+    <div>
+      <div class="text-4xl sm:text-5xl font-bold text-primary countdown-digit"
+           data-countdown-target="days"></div>
+      <div class="text-[10px] text-muted uppercase tracking-wider mt-0.5">
+        Days
+      </div>
+    </div>
+
+    <div class="text-gold text-3xl sm:text-4xl font-light opacity-40">:</div>
+
+    <div>
+      <div class="text-4xl sm:text-5xl font-bold text-primary countdown-digit"
+           data-countdown-target="hours"></div>
+      <div class="text-[10px] text-muted uppercase tracking-wider mt-0.5">
+        Hours
+      </div>
+    </div>
+
+    <div class="text-gold text-3xl sm:text-4xl font-light opacity-40">:</div>
+
+    <div>
+      <div class="text-4xl sm:text-5xl font-bold text-primary countdown-digit"
+           data-countdown-target="minutes"></div>
+      <div class="text-[10px] text-muted uppercase tracking-wider mt-0.5">
+        Minutes
+      </div>
+    </div>
+
+    <div class="text-gold text-3xl sm:text-4xl font-light opacity-40">:</div>
+
+    <div>
+      <div class="text-4xl sm:text-5xl font-bold text-primary countdown-digit"
+           data-countdown-target="seconds"></div>
+      <div class="text-[10px] text-muted uppercase tracking-wider mt-0.5">
+        Seconds
+      </div>
+    </div>
+  </div>
+
+  <div class="text-xs text-secondary mt-3.5">
+    <span class="text-muted">Scheduled for</span>
+    <span class="text-primary font-medium">
+      <%= @debate.starts_at.strftime("%B %-d, %Y · %H:%M UTC") %>
+    </span>
+  </div>
+</div>

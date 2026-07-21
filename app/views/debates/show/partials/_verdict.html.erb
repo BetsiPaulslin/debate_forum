@@ -1,0 +1,61 @@
+<main class="flex-grow w-full max-w-[1150px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+  <!-- Content Column -->
+  <section class="lg:col-span-8 space-y-7">
+    <header class="space-y-4">
+      <!-- debate header -->
+      <%= render "debates/show/partials/phase_header" %>
+
+      <!-- Compact metadata row -->
+      <%= render "debates/show/partials/meta_row" %>
+
+      <!-- Lifecycle Tracker -->
+      <%= render "debates/show/partials/lifecycle_tracker" %>
+    </header>
+    <!-- Verdict Summary Card -->
+    <%= render "debates/show/partials/verdict/outcome_card" %>
+    <!-- Community Verdict -->
+    <%= render "debates/show/partials/verdict/community_verdict" %>
+     <!-- Top Rated Arguments (visual stars) -->
+    <section>
+      <h2 class="text-lg font-semibold text-primary mb-3 border-b border-border pb-3">Top Rated Arguments</h2>
+      <div class="space-y-3.5">
+        <% @debate.verdict_claims.each_with_index do |argument, index| %>
+          <%= render "debates/show/partials/verdict/argument_card",
+              argument: argument, index: index %>
+        <% end %>
+      </div>
+    </section>
+
+    <!-- Top Contributors Ranking -->
+    <section>
+      <h2 class="flex items-center gap-2 text-lg font-semibold text-primary mb-3 border-b border-border pb-3">
+        <%= heroicon "star", variant: :solid, options: { class: "h-5 w-5 text-gold-light" } %>
+        <span>Top Contributors</span>
+      </h2>
+      <div class="space-y-2.5">
+        <% @top_contributors.each_with_index do |contributor| %>
+          <%= render "debates/show/partials/verdict/top_contributor_card", contributor: contributor %>
+        <% end %>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <%= render "debates/show/partials/action_buttons" %>
+    
+  </section>
+  <!-- Sidebar Column -->
+  <section class="lg:col-span-4">
+    <aside class="space-y-5">
+      <div class="sticky top-24 space-y-5">
+        <!-- Winner Card -->
+        <%= render "debates/show/partials/verdict/sidebar/winner_card" %>
+        <!-- Rating breakdown -->
+        <%= render "debates/show/partials/verdict/sidebar/rating_breakdown" %>
+        <!-- Your contribution -->
+        <%= render "debates/show/partials/verdict/sidebar/your_contribution" %>
+        <!-- Trending Debate -->
+        <%= render "debates/trending_debates" %>
+      </div>
+    </aside>
+  </section>
+</main>

@@ -1,0 +1,33 @@
+<div class="bg-surface border border-border rounded-lg p-5">
+  <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted mb-3">
+    <%= heroicon "chart-bar", variant: :outline, options: { class: "h-5 w-5 text-gold-light" } %>
+    <span>Rating Breakdown</span>
+  </h3>
+  <div class="space-y-2">
+    <% {
+      excellent: "text-green-400",
+      good: "text-gold",
+      moderate: "text-yellow-500",
+      weak: "text-red-400"
+    }.each do |rating, color| %>
+
+      <% data = @rating_breakdown[rating] %>
+
+      <div>
+        <div class="flex justify-between text-xs mb-0.5">
+          <span class="text-secondary"><%= rating.to_s.titleize %></span>
+
+          <span class="<%= color %> font-medium">
+            <%= data[:count] %> votes (<%= data[:percentage] %>%)
+          </span>
+        </div>
+
+        <div class="rating-bar">
+          <div class="fill <%= rating %>"
+              style="width: <%= data[:percentage] %>%;">
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

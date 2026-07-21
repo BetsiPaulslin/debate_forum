@@ -1,0 +1,12 @@
+<div class="bg-surface border border-border rounded-lg p-4">
+  <div class="flex items-start gap-3">
+      <span class="text-gold text-sm mt-0.5">⏳</span>
+      <div>
+          <div class="text-sm font-medium text-primary">Participation Not Yet Open</div>
+          <p class="text-xs text-secondary leading-relaxed">
+              Claim submission, replies, and voting will become available automatically when each phase
+              begins. The discussion opens on <span class="text-primary font-medium"><%= @debate.starts_at.strftime("%B %-d, %Y at %H:%M %Z") %></span>.
+          </p>
+      </div>
+  </div>
+</div>

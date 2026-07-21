@@ -1,0 +1,13 @@
+<% active_filter = params[:filter] || "All" %>
+
+<div class="flex gap-1 text-xs">
+  <% filters.each do |label| %>
+    <%= link_to label, "#",
+      class: [
+        "px-3 py-1 rounded-md border text-xs",
+        label == active_filter ?
+          "bg-gold/10 border-gold/30 text-gold font-medium" :
+          "bg-surface border-border text-muted hover:text-primary"
+      ].join(" ") %>
+  <% end %>
+</div>

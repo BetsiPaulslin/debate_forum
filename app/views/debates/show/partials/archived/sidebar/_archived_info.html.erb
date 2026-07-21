@@ -1,0 +1,49 @@
+<div class="bg-surface border border-border rounded-lg p-5">
+  <h3 class="text-xs font-bold uppercase tracking-widest text-muted mb-3">
+    Archive Information
+  </h3>
+
+  <div class="space-y-2 text-sm">
+    <div class="flex justify-between border-b border-border pb-2">
+      <span class="text-secondary">Status</span>
+      <span class="text-gold font-medium">
+        <%= @debate.phase.titleize %>
+      </span>
+    </div>
+
+    <div class="flex justify-between border-b border-border pb-2">
+      <span class="text-secondary">Completed</span>
+      <span class="text-primary font-medium">
+        <%= @debate.updated_at.strftime("%b %-d, %Y") %>
+      </span>
+    </div>
+
+    <div class="flex justify-between border-b border-border pb-2">
+      <span class="text-secondary">Winner</span>
+      <span class="text-primary font-medium">
+        <%= @verdict[:winner] || "Pending" %> Position
+      </span>
+    </div>
+
+    <div class="flex justify-between border-b border-border pb-2">
+      <span class="text-secondary">Total Claims</span>
+      <span class="text-primary font-medium">
+        <%= @debate.claims.count %>
+      </span>
+    </div>
+
+    <div class="flex justify-between border-b border-border pb-2">
+      <span class="text-secondary">Total Replies</span>
+      <span class="text-primary font-medium">
+        <%#= @debate.claims.sum(:replies_count) %>
+      </span>
+    </div>
+
+    <div class="flex justify-between">
+      <span class="text-secondary">Participants</span>
+      <span class="text-primary font-medium">
+        <%= @participants_count %>
+      </span>
+    </div>
+  </div>
+</div>

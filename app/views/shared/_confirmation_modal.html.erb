@@ -1,0 +1,53 @@
+<%# app/views/shared/_confirmation_modal.html.erb %>
+
+<div data-confirmation-method-value="DELETE"
+     data-confirmation-confirm-text-value="Delete"
+     data-confirmation-danger-value="true"
+     data-action="keydown->confirmation#handleKeydown">
+  
+  <!-- Overlay -->
+  <div data-confirmation-target="overlay" 
+       class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+       data-action="click->confirmation#close">
+  </div>
+
+  <!-- Modal -->
+  <div data-confirmation-target="modal" 
+       class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+    <div class="bg-surface border border-border rounded-xl max-w-md w-full p-6 shadow-2xl animate-modal-in relative">
+      
+      <!-- Close Button (X) with Heroicon -->
+      <button data-action="click->confirmation#close"
+              class="absolute top-4 right-4 text-muted hover:text-secondary transition-colors p-1 rounded-lg hover:bg-white/5">
+        <%= heroicon "x-mark", variant: :outline, options: { class: "h-5 w-5" } %>
+      </button>
+      
+      <!-- Title -->
+      <h3 data-confirmation-target="title" 
+          class="text-lg font-semibold text-primary mb-2">
+        Confirm Action
+      </h3>
+      
+      <!-- Message -->
+      <p data-confirmation-target="message" 
+         class="text-secondary text-sm leading-relaxed mb-6">
+        Are you sure you want to proceed?
+      </p>
+      
+      <!-- Buttons -->
+      <div class="flex items-center gap-3 justify-end">
+        <button data-action="click->confirmation#close"
+                class="px-4 py-2 text-sm text-muted hover:text-secondary transition-colors rounded-md cursor-pointer">
+          Cancel
+        </button>
+        
+        <button data-action="click->confirmation#confirm"
+                data-confirmation-target="confirmButton"
+                class="px-4 py-2 text-sm font-medium bg-gold text-black rounded-md hover:bg-gold-light transition-colors cursor-pointer">
+          Confirm
+        </button>
+      </div>
+      
+    </div>
+  </div>
+</div>

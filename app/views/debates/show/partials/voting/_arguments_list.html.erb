@@ -1,0 +1,27 @@
+<section class="space-y-8">
+    <!-- Sorting + filters -->
+    <div class="flex items-center justify-between border-b border-border pb-4 flex-wrap gap-3">
+        <h2 class="text-xl font-semibold text-primary flex items-center gap-2">
+            <%= heroicon "chat-bubble-bottom-center-text", variant: :outline, options: { class: "h-5 w-5 text-gold" } %>
+            Arguments
+            <span
+                class="text-sm font-normal text-muted ml-2 bg-surface px-2 py-0.5 rounded border border-white/5"><%= @claims.size %></span>
+        </h2>
+        <div class="flex items-center gap-3 flex-wrap">
+            <!-- Arguments sort -->
+            <%= select_tag :sort,
+                options_for_select([
+                    ["Highest Rated", "highest_rated"],
+                    ["Most Discussed", "most_discussed"],
+                    ["Newest", "newest"],
+                    ["Oldest", "oldest"]
+                ], params[:sort]),
+                class: "bg-surface border border-border rounded-md px-3 py-1.5 text-sm text-secondary focus:outline-none focus:ring-1 focus:ring-gold" %>
+            <!-- Arguments filter -->
+            <%= render "shared/filter_pills", filters: ["All", "PRO", "CON"] %>
+        </div>
+    </div>
+
+    <!-- Claim Card -->
+    <%= render partial: "debates/show/partials/voting/argument_claim_card", collection: @claims, as: :claim %>
+</section>

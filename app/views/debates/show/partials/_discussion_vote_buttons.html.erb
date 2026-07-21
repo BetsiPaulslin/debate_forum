@@ -1,0 +1,24 @@
+<div id="<%= dom_id(claim, :discussion_vote)%>" class="flex flex-col items-center gap-1 pt-1"
+  data-controller="discussion-vote"
+  data-discussion-vote-id="<%= discussion_vote&.id %>"
+  data-claim-id="<%= claim.id %>"
+  data-debate-id="<%= @debate.id %>">
+  <% user_vote = discussion_vote&.vote_value %>
+  <button data-action="click->discussion-vote#upvote"
+          data-vote-target="upvote"
+          class="text-muted hover:text-gold transition-premium p-1 rounded hover:bg-white/5 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
+          <%= 'disabled' unless @debate.discussion? %>>
+    <%= heroicon "chevron-up", variant: :outline, options: { class: "h-5 w-5 #{'text-gold' if user_vote == 'up'}" } %>
+  </button>
+
+  <span class="vote-count text-sm font-medium text-primary py-1">
+    <%= claim.total_discussion_votes || 0 %>
+  </span>
+
+  <button data-action="click->discussion-vote#downvote"
+          data-vote-target="downvote"
+          class="text-muted hover:text-red-400 transition-premium p-1 rounded hover:bg-white/5 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
+          <%= 'disabled' unless @debate.discussion? %>>
+    <%= heroicon "chevron-down", variant: :outline, options: { class: "h-5 w-5 #{'text-danger' if user_vote == 'down'}" } %>
+  </button>
+</div>

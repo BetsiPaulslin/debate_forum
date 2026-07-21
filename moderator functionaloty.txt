@@ -1,0 +1,165 @@
+Hybrid Approach: AI User + AI Fields
+1. User Table Updates
+Add a system_user column to the users table to identify AI accounts.
+
+Column:
+
+system_user (Boolean) - True for AI/system accounts
+
+AI System User Data:
+
+id: 00000000-0000-0000-0000-000000000001
+
+username: ai_moderator
+
+email: ai@debate-forum.com
+
+first_name: AI
+
+last_name: Moderator
+
+system_user: true
+
+admin: true
+
+2. Moderation Reports Table
+Table Name: moderation_reports
+
+Column	Type	Nullable	Description
+id	UUID	No	Primary key
+reporter_id	UUID	No	User who reported (human or AI)
+moderator_id	UUID	Yes	User who resolved (human or AI)
+reported_user_id	UUID	No	User who posted content
+reportable_type	String	No	Claim, Reply, or Debate
+reportable_id	UUID	No	ID of reported content
+reason	String	No	Reporting reason
+details	Text	Yes	Additional context
+ai_confidence_score	Float	Yes	AI confidence (0-1)
+ai_detected_reason	String	Yes	Reason AI detected
+ai_suggested_action	String	Yes	AI suggested action
+ai_confidence_action	Float	Yes	AI confidence in action (0-1)
+status	String	No	pending, ai_reviewed, resolved, dismissed
+priority	String	Yes	high, medium, low
+action_taken	String	Yes	delete_content, warn_user, suspend_user, ban_user, none
+resolution_notes	Text	Yes	Moderator notes
+resolved_at	DateTime	Yes	Resolution timestamp
+notified_reporter	Boolean	Yes	Reporter notified
+notified_reported_user	Boolean	Yes	User notified
+created_at	DateTime	No	Timestamp
+updated_at	DateTime	No	Timestamp
+3. Indexes
+Column(s)	Type	Purpose
+reporter_id	Standard	Find reports by reporter
+moderator_id	Standard	Find reports by moderator
+reported_user_id	Standard	Find reports against user
+reportable_type, reportable_id	Standard	Polymorphic lookup
+status	Standard	Filter by status
+created_at	Standard	Sort by date
+status, priority	Composite	Filter pending high-priority reports
+4. Associations
+ModerationReport Model:
+
+belongs_to :reporter, class_name: "User"
+
+belongs_to :moderator, class_name: "User", optional: true
+
+belongs_to :reported_user, class_name: "User"
+
+belongs_to :reportable, polymorphic: true
+
+User Model:
+
+has_many :submitted_reports, class_name: "ModerationReport", foreign_key: "reporter_id"
+
+has_many :received_reports, class_name: "ModerationReport", foreign_key: "reported_user_id"
+
+has_many :handled_reports, class_name: "ModerationReport", foreign_key: "moderator_id"
+
+5. Example Scenarios
+Scenario 1: User Reports User
+
+Field	Value
+reporter_id	user_123
+moderator_id	user_789
+reason	personal_attack
+ai_confidence_score	null
+status	resolved
+action_taken	warn_user
+Scenario 2: AI Reports User
+
+Field	Value
+reporter_id	ai_user_id
+moderator_id	ai_user_id
+reason	toxic_language
+ai_confidence_score	0.92
+ai_detected_reason	hate_speech
+ai_suggested_action	delete_content
+ai_confidence_action	0.85
+status	resolved
+action_taken	delete_content
+Scenario 3: AI Suggests, Human Approves
+
+Field	Value
+reporter_id	ai_user_id
+moderator_id	user_789
+reason	harassment
+ai_confidence_score	0.78
+ai_suggested_action	warn_user
+ai_confidence_action	0.65
+status	resolved
+action_taken	warn_user
+6. Helper Methods
+Report Model Methods:
+
+reported_by_ai? - Returns true if reporter_id is AI user
+
+reported_by_user? - Returns true if reporter_id is human
+
+resolved_by_ai? - Returns true if moderator_id is AI user
+
+resolved_by_user? - Returns true if moderator_id is human
+
+ai_auto_resolved? - Returns true if resolved by AI
+
+needs_human_review? - Returns true if pending or low confidence
+
+7. Status Values
+Status	Description
+pending	Waiting for review
+ai_reviewed	AI reviewed, awaiting human
+resolved	Closed with action taken
+dismissed	Closed with no action
+8. Action Taken Values
+Action	Description
+delete_content	Content removed
+warn_user	Warning issued
+suspend_user	Temporary suspension
+ban_user	Permanent ban
+edit_content	Content edited
+none	No action taken
+9. Priority Levels
+Priority	When Used
+high	Urgent violations (hate speech, harassment)
+medium	Moderate violations
+low	Minor issues
+10. AI Confidence Interpretation
+Score Range	Meaning	Action
+0.90 - 1.00	High confidence	Auto-resolve possible
+0.70 - 0.89	Medium confidence	Human review recommended
+0.50 - 0.69	Low confidence	Human review required
+0.00 - 0.49	Very low confidence	Escalate to human
+11. Advantages of This Approach
+Benefit	Description
+Consistent	All reporters/moderators are users
+Simple Queries	No type checking needed
+Audit Trail	Clear who (human or AI) took action
+AI Confidence	Tracked for accuracy monitoring
+Easy Analytics	Count human vs AI reports/actions
+Clean Associations	Standard belongs_to relationships
+12. Migration Summary
+text
+Add system_user column to users table
+Create moderation_reports table with all columns
+Add indexes on key columns
+Create AI system user
+Set up foreign key constraints

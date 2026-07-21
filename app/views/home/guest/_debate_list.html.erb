@@ -1,0 +1,41 @@
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-2xl font-medium text-primary tracking-tight">🔥 Featured debates</h2>
+  <%= link_to debates_path, class: "text-xs text-gold hover:text-gold-light transition-premium" do %>
+    View all →
+  <% end %>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+  <% if @featured_debates.present? %>
+    <% @featured_debates.each do |debate| %>
+      <article class="card result-card hover:border-gold/20 transition-premium">
+        <div class="flex flex-col h-full">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <span class="badge-category"><%= debate.category.name %></span>
+            <span class="badge-phase"><%= debate.phase.capitalize %></span>
+          </div>
+          <h3 class="text-xl font-medium text-primary leading-tight"><%= debate.title %></h3>
+          <p class="text-secondary text-sm leading-relaxed mt-1 flex-1"><%= debate.description.truncate(120) %></p>
+          <div class="flex flex-wrap items-center gap-3 mt-3 text-xs text-muted">
+            <span><%= debate.participant_count || 0 %> participants</span>
+            <span><%= debate.claims.count %> replies</span>
+            <% if debate.discussion? || debate.voting? %>
+              <span class="text-gold"><%= debate.discussion_time_remaining || debate.voting_time_remaining || "Ending soon" %></span>
+            <% end %>
+          </div>
+          <div class="progress-bar">
+            <div class="fill" style="width: <%= rand(20..80) %>%"></div>
+          </div>
+          <div class="flex items-center justify-between mt-3 pt-2 border-t border-border/40">
+            <span class="text-xs text-muted"><%= debate.phase == 'verdict' ? 'published' : "#{rand(20..80)}% pro" %></span>
+            <%= link_to debate_path(debate), class: debate.phase == 'verdict' ? "btn btn-secondary text-xs px-4 py-1.5" : "btn btn-primary text-xs px-4 py-1.5" do %>
+              <%= debate.phase == 'verdict' ? 'Read' : debate.phase == 'voting' ? 'Vote' : 'Explore' %>
+            <% end %>
+          </div>
+        </div>
+      </article>
+    <% end %>
+  <% else %>
+    <p class="text-muted col-span-2 text-center py-8">No featured debates yet.</p>
+  <% end %>
+</div>

@@ -1,0 +1,23 @@
+<div>
+  <div class="flex items-center gap-2 mb-2">
+
+    <div class="w-5 h-5 rounded-full bg-surfaceAlt border border-border flex items-center justify-center text-[10px] text-muted">
+      <%= render "users/avatar", user: reply&.user %>
+    </div>
+
+    <span class="text-xs font-medium text-primary">
+      <%= reply.user&.display_name || "Unknown" %>
+    </span>
+
+    <span class="text-[11px] text-muted">
+      • <%= time_ago_in_words(reply.created_at) %> ago
+    </span>
+
+  </div>
+
+  <p class="text-sm text-secondary leading-relaxed">
+    <%= reply.body %>
+  </p>
+
+  <%= render "debates/show/partials/reply_action_buttons", item: reply %>
+</div>

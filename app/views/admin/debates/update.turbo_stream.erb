@@ -1,0 +1,12 @@
+<%= turbo_stream.replace dom_id(@debate) do %>
+  <%= render "admin/dashboard/debate_row", debate: @debate %>
+<% end %>
+
+<%= turbo_stream.replace "debate_form" do %>
+  <%= render "form", debate: @new_debate %>
+<% end %>
+
+<%= turbo_stream.replace "toast" do %>
+  <%= render "shared/toast",
+      message: "Debate updated successfully!", type: "success" %>
+<% end %>

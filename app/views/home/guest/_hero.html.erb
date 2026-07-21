@@ -1,0 +1,25 @@
+<section class="hero-gradient border-b border-border/40">
+  <div class="max-w-[1200px] mx-auto px-6 py-16 md:py-20 text-center">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-medium text-primary tracking-tight leading-tight">
+      Debate ideas.<br />
+      <span class="text-gold">Shape the future.</span>
+    </h1>
+    <p class="text-secondary text-base md:text-lg max-w-2xl mx-auto mt-4">
+      Join thousands of thinkers exploring the most important topics of our time.
+      No account needed to browse — dive in now.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3 mt-8">
+      <%= link_to debates_path, class: "btn btn-primary px-8 py-2.5 text-sm" do %>
+        Browse debates
+      <% end %>
+      <%= link_to about_path, class: "btn btn-secondary px-8 py-2.5 text-sm" do %>
+        Learn more
+      <% end %>
+    </div>
+    <div class="flex flex-wrap justify-center gap-6 mt-8 text-sm text-muted">
+      <span><span class="text-primary font-medium"><%= @total_debates || 0 %></span> debates</span>
+      <span><span class="text-primary font-medium"><%= @total_participants || 0 %></span> participants</span>
+      <span><span class="text-primary font-medium"><%= @total_verdicts || 0 %></span> verdicts</span>
+    </div>
+  </div>
+</section>

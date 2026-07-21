@@ -1,0 +1,113 @@
+<div class="space-y-4 mb-6" data-controller="debate-filter">
+
+  <!-- Search row -->
+  <div>
+    <%= form_with url: debates_path, method: :get, local: true, class: "w-full" do |f| %>
+      <div class="flex items-center gap-3">
+        <div class="relative flex-1">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <%= heroicon "magnifying-glass", options: { class: "w-4 h-4 text-muted" } %>
+          </div>
+          <%= f.text_field :search, 
+                          value: search_query, 
+                          placeholder: "Search all debates...", 
+                          class: "search-bar-modern pl-10 pr-4 py-2.5 w-full",
+                          data: { action: "input->debate-filter#search" } %>
+        </div>
+        <%= f.submit "Search", class: "btn btn-primary text-sm px-6 py-2.5 whitespace-nowrap" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Filter chips row -->
+  <div class="filter-drawer flex flex-wrap items-center gap-x-4 gap-y-2">
+    
+    <!-- Category -->
+    <div class="filter-group-inline">
+      <span class="label">Category</span>
+      <% categories.each do |category| %>
+        <% active = selected_category == category.id.to_s %>
+        <%= link_to debates_path(category: category.id, phase: selected_phase, sort_by: sort_by), 
+                    class: "filter-chip #{'active' if active}" do %>
+          <%= category.name %>
+          <% if active %>
+            <span class="remove">×</span>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="hidden lg:block w-px h-6 bg-border"></div>
+
+    <!-- Status -->
+    <div class="filter-group-inline">
+      <span class="label">Status</span>
+      <% Debate::PHASES.each do |phase| %>
+        <% active = selected_phase == phase %>
+        <%= link_to debates_path(category: selected_category, phase: phase, sort_by: sort_by), 
+                    class: "filter-chip #{'active' if active}" do %>
+          <%= phase.capitalize %>
+          <% if active %>
+            <span class="remove">×</span>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="hidden lg:block w-px h-6 bg-border"></div>
+
+    <!-- Sort -->
+    <div class="filter-group-inline ml-auto">
+      <span class="label">Sort</span>
+      <%= form_with url: debates_path, method: :get, local: true, class: "inline" do |f| %>
+        <%= f.hidden_field :category, value: selected_category if selected_category.present? %>
+        <%= f.hidden_field :phase, value: selected_phase if selected_phase.present? %>
+        <%= f.select :sort_by, 
+                     options_for_select([
+                       ["Newest", "newest"],
+                       ["Most Active", "most_active"],
+                       ["Most Participants", "most_participants"],
+                       ["Highest Rated", "highest_rated"],
+                       ["Ending Soon", "ending_soon"]
+                     ], sort_by),
+                     {},
+                     class: "bg-surfaceAlt border border-border px-3 py-1.5 text-xs text-secondary focus:outline-none focus:ring-1 focus:ring-gold/30",
+                     data: { action: "change->debate-filter#sort" } %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Active filters summary -->
+  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+    <span class="text-muted mr-1">Active:</span>
+    
+    <% if selected_category.present? %>
+      <% category = Category.find(selected_category) %>
+      <span class="filter-chip active text-[0.6rem] py-0.5 px-3">
+        <%= category.name %> 
+        <%= link_to debates_path(category: nil, phase: selected_phase, sort_by: sort_by), 
+                    class: "remove" do %>×<% end %>
+      </span>
+    <% end %>
+    
+    <% if selected_phase.present? %>
+      <span class="filter-chip active text-[0.6rem] py-0.5 px-3">
+        <%= selected_phase.capitalize %>
+        <%= link_to debates_path(category: selected_category, phase: nil, sort_by: sort_by), 
+                    class: "remove" do %>×<% end %>
+      </span>
+    <% end %>
+    
+    <% if search_query.present? %>
+      <span class="filter-chip active text-[0.6rem] py-0.5 px-3">
+        " <%= search_query %> "
+        <%= link_to debates_path(category: selected_category, phase: selected_phase, sort_by: sort_by), 
+                    class: "remove" do %>×<% end %>
+      </span>
+    <% end %>
+    
+    <%= link_to debates_path, class: "text-muted hover:text-secondary transition-premium text-[0.6rem] ml-1" do %>
+      Clear all
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<main class="flex-grow w-full max-w-[1150px] mx-auto px-6 py-10">
+
+  <!-- Page Header -->
+  <header class="mb-8">
+      <h1 class="text-2xl font-bold text-primary">Profile Settings</h1>
+      <p class="text-secondary text-sm mt-0.5">Manage your profile, account, and notification preferences.</p>
+  </header>
+
+  <!-- Settings Layout -->
+  <div class="flex flex-col md:flex-row gap-8 settings-layout" data-controller="tabs">
+
+      <!-- Sidebar Navigation -->
+      <%= render 'users/sidebar' %>
+
+      <!-- Settings Content -->
+      <div class="flex-1 min-w-0">
+        <!-- ============================================ -->
+        <!-- PROFILE -->
+        <!-- ============================================ -->
+        <div data-tabs-target="panel" data-tab="profile">
+          <%= render 'users/profile'%>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- ACCOUNT -->
+        <!-- ============================================ -->
+         <div data-tabs-target="panel" data-tab="account" class="hidden">
+          <%= render 'users/account' %>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- NOTIFICATIONS -->
+        <!-- ============================================ -->
+        <div data-tabs-target="panel" data-tab="notifications" class="hidden">
+          <%= render 'users/notifications' %>
+        </div>
+
+      </div>
+  </div>
+
+</main>

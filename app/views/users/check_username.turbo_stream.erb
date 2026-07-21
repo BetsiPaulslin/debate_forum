@@ -1,0 +1,5 @@
+<%= turbo_stream.replace "username_status" do %>
+  <%= render "users/username_status",
+             username: @username,
+             available: @available %>
+<% end %>

@@ -1,0 +1,22 @@
+<div class="bg-surface border border-border rounded-lg p-5 text-center border-l-2 border-gold/40">
+  <div class="text-2xl mb-1.5">📅</div>
+
+  <h3 class="text-sm font-semibold text-primary">
+    Discussion Opens Soon
+  </h3>
+
+  <p class="text-xs text-secondary mt-1 max-w-xs mx-auto">
+    The debate begins in
+    <span
+      class="text-gold font-medium"
+      data-controller="countdown-label"
+      data-countdown-label-target-time-value="<%= @debate.starts_at.iso8601 %>">
+      <%= distance_of_time_in_words(Time.current, @debate.starts_at) %>
+    </span>.
+    Prepare your arguments and join the conversation.
+  </p>
+
+  <%= link_to "View All Debates",
+      admin_debates_path,
+      class: "mt-3 inline-block text-xs font-medium text-gold hover:text-gold-light transition-premium border border-gold/20 hover:border-gold/40 px-5 py-1.5 rounded-full" %>
+</div>

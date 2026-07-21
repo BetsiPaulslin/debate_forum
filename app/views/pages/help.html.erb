@@ -1,0 +1,233 @@
+
+    <!-- Header -->
+    <header class="text-center mb-10">
+      <h1 class="text-4xl font-bold text-primary tracking-tight">
+        Help Center <span class="text-gold">⚡</span>
+      </h1>
+      <p class="text-secondary text-lg max-w-2xl mx-auto mt-2">
+        Everything you need to know about using Debate Forum.
+      </p>
+      <!-- Search -->
+      <div class="max-w-md mx-auto mt-6">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="text" placeholder="Search help articles..." 
+                 class="w-full bg-surface border border-border rounded-full py-2.5 pl-10 pr-4 text-sm text-primary placeholder-muted focus:outline-none focus:border-gold/50 transition-premium">
+        </div>
+      </div>
+    </header>
+    
+    <!-- Quick Links -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+      <%= link_to "#getting-started", class: "bg-surface border border-border rounded-xl p-4 text-center hover:border-gold/20 transition-premium" do %>
+        <div class="text-2xl mb-1">🚀</div>
+        <div class="text-xs font-medium text-primary">Getting Started</div>
+      <% end %>
+      <%= link_to "#debates", class: "bg-surface border border-border rounded-xl p-4 text-center hover:border-gold/20 transition-premium" do %>
+        <div class="text-2xl mb-1">💬</div>
+        <div class="text-xs font-medium text-primary">Debates</div>
+      <% end %>
+      <%= link_to "#claims", class: "bg-surface border border-border rounded-xl p-4 text-center hover:border-gold/20 transition-premium" do %>
+        <div class="text-2xl mb-1">📝</div>
+        <div class="text-xs font-medium text-primary">Claims & Replies</div>
+      <% end %>
+      <%= link_to "#account", class: "bg-surface border border-border rounded-xl p-4 text-center hover:border-gold/20 transition-premium" do %>
+        <div class="text-2xl mb-1">👤</div>
+        <div class="text-xs font-medium text-primary">Account</div>
+      <% end %>
+    </div>
+    
+    <!-- Help Sections -->
+    <div class="space-y-6">
+      
+      <!-- Getting Started -->
+      <div id="getting-started" class="card scroll-mt-20">
+        <h2 class="text-xl font-semibold text-primary mb-4">🚀 Getting Started</h2>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-medium text-gold">What is Debate Forum?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Debate Forum is a platform for structured, respectful, and evidence-based 
+              debates on important topics. Users submit claims, vote on arguments, 
+              and reach a verdict.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">Do I need an account?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              You can browse debates without an account. To participate, vote, or 
+              start a debate, you'll need to <%= link_to "sign up", new_user_registration_path, class: "text-gold hover:text-gold-light" %>.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">Is it free?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Yes! Debate Forum is completely free to use. No hidden charges or 
+              premium features.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Debates -->
+      <div id="debates" class="card scroll-mt-20">
+        <h2 class="text-xl font-semibold text-primary mb-4">💬 Debates</h2>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-medium text-gold">How do I start a debate?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Click the "Start a Debate" button on the debates page. Choose a title, 
+              description, category, and set the discussion and voting durations.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">What are the phases of a debate?</h4>
+            <ul class="text-secondary text-sm leading-relaxed mt-1 space-y-1">
+              <li>• <span class="text-primary font-medium">Upcoming</span> – Debate is scheduled to start</li>
+              <li>• <span class="text-primary font-medium">Discussion</span> – Users submit claims and replies</li>
+              <li>• <span class="text-primary font-medium">Voting</span> – Users vote on claims</li>
+              <li>• <span class="text-primary font-medium">Verdict</span> – A summary is generated</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">How long does a debate last?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Each debate has a discussion duration (default: 48 hours) and a 
+              voting duration (default: 72 hours). These can be set by the debate creator.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Claims & Replies -->
+      <div id="claims" class="card scroll-mt-20">
+        <h2 class="text-xl font-semibold text-primary mb-4">📝 Claims & Replies</h2>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-medium text-gold">What is a claim?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              A claim is a main argument for or against the debate topic. Each claim 
+              has a stance (Pro or Con) and a body that explains the argument.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">What are replies?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Replies are responses to claims. They can counter, support, or expand 
+              on the original claim. Replies can be nested (reply to a reply).
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">How do I vote?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              During the voting phase, you can rate each claim on a scale of 0-4 
+              (Neutral, Weak, Moderate, Good, Excellent). Your votes help determine 
+              the debate verdict.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Account -->
+      <div id="account" class="card scroll-mt-20">
+        <h2 class="text-xl font-semibold text-primary mb-4">👤 Account</h2>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-medium text-gold">How do I create an account?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Click the "Sign Up" button and fill in your details. You'll need a 
+              valid email address and password.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">How do I edit my profile?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Once logged in, click your avatar in the top right corner and select 
+              "Settings" to update your profile, bio, and notification preferences.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">How do I delete my account?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Go to Settings → Account and click "Delete Account." This action is 
+              permanent and cannot be undone.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Moderation -->
+      <div class="card">
+        <h2 class="text-xl font-semibold text-primary mb-4">🛡️ Moderation</h2>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-medium text-gold">How do I report something?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Use the "Report" button on any claim or reply. Select a reason and 
+              provide additional details. Our moderation team will review it.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">What happens after I report?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              The report enters the moderation queue. A moderator will review it 
+              and take appropriate action (dismiss, delete, warn, or suspend).
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- FAQ -->
+      <div class="card">
+        <h2 class="text-xl font-semibold text-primary mb-4">❓ Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-medium text-gold">Can I edit my claim or reply after posting?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              No, once posted, claims and replies cannot be edited. This ensures 
+              the integrity of the debate.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">What is the reputation system?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              You earn reputation points based on your participation, the quality 
+              of your claims, and the votes you receive.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">Can I follow specific topics or users?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Currently, you can browse by category and tags. User following will 
+              be available in a future update.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gold">What happens if I violate the guidelines?</h4>
+            <p class="text-secondary text-sm leading-relaxed mt-1">
+              Violations may result in a warning, temporary suspension, or permanent 
+              ban, depending on the severity and frequency of the violation.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Still Need Help? -->
+      <div class="bg-gradient-to-br from-gold/5 via-surface/60 to-surface/40 border border-gold/10 rounded-2xl p-6 text-center">
+        <h3 class="text-lg font-medium text-primary">Still need help?</h3>
+        <p class="text-secondary text-sm mt-1">
+          Can't find what you're looking for? Reach out to our support team.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 mt-4">
+          <%= mail_to "support@debate-forum.com", "Email Support", class: "btn btn-primary text-sm px-6 py-2" %>
+          <%= link_to guidelines_path, class: "btn btn-secondary text-sm px-6 py-2" do %>
+            Community Guidelines
+          <% end %>
+        </div>
+      </div>
+      
+    </div>
+    

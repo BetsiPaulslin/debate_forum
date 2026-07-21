@@ -1,0 +1,45 @@
+<section>
+  <h2 class="text-sm font-semibold text-primary mb-3 border-b border-border pb-2">Awards & Recognition</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div class="bg-surface border border-border rounded-lg p-4">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🏆</span>
+        <div>
+          <div class="text-sm font-medium text-primary">Winning Argument ×<%= awards[:winning_arguments] || 0 %></div>
+          <div class="text-xs text-secondary">Arguments that prevailed in their debates</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface border border-border rounded-lg p-4">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">★</span>
+        <div>
+          <div class="text-sm font-medium text-primary">Community Favorite ×<%= awards[:community_favorites] || 0 %></div>
+          <div class="text-xs text-secondary">Top-rated arguments by the community</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface border border-border rounded-lg p-4">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">✓</span>
+        <div>
+          <div class="text-sm font-medium text-primary">Accepted Rebuttal ×<%= awards[:accepted_rebuttals] || 0 %></div>
+          <div class="text-xs text-secondary">Successfully countered opposing claims</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface border border-border rounded-lg p-4">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">✦</span>
+        <div>
+          <div class="text-sm font-medium text-primary">Moderator Highlight ×<%= awards[:moderator_highlights] || 0 %></div>
+          <div class="text-xs text-secondary">Recognized by moderators for quality</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+<aside class="md:w-56 flex-shrink-0 settings-sidebar">
+  <nav class="settings-nav">
+    <button
+      class="nav-item active flex items-center gap-2"
+      data-tabs-target="tab"
+      data-tab="profile"
+      data-action="tabs#switch"
+      >
+      <span class="icon">
+        <%= heroicon "user", variant: :solid, options: { class: "h-4 w-4 text-gold" } %>
+      </span>
+      <span>Profile</span>
+    </button>
+    <button 
+      class="nav-item active flex items-center gap-2"
+      data-tabs-target="tab"
+      data-tab="account"
+      data-action="tabs#switch">
+      <span class="icon">
+        <%= heroicon "cog-6-tooth", variant: :solid, options: { class: "h-4 w-4 text-gold" } %>
+      </span>
+      <span>Account</span>
+    </button>
+    <button 
+      class="nav-item active flex items-center gap-2"
+      data-tabs-target="tab"
+      data-tab="notifications"
+      data-action="tabs#switch">
+      <span class="icon">
+        <%= heroicon "bell-alert", variant: :solid, options: { class: "h-4 w-4 text-gold" } %>
+      </span>
+      <span>Notifications</span>
+    </button>
+    </nav>
+</aside>

@@ -1,0 +1,44 @@
+<main class="flex-grow w-full max-w-[1150px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+  <!-- Content Column -->
+  <section class="lg:col-span-8 space-y-7">
+    <header class="space-y-4">
+      <!-- debate header -->
+      <%= render "debates/show/partials/phase_header" %>
+
+      <!-- Compact metadata row -->
+      <%= render "debates/show/partials/meta_row" %>
+
+      <!-- Lifecycle Tracker -->
+      <%= render "debates/show/partials/lifecycle_tracker" %>
+    </header>
+    <!-- Verdict Summary Card -->
+    <%= render "debates/show/partials/archived/final_verdict" %>
+    <!-- Community Verdict -->
+    <%= render "debates/show/partials/verdict/community_verdict" %>
+    <!-- Top Rated Arguments (visual stars) -->
+    <h2 class="text-lg font-semibold text-primary mb-3 border-b border-border pb-3">Top Rated Arguments</h2>
+    <div class="space-y-3.5">
+        <%= render partial: "debates/show/partials/claim_card", collection: @claims, as: :claim %>
+    </div>
+
+    <!-- Archive Notice -->
+    <%= render "debates/show/partials/archived/debate_archived_banner" %>
+
+    <!-- Action Buttons -->
+    <%= render "debates/show/partials/action_buttons" %>
+    
+  </section>
+  <!-- Sidebar Column -->
+  <section class="lg:col-span-4">
+    <aside class="space-y-5">
+      <div class="sticky top-24 space-y-5">
+        <!-- Archive Information -->
+        <%= render "debates/show/partials/archived/sidebar/archived_info" %>
+        <!-- Discussion Navigation -->
+        <%= render "debates/show/partials/archived/sidebar/discussion_navigation" %>
+        <!-- Archive Notice -->
+        <%= render "debates/show/partials/archived/sidebar/notice_banner" %>
+      </div>
+    </aside>
+  </section>
+</main>

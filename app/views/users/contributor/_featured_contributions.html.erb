@@ -1,0 +1,50 @@
+<%# app/views/users/_featured_contributions.html.erb %>
+
+<% featured_contributions ||= [] %>
+
+<section>
+  <h2 class="text-sm font-semibold text-primary mb-3 border-b border-border pb-2">Featured Contributions</h2>
+
+  <div class="space-y-3">
+    <% if featured_contributions.any? %>
+      <% featured_contributions.each do |claim| %>
+        <div class="contrib-card featured bg-surface border border-border rounded-lg p-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs text-secondary font-medium"><%= claim.debate.title %></span>
+
+                <% if claim.debate.phase == "verdict" %>
+                  <span class="award-badge gold">🏆 Winning Argument</span>
+                <% end %>
+
+                <span class="award-badge">★ Community Favorite</span>
+              </div>
+
+              <p class="text-secondary text-sm mt-1 leading-relaxed">
+                "<%= claim.body.truncate(200) %>"
+              </p>
+
+              <div class="flex items-center gap-3 text-xs text-muted mt-1.5">
+                <span><%= claim.stance.capitalize %> Position</span>
+                <span>•</span>
+                <span><%= claim.discussion_votes.count %> votes</span>
+                <span>•</span>
+                <span class="badge-phase <%= claim.debate.phase == 'verdict' ? 'badge-archived' : 'badge-active' %>">
+                  <%= claim.debate.phase.capitalize %>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <%= link_to "View Argument", debate_claim_path(claim.debate, claim), class: "btn btn-ghost btn-sm" %>
+              <%= link_to "View Debate", debate_path(claim.debate), class: "btn btn-ghost btn-sm" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-muted text-sm">No featured contributions yet.</p>
+    <% end %>
+  </div>
+</section>

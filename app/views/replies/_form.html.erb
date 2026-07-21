@@ -1,0 +1,27 @@
+<div class="bg-surfaceAlt rounded-lg p-4 border border-border">
+  <%= form_with model: [@debate, claim, Reply.new], 
+                class: "space-y-3", 
+                data: { turbo: true } do |f| %>
+    <%= f.hidden_field :parent_id, value: parent&.id %>
+    
+    <div>
+      <%= f.text_area :body, 
+          rows: 2, 
+          placeholder: "Write your reply...", 
+          class: "w-full bg-surface border border-border rounded-md px-4 py-2 text-primary placeholder-muted/50 focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-premium text-sm resize-y" %>
+    </div>
+    
+    <div class="flex items-center gap-2">
+      
+      <div class="flex gap-2 ml-auto">
+        <button type="button" 
+                data-action="click->reply#hideReplyForm"
+                class="text-xs text-muted hover:text-secondary transition-colors px-3 py-1.5">
+          Cancel
+        </button>
+        <%= f.submit "Post Reply", 
+            class: "bg-gold hover:bg-gold-light text-black font-semibold py-1.5 px-4 rounded-md transition-premium text-xs cursor-pointer" %>
+      </div>
+    </div>
+  <% end %>
+</div>

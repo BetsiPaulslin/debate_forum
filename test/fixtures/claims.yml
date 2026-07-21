@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  body: MyText
+  stance: MyString
+  user: one
+  debate: one
+
+two:
+  title: MyString
+  body: MyText
+  stance: MyString
+  user: two
+  debate: two

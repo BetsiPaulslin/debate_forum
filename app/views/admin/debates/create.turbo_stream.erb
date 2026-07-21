@@ -1,0 +1,9 @@
+<%= turbo_stream.prepend "debates",
+      partial: "admin/dashboard/debate_row",
+      locals: { debate: @debate } %>
+<%= turbo_stream.update "debate-count", @debates_count %>
+
+<%= turbo_stream.replace "toast" do %>
+  <%= render "shared/toast",
+      message: "Debate created successfully!", type: "success" %>
+<% end %>

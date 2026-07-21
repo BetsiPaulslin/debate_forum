@@ -1,0 +1,7 @@
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 two-col">
+  <% if current_user.present? %>
+    <%= render "home/authenticated/index" %>
+  <% else %>
+    <%= render "home/guest/index" %>
+  <% end %>
+</div>

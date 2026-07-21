@@ -1,0 +1,39 @@
+<div class="card">
+  <div class="section-header">
+    <h2>Continue Your Debates</h2>
+    <button class="flex btn btn-ghost text-xs text-muted hover:text-secondary gap-1 items-center">
+      View All
+      <%= heroicon "chevron-right", variant: :outline, options: { class: "h-4 w-4" } %>
+    </button>
+  </div>
+
+  <% if @pending_notifications.any? %>
+    <% @pending_notifications.each do |notification| %>
+      <div class="debate-item">
+        <div class="top">
+          <div>
+            <div class="title"><%= notification.notifiable.title %></div>
+            <div class="meta">
+              <span class="badge-phase <%= notification.notifiable.phase == 'discussion' ? 'badge-discussion' : 'badge-voting' %>">
+                <%= notification.notifiable.phase.capitalize %>
+              </span>
+              <span class="pending-action"><%= notification.pending_text %></span>
+              <span>· <%= notification.time_remaining %></span>
+            </div>
+          </div>
+          <div class="action">
+            <%= link_to notification.action_type.capitalize, 
+                debate_path(notification.notifiable), 
+                class: "btn btn-primary text-xs",
+                data: { action: notification.action_type } %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <div>You're all caught up.</div>
+      <div class="sub">Browse active debates to join the next discussion.</div>
+    </div>
+  <% end %>
+</div>

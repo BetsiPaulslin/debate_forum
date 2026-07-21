@@ -1,0 +1,7 @@
+<% if user&.avatar&.attached? %>
+  <%= image_tag user.avatar,
+        data: { avatar_preview_target: "image" } %>
+<% else %>
+  <%= image_tag "https://api.dicebear.com/7.x/avataaars/svg?seed=#{user&.first_name || user&.username}",
+        data: { avatar_preview_target: "image" }, alt: "User" %>
+<% end %>

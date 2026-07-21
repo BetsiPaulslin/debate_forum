@@ -1,0 +1,35 @@
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+  <span class="text-muted">
+    By
+    <span class="text-secondary font-medium">
+      <%= @debate.created_by.display_name %>
+    </span>
+  </span>
+
+  <span class="text-muted">•</span>
+
+  <span class="text-secondary">
+    <%= @debate.category.name %>
+  </span>
+
+  <span class="text-muted">•</span>
+
+  <span class="text-secondary">
+    <%= (@debate.discussion_duration + @debate.voting_duration) / 24 %> days total
+  </span>
+
+  <% if @debate.respond_to?(:participants_count) %>
+    <span class="text-muted">•</span>
+    <span class="text-secondary">
+      <%= @debate.participants_count %> participants
+    </span>
+  <% end %>
+
+  <% if @debate.respond_to?(:tags) && @debate.tags.present? %>
+    <div class="flex items-center gap-1 ml-1">
+      <% @debate.tags.each do |tag| %>
+        <span class="interest-chip">#<%= tag %></span>
+      <% end %>
+    </div>
+  <% end %>
+</div>

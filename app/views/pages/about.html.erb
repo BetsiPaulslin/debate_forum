@@ -1,0 +1,139 @@
+
+
+<!-- Page Header -->
+<header class="text-center mb-12">
+  <h1 class="text-4xl md:text-5xl font-bold text-primary tracking-tight">
+    About <span class="text-gold">Debate Forum</span>
+  </h1>
+  <p class="text-secondary text-lg max-w-2xl mx-auto mt-3">
+    A platform for thoughtful debate, critical thinking, and collective wisdom.
+  </p>
+</header>
+
+<!-- Mission -->
+<section class="card mb-8">
+  <h2 class="text-xl font-semibold text-primary mb-2">Our Mission</h2>
+  <p class="text-secondary leading-relaxed">
+    Debate Forum was created to foster meaningful conversations on the most important 
+    topics of our time. We believe that good ideas emerge from rigorous debate, 
+    and that everyone deserves a voice in shaping the future.
+  </p>
+  <p class="text-secondary leading-relaxed mt-2">
+    Our platform is designed to encourage structured, respectful, and evidence-based 
+    discussions where ideas are tested, refined, and debated on their merits.
+  </p>
+</section>
+
+<!-- Stats -->
+<section class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+  <div class="bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="text-3xl font-bold text-gold"><%= @stats[:total_debates] %></div>
+    <div class="text-xs text-muted uppercase tracking-widest mt-1">Debates</div>
+  </div>
+  <div class="bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="text-3xl font-bold text-gold"><%= @stats[:total_users] %></div>
+    <div class="text-xs text-muted uppercase tracking-widest mt-1">Users</div>
+  </div>
+  <div class="bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="text-3xl font-bold text-gold"><%= @stats[:total_claims] %></div>
+    <div class="text-xs text-muted uppercase tracking-widest mt-1">Claims</div>
+  </div>
+  <div class="bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="text-3xl font-bold text-gold"><%= @stats[:total_verdicts] %></div>
+    <div class="text-xs text-muted uppercase tracking-widest mt-1">Verdicts</div>
+  </div>
+  <div class="bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="text-3xl font-bold text-gold"><%= @stats[:total_participants] %></div>
+    <div class="text-xs text-muted uppercase tracking-widest mt-1">Participants</div>
+  </div>
+  <div class="bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="text-3xl font-bold text-gold"><%= @stats[:total_replies] %></div>
+    <div class="text-xs text-muted uppercase tracking-widest mt-1">Replies</div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="card mb-8">
+  <h2 class="text-xl font-semibold text-primary mb-4">How It Works</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="text-center">
+      <div class="w-12 h-12 rounded-full bg-gold/10 text-gold text-2xl flex items-center justify-center mx-auto mb-3">1</div>
+      <h3 class="text-sm font-medium text-primary">Start a Debate</h3>
+      <p class="text-xs text-secondary mt-1">Pose a question or topic for the community to discuss.</p>
+    </div>
+    <div class="text-center">
+      <div class="w-12 h-12 rounded-full bg-gold/10 text-gold text-2xl flex items-center justify-center mx-auto mb-3">2</div>
+      <h3 class="text-sm font-medium text-primary">Submit Claims</h3>
+      <p class="text-xs text-secondary mt-1">Share arguments and evidence to support your position.</p>
+    </div>
+    <div class="text-center">
+      <div class="w-12 h-12 rounded-full bg-gold/10 text-gold text-2xl flex items-center justify-center mx-auto mb-3">3</div>
+      <h3 class="text-sm font-medium text-primary">Vote & Verdict</h3>
+      <p class="text-xs text-secondary mt-1">Rate arguments and discover the winning perspective.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Verdicts -->
+<section class="card mb-8">
+  <h2 class="text-xl font-semibold text-primary mb-4">Featured Verdicts</h2>
+  <div class="space-y-4">
+    <% @featured_debates.each do |debate| %>
+      <div class="bg-surfaceAlt border border-border rounded-lg p-4">
+        <div class="flex items-center gap-2 flex-wrap mb-1">
+          <span class="badge-category"><%= debate.category.name %></span>
+          <span class="badge-phase text-green-400/80 bg-green-400/10 border-green-400/20">Verdict</span>
+        </div>
+        <h3 class="text-lg font-medium text-primary"><%= debate.title %></h3>
+        <p class="text-secondary text-sm mt-1"><%= debate.verdict&.truncate(150) %></p>
+        <%= link_to "Read full verdict", debate_path(debate), class: "text-xs text-gold hover:text-gold-light transition-premium mt-2 inline-block" %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<!-- Top Contributors -->
+<section class="card mb-8">
+  <h2 class="text-xl font-semibold text-primary mb-4">Top Contributors</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+    <% @top_contributors.each_with_index do |user, index| %>
+      <div class="flex items-center gap-3 bg-surfaceAlt border border-border rounded-lg p-3">
+        <div class="w-8 h-8 rounded-full bg-surfaceAlt border border-border flex items-center justify-center text-xs text-muted">
+          <%= user.display_name.first(2).upcase %>
+        </div>
+        <div>
+          <div class="text-sm font-medium text-primary"><%= user.display_name %></div>
+          <div class="text-xs text-muted"><%= user.claims.count %> claims</div>
+        </div>
+        <span class="ml-auto text-xs text-gold">#<%= index + 1 %></span>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="card mb-8">
+  <h2 class="text-xl font-semibold text-primary mb-4">Our Values</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="border border-border rounded-lg p-4">
+      <h3 class="text-sm font-medium text-primary">🧠 Critical Thinking</h3>
+      <p class="text-xs text-secondary mt-1">We encourage evidence-based reasoning and intellectual honesty.</p>
+    </div>
+    <div class="border border-border rounded-lg p-4">
+      <h3 class="text-sm font-medium text-primary">🤝 Respectful Discourse</h3>
+      <p class="text-xs text-secondary mt-1">Every opinion deserves to be heard and considered respectfully.</p>
+    </div>
+    <div class="border border-border rounded-lg p-4">
+      <h3 class="text-sm font-medium text-primary">📚 Learning Together</h3>
+      <p class="text-xs text-secondary mt-1">Every debate is an opportunity to learn and grow.</p>
+    </div>
+    <div class="border border-border rounded-lg p-4">
+      <h3 class="text-sm font-medium text-primary">🌍 Open Community</h3>
+      <p class="text-xs text-secondary mt-1">Debate Forum is open to everyone, regardless of background.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<%= render "home/guest/cta" %>
+  

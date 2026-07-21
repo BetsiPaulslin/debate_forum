@@ -1,0 +1,43 @@
+
+<%# ROOT REPLIES (parent_id is nil) %>
+<% if @reply.parent.blank? %>
+  <%# APPEND ROOT REPLY %>
+  <%= turbo_stream.append dom_id(@claim, 'replies') do %>
+    <%= render "replies/reply", reply: @reply, claim: @claim, debate: @debate, level: 1 %>
+  <% end %>
+
+  <%# UPDATE ROOT REPLY COUNTS %>
+  <%= turbo_stream.replace dom_id(@claim, 'replies-action') do %>
+    <%= render "debates/show/partials/reply_action_buttons", item: @claim %>
+  <% end %>
+
+  <%# CLEAR THE ROOT REPLY FORM %>
+  <%= turbo_stream.replace dom_id(@claim, 'reply-form') do %>
+    <div id="<%= dom_id(@claim, 'reply-form') %>" 
+      data-reply-target="form" 
+        class="mt-5 ml-8 pl-5 border-l border-border/60">
+      <%= render "replies/form", claim: @claim, parent: nil %>
+    </div>
+  <% end %>
+
+<% else %>
+  <%# NESTED REPLIES (parent_id is present) %>
+  <%# APPEND NESTED REPLY %>
+  <%= turbo_stream.append dom_id(@reply.parent, 'nested') do %>
+    <%= render "replies/reply", reply: @reply, claim: @claim, debate: @debate, level: 2 %>
+  <% end %>
+
+  <%# UPDATE NESTED REPLY COUNTS %>
+  <%= turbo_stream.replace dom_id(@reply.parent, 'replies-action') do %>
+    <%= render "debates/show/partials/reply_action_buttons", item: @reply.parent %>
+  <% end %>
+
+  <%# CLEAR NESTED REPLY FORM %>
+  <%= turbo_stream.replace dom_id(@reply.parent, 'nested-reply-form') do %>
+    <div id="<%= dom_id(@reply.parent, 'nested-reply-form') %>" 
+      data-reply-target="form" 
+        class="mt-5 ml-8 pl-5 border-l border-border/60">
+      <%= render "replies/form", claim: @claim, parent: @reply.parent %>
+    </div>
+  <% end %>
+<% end %>

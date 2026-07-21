@@ -1,0 +1,33 @@
+<div class="flex items-center gap-4 pt-2">
+  <div class="flex items-center gap-2">
+    <div class="w-5 h-5 rounded-full bg-surfaceAlt border border-border flex items-center justify-center text-[10px] text-muted">
+      <%= render "users/avatar", user: claim.user %>
+    </div>
+
+    <span class="text-xs text-secondary font-medium">
+      <%= claim.user&.display_name || "Unknown" %>
+    </span>
+  </div>
+
+  <%= render "debates/show/partials/reply_action_buttons", item: claim %>
+
+  <% if @debate.phase_after?(:voting) %>
+    <span class="text-muted">•</span>
+
+    <div class="flex items-center gap-1">
+      <span class="stars text-xs">
+        <%= claim.stars %>
+      </span>
+
+      <span class="text-secondary font-medium text-xs">
+        <%= claim.star_rating %>
+      </span>
+    </div>
+
+    <span class="text-muted">•</span>
+
+    <span class="text-xs font-medium text-muted">
+      <%= pluralize(claim.ratings_count, "Rating") %>
+    </span>
+  <% end %>
+</div>

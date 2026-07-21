@@ -1,0 +1,42 @@
+<%# Append new debate cards to the list %>
+<%= turbo_stream.append "debate-list" do %>
+  <% @debates.each do |debate| %>
+    <%= render "debates/index/debate_card", debate: debate %>
+  <% end %>
+<% end %>
+
+<%# Replace the next_page frame with a new one if more pages exist %>
+<% if @next_page.present? %>
+  <%= turbo_stream.replace "next_page" do %>
+    <%= turbo_frame_tag "next_page",
+          src: debates_path(page: @next_page, format: :turbo_stream, **filter_params),
+          loading: :lazy,
+          class: "block mt-4" do %>
+      
+      <div class="text-center py-8">
+        <div class="inline-block animate-spin rounded-full h-8 w-8 border-2 border-gold border-t-transparent"></div>
+        <p class="text-muted text-sm mt-2">Loading more debates...</p>
+      </div>
+      
+    <% end %>
+  <% end %>
+<% else %>
+  <%# Remove the frame and show end of list %>
+  <%= turbo_stream.remove "next_page" %>
+  <%= turbo_stream.append "debate-list" do %>
+    <div id="end-of-list" class="text-center py-8">
+      <p class="text-muted text-sm">You've reached the end of the list</p>
+    </div>
+  <% end %>
+<% end %>
+
+<%# Update meta info if needed %>
+<%= turbo_stream.update "results-meta" do %>
+  <div id="results-meta" class="flex items-center justify-between text-xs text-muted mb-3">
+    <span>
+      Showing <span class="text-primary font-medium"><%= @debates.count %></span> 
+      of <span class="text-primary font-medium"><%= @total_count %></span> debates
+    </span>
+    <span class="hidden sm:inline">Updated <%= time_ago_in_words(Time.current) %> ago</span>
+  </div>
+<% end %>

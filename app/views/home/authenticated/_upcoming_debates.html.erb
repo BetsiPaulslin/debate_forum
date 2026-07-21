@@ -1,0 +1,20 @@
+<div class="card">
+  <div class="section-header">
+    <h2>Upcoming Debates</h2>
+    <span class="count"><%= @upcoming_debates.count %></span>
+  </div>
+  
+  <% if @upcoming_debates.any? %>
+    <% @upcoming_debates.each do |debate| %>
+      <div class="upcoming-item">
+        <%= link_to debate.title, debate_path(debate), class: "debate-link" %>
+        <span class="meta"><%= debate_starts_in(debate) %></span>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <div>No upcoming debates.</div>
+      <div class="sub">Check back later for new debates.</div>
+    </div>
+  <% end %>
+</div>

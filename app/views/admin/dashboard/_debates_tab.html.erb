@@ -1,0 +1,40 @@
+<div class="space-y-6">
+  <%# Create Debate Form %>
+  <section>
+    <h2 class="text-sm font-semibold text-primary mb-3 border-b border-border pb-2">Create Debate</h2>
+    <div class="bg-surface border border-border rounded-lg p-5">
+      <%= turbo_frame_tag "debate_form" do %>
+        <%= render "admin/debates/form", debate: @debate%>
+      <% end %>
+    </div>
+  </section>
+
+  <%# Scheduled Debates Table %>
+  <section>
+    <div class="flex items-center justify-between border-b border-border pb-2 mb-3">
+      <h2 class="text-sm font-semibold text-primary">Scheduled Debates</h2>
+      <span class="text-xs text-muted"><span id="debate-count"><%= @debates.count %></span> debates</span>
+    </div>
+    <div class="bg-surface border border-border rounded-lg overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-border/40 text-xs text-muted uppercase tracking-wider">
+              <th class="text-left py-3 px-4 font-medium">Title</th>
+              <th class="text-left py-3 px-4 font-medium">Category</th>
+              <th class="text-left py-3 px-4 font-medium">Phase</th>
+              <th class="text-left py-3 px-4 font-medium hidden lg:table-cell">Starts</th>
+              <th class="text-left py-3 px-4 font-medium hidden xl:table-cell">Discussion Ends</th>
+              <th class="text-left py-3 px-4 font-medium hidden xl:table-cell">Voting Ends</th>
+              <th class="text-right py-3 px-4 font-medium">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="debates">
+            <%= render partial: "admin/dashboard/debate_row", collection: @debates, as: :debate %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>

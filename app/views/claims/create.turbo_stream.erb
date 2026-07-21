@@ -1,0 +1,25 @@
+#Append new claim
+<% if @debate.claims.count == 1 %>
+  <%= turbo_stream.replace "claims" do %>
+    <%= render "debates/show/partials/claim_card",
+      claim: @claim %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.prepend "claims" do %>
+    <%= render "debates/show/partials/claim_card",
+        claim: @claim %>
+  <% end %>
+<% end %>
+
+#reset form
+<%= turbo_stream.replace "claimForm" do %>
+  <%= render "claims/form",
+      debate: @debate,
+      claim: @debate.claims.build %>
+<% end %>
+
+#Successful notice message
+<%= turbo_stream.replace "toast" do %>
+  <%= render "shared/toast",
+      message: "Claim posted successfully!", type: "success" %>
+<% end %>

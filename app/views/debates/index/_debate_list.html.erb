@@ -1,0 +1,28 @@
+<%# app/views/debates/_debate_list.html.erb %>
+
+<div id="debate-list">
+  <% debates.each do |debate| %>
+    <%= render "debates/index/debate_card", debate: debate %>
+  <% end %>
+</div>
+
+<!-- Sentinel for lazy loading -->
+<% if has_more %>
+  <div id="sentinel" data-page="<%= debates.current_page + 1 %>" 
+       data-controller="lazy-load"
+       data-action="intersection->lazy-load#loadMore">
+  </div>
+<% end %>
+
+<!-- Loading Indicator -->
+<div id="loading-indicator" class="text-center py-8 hidden">
+  <div class="inline-block animate-spin rounded-full h-8 w-8 border-2 border-gold border-t-transparent"></div>
+  <p class="text-muted text-sm mt-2">Loading more debates...</p>
+</div>
+
+<!-- End of list -->
+<% unless has_more %>
+  <div id="end-of-list" class="text-center py-8">
+    <p class="text-muted text-sm">You've reached the end of the list</p>
+  </div>
+<% end %>

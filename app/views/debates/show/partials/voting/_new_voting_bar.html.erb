@@ -1,0 +1,34 @@
+<div id="newVotestickyBar" class="sticky-bottom-bar" data-vote-progress-target="stickyBar">
+  <div class="flex items-center gap-4 text-sm flex-1 min-w-0">
+    <span class="text-secondary whitespace-nowrap">
+      Voting Progress
+    </span>
+
+    <span
+      class="text-primary font-medium whitespace-nowrap"
+      data-vote-progress-target="stickyProgressLabel">
+      0 / <%= total_arguments %> rated
+    </span>
+
+    <div class="mini-progress">
+      <div
+        class="mini-fill"
+        data-vote-progress-target="stickyProgressBar"
+        style="width: 0%">
+      </div>
+    </div>
+
+    <span
+      class="text-xs text-muted whitespace-nowrap"
+      data-vote-progress-target="stickyPercentage">
+      0%
+    </span>
+  </div>
+
+  <%= f.submit "Submit Final Votes",
+      disabled: true,
+      class: "bg-gold/20 border border-gold/40 text-gold font-semibold px-6 py-2 rounded-md transition-premium text-sm hover:bg-gold hover:text-black disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer",
+      data: {
+        vote_progress_target: "submitButton"
+      } %>
+</div>

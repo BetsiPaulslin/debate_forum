@@ -1,0 +1,31 @@
+<div id="section-account" class="tab-content active">
+    <div class="bg-surface border border-border rounded-lg p-6">
+        <h2 class="text-base font-semibold text-primary mb-1">Account</h2>
+        <p class="text-xs text-muted mb-5">Manage your account credentials and settings.</p>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" value="alice@debateforum.org" class="form-input text-grey-200" disabled>
+            <div class="form-hint">We'll send account notifications to this address.</div>
+        </div>
+
+        <!-- Change Password -->
+        <%= button_to "Send password reset link",
+              user_password_path,
+              params: { user: { email: current_user.email } },
+              class: "btn btn-primary" %>
+
+        <!-- Danger Zone -->
+        <div class="danger-zone mt-5">
+            <div class="danger-title mb-2">Danger Zone</div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-sm text-primary">Delete Account</div>
+                    <div class="text-xs text-muted">Permanently remove your account and all associated data.</div>
+                </div>
+                <button class="btn btn-danger text-sm" onclick="if(confirm('Are you sure you want to delete your account? This cannot be undone.')) showToast('Account deletion requested.')">Delete Account</button>
+            </div>
+        </div>
+    </div>
+</div>

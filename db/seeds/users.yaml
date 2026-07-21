@@ -1,0 +1,121 @@
+# db/seeds/users.yml
+users:
+  - email: "admin@debateforum.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Admin"
+    biography: "Platform administrator with 10+ years in community moderation and debate facilitation."
+    contribution_philosophy: "Fostering meaningful intellectual discourse through structured debate and evidence-based reasoning."
+    admin: true
+
+  - email: "dr.alex.chen@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Dr. Alex Chen"
+    biography: "Policy analyst and former diplomat with expertise in international relations and conflict resolution. Published author on diplomatic negotiation."
+    contribution_philosophy: "Arguments should be built on verifiable facts, not emotion. Precision in language leads to precision in thought."
+    admin: false
+
+  - email: "maya.patel.phd@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Maya Patel, PhD"
+    biography: "Cognitive scientist and researcher exploring the intersection of psychology and debate. Studies how cognitive biases affect argumentation."
+    contribution_philosophy: "Understanding cognitive biases makes for better arguments. Self-awareness is the first step to effective debate."
+    admin: false
+
+  - email: "prof.james.wilson@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Prof. James Wilson"
+    biography: "Philosophy professor specializing in ethics and logic at Oxford University. Author of 'The Art of Reasoned Debate'."
+    contribution_philosophy: "A well-structured argument is a thing of beauty. Logic and rhetoric should work together, not against each other."
+    admin: false
+
+  - email: "sarah.johnson.esq@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Sarah Johnson, Esq."
+    biography: "Environmental lawyer and climate policy advocate with 15 years experience in international environmental law."
+    contribution_philosophy: "The best arguments are backed by data and compassion. Facts tell the story, but empathy makes it heard."
+    admin: false
+
+  - email: "michael.rodriguez.jd@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Michael Rodriguez, JD"
+    biography: "Legal scholar and constitutional law expert. Former Supreme Court clerk with specialization in First Amendment rights."
+    contribution_philosophy: "Precision in language leads to precision in thought. Every word matters in a legal argument."
+    admin: false
+
+  - email: "emily.wong.tech@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Emily Wong"
+    biography: "Technology ethicist and AI governance researcher at Stanford University's Human-Centered AI Institute."
+    contribution_philosophy: "Progress must be guided by ethical reasoning. Technology should serve humanity, not the other way around."
+    admin: false
+
+  - email: "david.kim.econ@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "David Kim, PhD"
+    biography: "Economist specializing in behavioral economics and public policy. Research focuses on economic decision-making and incentives."
+    contribution_philosophy: "Human behavior is the foundation of all economic arguments. Understanding psychology is key to understanding economics."
+    admin: false
+
+  - email: "lisa.thompson@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Lisa Thompson"
+    biography: "Science communicator and public health advocate. Former CDC communications director with expertise in health policy."
+    contribution_philosophy: "Complex ideas should be accessible to everyone. Clear communication is a form of intellectual respect."
+    admin: false
+
+  - email: "robert.brown.polisci@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Robert Brown, PhD"
+    biography: "Political scientist and democracy researcher. Studies political participation, civic engagement, and deliberative democracy."
+    contribution_philosophy: "Debate is the heartbeat of democracy. Informed citizens make informed choices."
+    admin: false
+
+  - email: "maria.garcia.edu@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Maria Garcia, M.Ed"
+    biography: "Educator and curriculum designer with 15 years experience in K-12 education and critical thinking programs."
+    contribution_philosophy: "Teaching critical thinking creates better debaters. Education is the foundation of rational discourse."
+    admin: false
+
+  - email: "test.user@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Test User"
+    biography: "Test account for exploring the platform and its features. Here to learn and participate."
+    contribution_philosophy: "Learning through active participation. Every debate is an opportunity to grow."
+    admin: false
+
+  - email: "demo.user@debateforum.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Demo User"
+    biography: "Demo account showcasing debate forum features. Here to demonstrate the art of structured debate."
+    contribution_philosophy: "Demonstrating the art of structured debate through quality participation."
+    admin: false
+
+  - email: "anna.schmidt@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Anna Schmidt"
+    biography: "Climate scientist and environmental policy researcher. Focuses on sustainable development and climate adaptation."
+    contribution_philosophy: "Science and policy must work together. Data-driven arguments create lasting change."
+    admin: false
+
+  - email: "thomas.anderson@email.com"
+    password: "password123"
+    password_confirmation: "password123"
+    display_name: "Thomas Anderson"
+    biography: "Technology entrepreneur and venture capitalist. Invests in clean energy and sustainable technology startups."
+    contribution_philosophy: "Innovation solves problems. Practical solutions trump theoretical debates."
+    admin: false

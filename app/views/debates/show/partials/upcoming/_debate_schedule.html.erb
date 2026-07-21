@@ -1,0 +1,43 @@
+<section>
+<h2 class="text-sm font-semibold text-primary mb-2.5 border-b border-border pb-2">Debate Schedule</h2>
+  <div class="bg-surface border border-border rounded-lg p-4">
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
+      <div>
+        <div class="text-muted uppercase tracking-wider text-[9px]">Upcoming</div>
+        <div class="text-gold font-medium text-xs mt-0.5">
+          <%= @debate.starts_at.strftime("%b %-d, %H:%M UTC") %>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-muted uppercase tracking-wider text-[9px]">Discussion</div>
+        <div class="text-secondary text-xs mt-0.5">
+          <%= @debate.discussion_starts_at.strftime("%b %-d") %> –
+          <%= @debate.discussion_ends_at.strftime("%b %-d") %>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-muted uppercase tracking-wider text-[9px]">Voting</div>
+        <div class="text-secondary text-xs mt-0.5">
+          <%= @debate.voting_starts_at.strftime("%b %-d") %> –
+          <%= @debate.voting_ends_at.strftime("%b %-d") %>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-muted uppercase tracking-wider text-[9px]">Verdict</div>
+        <div class="text-secondary text-xs mt-0.5">
+          <%= @debate.verdict_at.strftime("%b %-d, %H:%M UTC") %>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-muted uppercase tracking-wider text-[9px]">Archive</div>
+        <div class="text-secondary text-xs mt-0.5">
+          <%= @debate.archive_at.strftime("%b %-d") %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+<div class="bg-surface border border-border rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <span class="text-xs text-muted uppercase tracking-wider">Final Verdict</span>
+
+    <div class="flex items-baseline gap-3">
+      <span class="text-lg font-bold text-primary">
+        <%= @verdict[:winner].to_s.capitalize %> Position
+      </span>
+
+      <span class="text-gold text-xl font-semibold">
+        <%= number_to_percentage(@verdict[:con_percentage], precision: 0) %>
+      </span>
+
+      <span class="text-xs text-secondary">
+        <%= "+#{@verdict[:margin]}%" %> margin
+      </span>
+    </div>
+  </div>
+
+  <div class="text-xs text-secondary">
+    <span class="text-muted">Based on</span>
+    <%= @verdict[:total_votes] %> votes
+  </div>
+</div>

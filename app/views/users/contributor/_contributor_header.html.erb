@@ -1,0 +1,40 @@
+<header class="space-y-4">
+  <div class="flex items-center gap-2 text-xs text-muted uppercase tracking-wider">
+    <span>Debate Portfolio</span>
+    <span class="w-px h-3 bg-border"></span>
+    <span class="text-gold">● Established Contributor</span>
+    <% if is_own_profile %>
+      <span class="ml-2 text-[10px] text-gold border border-gold/30 px-2 py-0.5 rounded-full">Your Profile</span>
+    <% end %>
+  </div>
+
+  <div class="flex flex-wrap items-start gap-6">
+    <div class="w-16 h-16 rounded-full bg-surfaceAlt border border-border overflow-hidden flex-shrink-0">
+      <%= render "users/avatar", user: user %>
+    </div>
+
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center flex-wrap gap-3">
+        <h1 class="text-2xl md:text-3xl font-bold text-primary"><%= user.display_name %></h1>
+        <span class="reputation-title">✦ Distinguished Contributor</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs text-secondary mt-1 flex-wrap">
+        <span>Joined <%= user.created_at.strftime("%b %Y") %></span>
+        <span class="text-muted">•</span>
+        <span><%= stats[:debates_participated] %> debates participated</span>
+        <span class="trust-badge">✓ Trusted Debater</span>
+      </div>
+
+      <p class="text-secondary text-sm leading-relaxed mt-2 max-w-xl">
+        <%= user.biography.presence || "Passionate about thoughtful debate and evidence-based arguments." %>
+      </p>
+
+      <% if is_own_profile %>
+        <%= link_to edit_user_path(user), class: "btn btn-secondary btn-sm mt-2" do %>
+          Edit Profile
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</header>

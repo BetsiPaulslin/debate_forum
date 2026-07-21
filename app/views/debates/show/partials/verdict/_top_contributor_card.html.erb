@@ -1,0 +1,26 @@
+<div class="contributor-card top rounded-lg p-4 flex items-center justify-between flex-wrap gap-3">
+  <div class="flex items-center gap-3">
+    <span class="text-2xl"><%#= contributor.rank_emoji %></span>
+
+    <div>
+      <div class="text-sm font-medium text-primary">
+        <%= contributor.display_name %>
+      </div>
+
+      <div class="text-xs text-muted">
+        <%= contributor.claims_count %> claims ·
+        <%= contributor.contribution_score %> total ratings
+      </div>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3 text-xs">
+    <span class="badge-excellent px-2 py-0.5 rounded-full">
+      Excellent <%= contributor.excellent_ratings %>
+    </span>
+
+    <span class="badge-good px-2 py-0.5 rounded-full">
+      Good <%= contributor.good_ratings %>
+    </span>
+  </div>
+</div>

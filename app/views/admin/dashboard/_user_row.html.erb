@@ -1,0 +1,30 @@
+<tr class="table-row-hover border-b border-border/20 transition-premium" id="user-<%= user.id %>">
+  <td class="py-3 px-4">
+    <div class="flex items-center gap-2">
+      <div class="w-6 h-6 rounded-full bg-surfaceAlt border border-border flex items-center justify-center text-[8px] text-muted overflow-hidden">
+        <%= image_tag user.avatar.attached? ? user.avatar : "https://api.dicebear.com/7.x/avataaars/svg?seed=#{user.username}&backgroundColor=b6e3f4", alt: "", class: "w-full h-full object-cover" %>
+      </div>
+      <span class="text-primary font-medium"><%= user.display_name %></span>
+    </div>
+  </td>
+  <td class="py-3 px-4 text-secondary hidden md:table-cell"><%= user.email %></td>
+  <td class="py-3 px-4 text-secondary hidden lg:table-cell"><%= user.admin? ? "Admin" : "User" %></td>
+  <td class="py-3 px-4 text-secondary hidden md:table-cell"><%= user.created_at.strftime("%b %d, %Y") %></td>
+  <td class="py-3 px-4">
+    <span class="badge-phase <%= user.active? ? 'badge-discussion' : 'badge-upcoming' %> text-[8px]">
+      <%= user.active? ? "Active" : "Suspended" %>
+    </span>
+  </td>
+  <td class="py-3 px-4 text-right" data-controller="dropdown">
+    <div data-controller="dropdown">
+      <button
+        type="button"
+        data-action="click->dropdown#toggle"
+        class="rounded-md p-2 text-muted hover:bg-surfaceAlt hover:text-primary transition-colors">
+        <%= heroicon "ellipsis-vertical", variant: :solid, options: { class: "h-5 w-5" } %>
+      </button>
+
+      <%= render "admin/dashboard/user_row_actions", user: user %>
+    </div>
+  </td>
+</tr>

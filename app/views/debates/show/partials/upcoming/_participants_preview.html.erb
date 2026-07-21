@@ -1,0 +1,59 @@
+<div class="flex items-center gap-4 text-xs text-secondary bg-surface border border-border rounded-lg px-5 py-2.5">
+  <span class="text-muted uppercase tracking-wider">Registered</span>
+
+  <% if @debate.participants.count > 0 %>
+    <div class="avatar-stack">
+      <% @debate.participants.limit(4).each do |participant| %>
+        <div class="avatar">
+          <% if participant.avatar.attached? %>
+            <%= image_tag participant.avatar, alt: participant.display_name %>
+          <% else %>
+            <%= image_tag "https://api.dicebear.com/7.x/avataaars/svg?seed=#{participant.id}",
+                  alt: participant.display_name %>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if @debate.participants.count > 4 %>
+        <div class="avatar more">
+          +<%= @debate.participants.count - 4 %>
+        </div>
+      <% end %>
+    </div>
+
+    <span class="text-primary font-medium">
+      <%= pluralize(@debate.participant_count, "participant") %>
+    </span>
+
+    <span class="text-muted ml-auto">
+      <% if current_user.participating_in?(@debate) %>
+        <%= button_to "Leave discussion",
+                      leave_debate_path(@debate),
+                      method: :delete,
+                      class: "rounded-md border border-red-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-red-500 hover:bg-red-50 transition-colors cursor-pointer",
+                      data: { confirm: "Are you sure you want to leave this debate?" } %>
+      <% else %>
+        <%= button_to "Join the discussion",
+                      join_debate_path(@debate),
+                      method: :post,
+                      class: "rounded-md border border-gold/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold hover:bg-gold/10 transition-colors cursor-pointer" %>
+      <% end %>
+    </span>
+    
+  <% else %>
+    <div class="avatar-stack">
+      <div class="avatar border border-dashed border-border bg-surface flex items-center justify-center text-muted font-medium">
+        +
+      </div>
+    </div>
+
+    <span class="text-primary font-medium">No participants yet</span>
+
+    <span class="ml-auto">
+      <%= button_to "Be the first to join",
+      join_debate_path(@debate),
+      method: :post,
+      class: "rounded-md border border-gold/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold hover:bg-gold/10 transition-colors cursor-pointer" %>
+    </span>
+  <% end %>
+</div>

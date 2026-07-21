@@ -1,0 +1,14 @@
+<div class="bg-gradient-to-br from-gold/5 via-surface/60 to-surface/40 border border-gold/10 rounded-2xl p-8 text-center">
+  <h2 class="text-2xl font-medium text-primary">Ready to join the debate?</h2>
+  <p class="text-secondary text-sm max-w-xl mx-auto mt-1">
+    Create an account to start your own debates, vote, and shape the verdict.
+  </p>
+  <div class="flex flex-wrap justify-center gap-3 mt-5">
+    <%= link_to new_user_registration_path, class: "btn btn-primary px-8 py-2.5 text-sm font-medium" do %>
+      Sign up free
+    <% end %>
+    <%= link_to about_path, class: "btn btn-secondary px-8 py-2.5 text-sm font-medium" do %>
+      Learn more
+    <% end %>
+  </div>
+</div>

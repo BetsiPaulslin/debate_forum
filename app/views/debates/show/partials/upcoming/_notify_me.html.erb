@@ -1,0 +1,17 @@
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border">
+  <div>
+    <div class="text-sm font-medium text-primary">
+      Get notified when discussion opens
+    </div>
+
+    <div class="text-xs text-secondary">
+      We'll send you a reminder.
+    </div>
+  </div>
+
+  <%= button_tag type: "button",
+      class: "notify-btn bg-gold hover:bg-gold-light text-black font-semibold py-2 px-6 rounded-md transition-premium text-sm flex items-center gap-2" do %>
+    <%= heroicon "bell", variant: :outline, options: { class: "h-5 w-5" } %>
+    Notify Me
+  <% end %>
+</div>

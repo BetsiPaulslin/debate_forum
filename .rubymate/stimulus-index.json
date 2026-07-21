@@ -1,0 +1,622 @@
+{
+  "version": 1,
+  "indexedAt": 1784571066271,
+  "controllers": {
+    "avatar-preview": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/avatar_preview_controller.js",
+      "targets": [
+        "input",
+        "image"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "preview",
+          "line": 6
+        }
+      ],
+      "classes": [],
+      "mtime": 1783348240927.087
+    },
+    "hello": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/hello_controller.js",
+      "targets": [],
+      "values": [],
+      "outlets": [],
+      "actions": [],
+      "classes": [],
+      "mtime": 1783013750428.1873
+    },
+    "countdown": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/countdown_controller.js",
+      "targets": [
+        "days",
+        "hours",
+        "minutes",
+        "seconds"
+      ],
+      "values": [
+        {
+          "name": "targetTime",
+          "type": "String"
+        }
+      ],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "update",
+          "line": 20
+        },
+        {
+          "name": "if",
+          "line": 23
+        }
+      ],
+      "classes": [],
+      "mtime": 1783452827821.0845
+    },
+    "password-toggle": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/password_toggle_controller.js",
+      "targets": [
+        "input",
+        "icon"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "toggle",
+          "line": 6
+        },
+        {
+          "name": "eyeIcon",
+          "line": 16
+        },
+        {
+          "name": "eyeOffIcon",
+          "line": 23
+        }
+      ],
+      "classes": [],
+      "mtime": 1783017349158.1072
+    },
+    "dropdown": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/dropdown_controller.js",
+      "targets": [
+        "menu"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "toggle",
+          "line": 6
+        },
+        {
+          "name": "hide",
+          "line": 10
+        }
+      ],
+      "classes": [],
+      "mtime": 1783956665342.9473
+    },
+    "tabs": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/tabs_controller.js",
+      "targets": [
+        "tab",
+        "panel"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "switch",
+          "line": 14
+        },
+        {
+          "name": "show",
+          "line": 19
+        }
+      ],
+      "classes": [],
+      "mtime": 1784051069520.6572
+    },
+    "username": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/username_controller.js",
+      "targets": [
+        "hidden",
+        "form"
+      ],
+      "values": [
+        {
+          "name": "delay",
+          "type": "Number"
+        }
+      ],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "check",
+          "line": 13
+        }
+      ],
+      "classes": [],
+      "mtime": 1783056663598.416
+    },
+    "profile-interests": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/profile_interests_controller.js",
+      "targets": [
+        "tagContainer",
+        "search",
+        "results",
+        "hiddenFields",
+        "topics"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "filter",
+          "line": 22
+        },
+        {
+          "name": "if",
+          "line": 25
+        },
+        {
+          "name": "renderResults",
+          "line": 38
+        },
+        {
+          "name": "if",
+          "line": 39
+        },
+        {
+          "name": "select",
+          "line": 60
+        },
+        {
+          "name": "remove",
+          "line": 74
+        },
+        {
+          "name": "renderTags",
+          "line": 83
+        },
+        {
+          "name": "syncHiddenFields",
+          "line": 100
+        },
+        {
+          "name": "keydown",
+          "line": 111
+        },
+        {
+          "name": "if",
+          "line": 112
+        },
+        {
+          "name": "if",
+          "line": 117
+        },
+        {
+          "name": "hideResults",
+          "line": 125
+        }
+      ],
+      "classes": [],
+      "mtime": 1783101468232.1924
+    },
+    "toast": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/toast_controller.js",
+      "targets": [
+        "message"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "if",
+          "line": 7
+        }
+      ],
+      "classes": [],
+      "mtime": 1783434347751.897
+    },
+    "vote-progress": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/vote_progress_controller.js",
+      "targets": [
+        "progressBar",
+        "progressLabel",
+        "percentage",
+        "remaining",
+        "excellent",
+        "good",
+        "moderate",
+        "weak",
+        "stickyProgressBar",
+        "stickyProgressLabel",
+        "stickyPercentage",
+        "stickyBar",
+        "submitButton"
+      ],
+      "values": [
+        {
+          "name": "total",
+          "type": "Number"
+        }
+      ],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "update",
+          "line": 29
+        },
+        {
+          "name": "refreshCounts",
+          "line": 34
+        },
+        {
+          "name": "if",
+          "line": 50
+        },
+        {
+          "name": "updateUI",
+          "line": 58
+        }
+      ],
+      "classes": [],
+      "mtime": 1784571065885.593
+    },
+    "interests": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/interests_controller.js",
+      "targets": [
+        "inputs"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "toggle",
+          "line": 12
+        },
+        {
+          "name": "updateUI",
+          "line": 26
+        },
+        {
+          "name": "syncInput",
+          "line": 35
+        }
+      ],
+      "classes": [],
+      "mtime": 1783966890586.6118
+    },
+    "admin-tabs": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/admin_tabs_controller.js",
+      "targets": [
+        "tab"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "switch",
+          "line": 7
+        }
+      ],
+      "classes": [],
+      "mtime": 1784050538762.8596
+    },
+    "vote": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/vote_controller.js",
+      "targets": [
+        "input"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "vote",
+          "line": 6
+        }
+      ],
+      "classes": [],
+      "mtime": 1784570898218.387
+    },
+    "tag-input": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/tag_input_controller.js",
+      "targets": [
+        "input",
+        "hidden",
+        "tagList"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "parseTags",
+          "line": 15
+        },
+        {
+          "name": "addTag",
+          "line": 20
+        },
+        {
+          "name": "removeTag",
+          "line": 39
+        },
+        {
+          "name": "updateInput",
+          "line": 47
+        },
+        {
+          "name": "renderTags",
+          "line": 51
+        },
+        {
+          "name": "if",
+          "line": 52
+        },
+        {
+          "name": "updateCount",
+          "line": 67
+        },
+        {
+          "name": "if",
+          "line": 71
+        },
+        {
+          "name": "if",
+          "line": 73
+        },
+        {
+          "name": "handleKeydown",
+          "line": 85
+        },
+        {
+          "name": "if",
+          "line": 86
+        },
+        {
+          "name": "if",
+          "line": 91
+        },
+        {
+          "name": "handleInput",
+          "line": 99
+        }
+      ],
+      "classes": [],
+      "mtime": 1784058941141.3328
+    },
+    "reply": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/reply_controller.js",
+      "targets": [
+        "replies",
+        "form",
+        "button",
+        "count"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "toggleReplies",
+          "line": 12
+        },
+        {
+          "name": "if",
+          "line": 16
+        },
+        {
+          "name": "showReplies",
+          "line": 23
+        },
+        {
+          "name": "if",
+          "line": 24
+        },
+        {
+          "name": "hideReplies",
+          "line": 30
+        },
+        {
+          "name": "if",
+          "line": 31
+        },
+        {
+          "name": "showReplyForm",
+          "line": 38
+        },
+        {
+          "name": "if",
+          "line": 42
+        },
+        {
+          "name": "hideReplyForm",
+          "line": 49
+        },
+        {
+          "name": "if",
+          "line": 52
+        },
+        {
+          "name": "hideAllForms",
+          "line": 59
+        },
+        {
+          "name": "if",
+          "line": 61
+        },
+        {
+          "name": "updateCount",
+          "line": 71
+        },
+        {
+          "name": "if",
+          "line": 73
+        },
+        {
+          "name": "if",
+          "line": 76
+        },
+        {
+          "name": "focusTextarea",
+          "line": 83
+        },
+        {
+          "name": "if",
+          "line": 85
+        },
+        {
+          "name": "if",
+          "line": 93
+        }
+      ],
+      "classes": [],
+      "mtime": 1784231027210.7786
+    },
+    "discussion-vote": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/discussion_vote_controller.js",
+      "targets": [
+        "count",
+        "upvote",
+        "downvote"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "upvote",
+          "line": 6
+        },
+        {
+          "name": "downvote",
+          "line": 11
+        },
+        {
+          "name": "discussionVote",
+          "line": 16
+        },
+        {
+          "name": "if",
+          "line": 25
+        },
+        {
+          "name": "if",
+          "line": 34
+        },
+        {
+          "name": "removeVote",
+          "line": 55
+        },
+        {
+          "name": "getCurrentVote",
+          "line": 70
+        }
+      ],
+      "classes": [],
+      "mtime": 1784202540631.601
+    },
+    "confirmation": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/confirmation_controller.js",
+      "targets": [
+        "modal",
+        "overlay",
+        "title",
+        "message",
+        "confirmButton"
+      ],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "open",
+          "line": 8
+        },
+        {
+          "name": "if",
+          "line": 17
+        },
+        {
+          "name": "if",
+          "line": 23
+        },
+        {
+          "name": "if",
+          "line": 26
+        },
+        {
+          "name": "if",
+          "line": 29
+        },
+        {
+          "name": "show",
+          "line": 36
+        },
+        {
+          "name": "if",
+          "line": 37
+        },
+        {
+          "name": "if",
+          "line": 41
+        },
+        {
+          "name": "close",
+          "line": 47
+        },
+        {
+          "name": "if",
+          "line": 48
+        },
+        {
+          "name": "if",
+          "line": 52
+        },
+        {
+          "name": "confirm",
+          "line": 58
+        },
+        {
+          "name": "if",
+          "line": 64
+        },
+        {
+          "name": "cancel",
+          "line": 76
+        },
+        {
+          "name": "handleKeydown",
+          "line": 82
+        },
+        {
+          "name": "if",
+          "line": 83
+        }
+      ],
+      "classes": [],
+      "mtime": 1784283423675.5413
+    },
+    "debate-filter": {
+      "filePath": "/home/acer/rails/debate_forum/app/javascript/controllers/debate_filter_controller.js",
+      "targets": [],
+      "values": [],
+      "outlets": [],
+      "actions": [
+        {
+          "name": "search",
+          "line": 4
+        },
+        {
+          "name": "sort",
+          "line": 12
+        }
+      ],
+      "classes": [],
+      "mtime": 1784304375021.9387
+    }
+  }
+}

@@ -1,0 +1,32 @@
+<div class="mod-card bg-surface border border-border rounded-lg p-4" id="report-<%= report.id %>" data-moderation-target="card">
+  <div class="space-y-2">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs text-secondary font-medium"><%= report.debate_title %></span>
+          <span class="badge-phase badge-upcoming text-[8px]">Reported</span>
+        </div>
+        <div class="mod-context mt-1">
+          <span class="text-muted text-[10px] uppercase tracking-wider">Original Claim</span>
+          <p class="text-xs highlight mt-0.5"><%= report.claim_content %></p>
+        </div>
+        <div class="mod-context mt-1">
+          <span class="text-muted text-[10px] uppercase tracking-wider">Reported Reply</span>
+          <p class="text-xs highlight mt-0.5"><%= report.reply_content %></p>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 text-xs text-muted">
+      <span>⚠️ <%= report.reason %></span>
+      <span>•</span>
+      <span>Reported by <%= report.reporter_name %></span>
+      <span>•</span>
+      <span><%= time_ago_in_words(report.created_at) %> ago</span>
+    </div>
+    <div class="flex items-center gap-2 pt-1">
+      <%#= button_to "Approve", admin_moderation_approve_path(report), method: :patch, class: "btn btn-primary text-xs py-1 px-3", data: { turbo_confirm: "Approve this claim?" } %>
+      <%#= button_to "Remove", admin_moderation_remove_path(report), method: :delete, class: "btn btn-danger text-xs py-1 px-3", data: { turbo_confirm: "Remove this claim?" } %>
+      <%#= button_to "Suspend User", admin_moderation_suspend_path(report.user), method: :patch, class: "btn btn-secondary text-xs py-1 px-3", data: { turbo_confirm: "Suspend this user?" } %>
+    </div>
+  </div>
+</div>

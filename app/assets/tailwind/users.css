@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+.strength-bar {
+    height: 3px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    margin-top: 0.3rem;
+}
+
+.strength-bar .fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease, background 0.3s ease;
+    width: 0%;
+}
+
+.strength-bar .fill.weak {
+    width: 25%;
+    background: #cf6679;
+}
+
+.strength-bar .fill.fair {
+    width: 50%;
+    background: var(--color-accent);
+}
+
+.strength-bar .fill.good {
+    width: 75%;
+    background: #7cb342;
+}
+
+.strength-bar .fill.strong {
+    width: 100%;
+    background: #2d8a4e;
+}
+
+.password-requirements {
+    font-size: 0.65rem;
+    color: #555555;
+    margin-top: 0.25rem;
+}
+
+.password-requirements .req {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.05rem 0;
+}
+
+.password-requirements .req .check {
+    color: #555555;
+    font-size: 0.6rem;
+}
+
+.password-requirements .req .check.done {
+    color: #2d8a4e;
+}
+
+.username-status {
+    font-size: 0.65rem;
+    margin-top: 0.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.username-status.available {
+    color: #2d8a4e;
+}
+
+.username-status.unavailable {
+    color: #cf6679;
+}
+
+.username-status.checking {
+    color: var(--color-accent);
+}
+
+/* Interest chips */
+.interest-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #777777;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.interest-chip:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-secondary);
+}
+
+.interest-chip.selected {
+    background: rgba(212, 160, 23, 0.08);
+    border-color: rgba(212, 160, 23, 0.15);
+    color: var(--color-accent);
+}
+
+.settings-nav .nav-item {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #777777;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    text-align: left;
+    width: 100%;
+}
+
+.settings-nav .nav-item:hover {
+    color: var(--color-secondary);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.settings-nav .nav-item.active {
+    color: var(--color-accent);
+    background: rgba(212, 160, 23, 0.04);
+}
+
+.settings-nav .nav-item .icon {
+    margin-right: 0.5rem;
+    opacity: 0.5;
+}
+
+.settings-nav .nav-item.active .icon {
+    opacity: 1;
+}
+
+.avatar-preview {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.danger-zone {
+    border: 1px solid rgba(207, 102, 121, 0.12);
+    border-radius: 8px;
+    background: rgba(207, 102, 121, 0.02);
+    padding: 1rem 1.25rem;
+}
+
+.danger-zone .danger-title {
+    color: #cf6679;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+@media (max-width: 768px) {
+    .settings-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        gap: 0;
+    }
+
+    .settings-nav .nav-item {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.7rem;
+        white-space: nowrap;
+    }
+
+    .settings-nav .nav-item .icon {
+        margin-right: 0.25rem;
+    }
+
+    .settings-layout {
+        flex-direction: column;
+    }
+
+    .settings-sidebar {
+        width: 100% !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

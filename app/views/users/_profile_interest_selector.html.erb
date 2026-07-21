@@ -1,0 +1,43 @@
+<div data-controller="profile-interests">
+  <label class="form-label">Discussion Interests</label>
+
+  <!-- Selected interests -->
+  <div
+    class="flex flex-wrap gap-2 mb-3"
+    data-profile-interests-target="tagContainer">
+  </div>
+
+  <!-- Search -->
+  <div class="relative">
+    <%= text_field_tag nil,
+          nil,
+          class: "form-input",
+          placeholder: "Search interests...",
+          autocomplete: "off",
+          data: {
+            profile_interests_target: "search",
+            action: "input->profile-interests#filter keydown->profile-interests#keydown"
+          } %>
+
+    <div
+      class="autocomplete-list hidden"
+      data-profile-interests-target="results">
+    </div>
+  </div>
+
+  <!-- Hidden fields -->
+  <div data-profile-interests-target="hiddenFields">
+    <% @user.interests.each do |interest| %>
+      <%= hidden_field_tag "user[interests][]", interest %>
+    <% end %>
+  </div>
+
+  <!-- Available interests -->
+  <%= hidden_field_tag :available_interests,
+        Category.pluck(:name).to_json,
+        data: { profile_interests_target: "topics" } %>
+
+  <p class="form-hint">
+    Search and select topics you're interested in.
+  </p>
+</div>

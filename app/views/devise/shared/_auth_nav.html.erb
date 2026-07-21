@@ -1,0 +1,31 @@
+<nav class="h-14 w-full border-b border-border bg-bg/90 backdrop-blur-sm sticky top-0 z-50 flex-shrink-0">
+  <div class="max-w-[1150px] mx-auto px-6 h-full flex items-center justify-between">
+
+    <%= link_to "Debate Forum", root_path,
+        class: "text-primary font-semibold tracking-wide text-base" %>
+
+    <div class="flex items-center gap-5">
+
+      <%= link_to "About", about_path,
+          class: "nav-link hidden sm:inline" %>
+
+      <%= link_to "Browse Debates", root_path,
+          class: "nav-link hidden sm:inline" %>
+
+      <%= link_to "Guidelines", guidelines_path,
+          class: "nav-link hidden sm:inline" %>
+
+      <%= link_to "Help", help_path,
+          class: "nav-link hidden sm:inline" %>
+      
+      <div class="flex items-center gap-2">
+        <%= link_to "Log In", new_user_session_path,
+            class: "btn btn-secondary text-xs px-4 py-1.5" %>
+            
+        <%= link_to "Sign Up", new_user_registration_path,
+            class: "btn btn-primary text-xs px-4 py-1.5" %>
+      </div>
+
+    </div>
+  </div>
+</nav>

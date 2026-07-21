@@ -1,0 +1,48 @@
+<%= form_with model: @user do |f| %>
+  <div id="section-notifications" class="tab-content active">
+    <div class="bg-surface border border-border rounded-lg p-6">
+      <h2 class="text-base font-semibold text-primary mb-1">Notifications</h2>
+      <p class="text-xs text-muted mb-5">
+        Manage your debate-related notification preferences.
+      </p>
+
+      <div class="space-y-3">
+        <% notifications = {
+          debate_invitations: ["Debate Invitations", "Get notified when you're invited to a new debate."],
+          replies: ["Replies to Your Arguments", "Get notified when someone replies to your claims."],
+          mentions: ["Mentions", "Get notified when you're mentioned in a discussion."],
+          voting_phase: ["Voting Phase Notifications", "Get notified when debates enter the voting phase."],
+          verdict_announcements: ["Debate Verdict Announcements", "Get notified when debate verdicts are published."],
+          moderator_announcements: ["Moderator Announcements", "Get notified about platform updates and moderation notices."]
+        } %>
+
+        <% notifications.each_with_index do |(key, (title, description)), index| %>
+          <div class="flex items-center justify-between py-2 <%= 'border-b border-border/20' unless index == notifications.size - 1 %>">
+            <div>
+              <div class="text-sm text-primary"><%= title %></div>
+              <div class="text-xs text-muted"><%= description %></div>
+            </div>
+
+            <label class="toggle">
+              <%= hidden_field_tag "user[notification_preferences][#{key}]", "0" %>
+
+              <%= check_box_tag(
+                    "user[notification_preferences][#{key}]",
+                    "1",
+                    @user.notification_preferences&.fetch(key.to_s, true) == "1",
+                    class: "hidden"
+                  ) %>
+
+              <span class="slider"></span>
+            </label>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="flex items-center gap-3 mt-5 pt-5 border-t border-border/30">
+        <%= f.submit "Save Changes", class: "btn btn-primary" %>
+        <%= link_to "Cancel", edit_user_path(@user), class: "btn btn-secondary" %>
+      </div>
+    </div>
+  </div>
+<% end %>

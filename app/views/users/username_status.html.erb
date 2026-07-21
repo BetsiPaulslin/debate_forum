@@ -1,0 +1,20 @@
+<%= turbo_frame_tag "username_status" do %>
+  <% if @username.blank? %>
+    <div id="usernameStatus"></div>
+
+  <% elsif @username.length < 3 %>
+    <div id="usernameStatus" class="username-status unavailable">
+      Username must be at least 3 characters.
+    </div>
+
+  <% elsif @available %>
+    <div id="usernameStatus" class="username-status available">
+      ✓ Username is available
+    </div>
+
+  <% else %>
+    <div id="usernameStatus" class="username-status unavailable">
+      ✗ Username is already taken
+    </div>
+  <% end %>
+<% end %>

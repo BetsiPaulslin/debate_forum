@@ -1,0 +1,48 @@
+<div class="space-y-6">
+  <section>
+    <h2 class="text-sm font-semibold text-primary mb-3 border-b border-border pb-2">Needs Attention</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <% @attention_items.each do |item| %>
+        <div class="attention-item bg-surface border border-border rounded-lg p-4 flex items-start gap-3">
+          <span class="text-gold text-sm mt-0.5"><%= item[:icon] %></span>
+          <div>
+            <div class="text-sm text-primary font-medium"><%= item[:title] %></div>
+            <p class="text-xs text-secondary"><%= item[:description] %></p>
+            <span class="text-[9px] text-gold/70"><%= item[:action] %></span>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-sm font-semibold text-primary mb-3 border-b border-border pb-2">Upcoming Lifecycle</h2>
+    <div class="bg-surface border border-border rounded-lg p-4 space-y-2 text-sm">
+      <% @upcoming_transitions.each do |transition| %>
+        <div class="flex justify-between items-center border-b border-border/20 pb-2 last:border-b-0">
+          <span class="text-secondary">
+            "<%= transition[:debate_title] %>" → <span class="text-gold"><%= transition[:next_phase].titleize %></span>
+          </span>
+          <span class="text-xs text-muted"><%= distance_of_time_in_words(Time.current, transition[:time]) %></span>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-sm font-semibold text-primary mb-3 border-b border-border pb-2">Recent Activity</h2>
+    <div class="bg-surface border border-border rounded-lg p-4">
+      <div class="space-y-0">
+        <% @recent_activities.each do |activity| %>
+          <div class="activity-item flex items-center gap-3 text-sm">
+            <span class="text-gold text-sm"><%= activity[:icon] %></span>
+            <span class="text-secondary flex-1">
+              <%= activity[:message].html_safe %>
+            </span>
+            <span class="text-xs text-muted"><%= time_ago_in_words(activity[:time]) %> ago</span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+</div>

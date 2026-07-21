@@ -1,0 +1,42 @@
+<section class="card">
+  <div class="section-header">
+    <h2>Community Activity</h2>
+    <span class="count">Live</span>
+  </div>
+
+  <% if @grouped_community_activities.present? %>
+    <% @grouped_community_activities.each do |date_group, activities| %>
+      <div class="text-[10px] font-medium uppercase tracking-widest text-muted mt-1 mb-1.5">
+        <%= date_group %>
+      </div>
+
+      <% activities.each do |activity| %>
+        <div class="feed-item">
+          <div class="flex items-start gap-3 w-full">
+            <span class="icon mt-0.5">
+              <%= icon activity.icon_name, class: "h-4 w-4 text-gold" %>
+            </span>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-primary"><%= activity.display_title %></span>
+                <% if activity.badge_label.present? %>
+                  <span class="badge"><%= activity.badge_label %></span>
+                <% end %>
+              </div>
+              <div class="text-xs text-secondary mt-0.5"><%= activity.display_subtitle %></div>
+              <% if activity.display_preview.present? %>
+                <div class="text-[10px] text-muted mt-0.5"><%= activity.display_preview %></div>
+              <% end %>
+              <div class="text-[10px] text-muted mt-0.5"><%= time_ago_in_words(activity.created_at) %></div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <div>No community activity yet.</div>
+      <div class="sub">Be the first to start a debate!</div>
+    </div>
+  <% end %>
+</section>

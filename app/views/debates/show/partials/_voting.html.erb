@@ -1,0 +1,57 @@
+<div data-controller="vote-progress" data-vote-progress-total-value="<%= @claims.length %>">
+  <%= form_with url: debate_final_votes_path(@debate), method: :post do |f| %>
+      <main class="flex-grow w-full max-w-[1150px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10" 
+        >
+        <!-- Content Column -->
+        <section class="lg:col-span-8 space-y-7">
+          <header class="space-y-4">
+            <!-- debate header -->
+            <%= render "debates/show/partials/phase_header" %>
+
+            <!-- Compact metadata row -->
+            <%= render "debates/show/partials/meta_row" %>
+
+            <!-- Lifecycle Tracker -->
+            <%= render "debates/show/partials/lifecycle_tracker" %>
+          </header>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <%= render "shared/stat_card", label: "Arguments", value: @claims.length %>
+
+            <%= render "shared/stat_card", label: "Votes Cast", value: @debate.final_votes.count %>
+
+            <%= render "shared/stat_card", label: "Participants", value: @debate.participants.count %>
+          </div>
+          <% if @debate.final_votes.present? %>
+            <!-- Vote submitted Banner -->
+            <%= render "debates/show/partials/voting/vote_submitted_banner" %>
+          <% else %>
+            <!-- Locked Discussion Banner -->
+            <%= render "debates/show/partials/voting/discussion_locked_banner" %>
+          <% end %>
+          <!-- Arguments Section -->
+          <%= render "debates/show/partials/voting/arguments_list" %>
+        </section>
+        <!-- Sidebar Column -->
+        <aside class="lg:col-span-4 space-y-8">
+          
+          <div class="sticky top-24 space-y-6">
+
+              <!-- Card 1: Voting Guidelines -->
+              <%= render "debates/show/partials/voting/sidebar/voting_guidelines" %>
+
+              <!-- Card 2: Voting Progress (enhanced) -->
+              <%= render "debates/show/partials/voting/sidebar/voting_progress", total_arguments: @claims.length %>
+
+              <!-- Card 3: Your Selections -->
+              <%= render "debates/show/partials/voting/sidebar/selection_summary" %>
+
+              <!-- Card 4: Voting Tips (new) -->
+              <%= render "debates/show/partials/voting/sidebar/voting_tips" %>
+
+          </div>
+        </aside>
+      </main>
+      <!-- Sticky Bottom Voting Bar (enhanced with mini progress) -->
+      <%= render "debates/show/partials/voting/sticky_voting_bar", f: f, total_arguments: @claims.length %>
+    <% end %>
+</div>

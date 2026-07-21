@@ -1,0 +1,42 @@
+<main class="flex-grow w-full max-w-[1150px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+  <!-- Content Column -->
+  <section class="lg:col-span-8 space-y-7">
+    <header class="space-y-4">
+      <!-- debate header -->
+      <%= render "debates/show/partials/phase_header" %>
+
+      <!-- Compact metadata row -->
+      <%= render "debates/show/partials/meta_row" %>
+
+      <!-- Lifecycle Tracker -->
+      <%= render "debates/show/partials/lifecycle_tracker" %>
+    </header>
+    <!-- Countdown (primary focal point) -->
+    <%= render "debates/show/partials/countdown" %>
+    <!-- Participation Preview banner -->
+    <div id="participants_preview">
+      <%= render "debates/show/partials/upcoming/participants_preview" %>
+    </div>
+    <!-- Participation Guidelines (compact checklist) -->
+    <%= render "debates/show/partials/upcoming/participation_guidelines" %>
+    <!-- Expected Discussion Topics (3 compact cards) -->
+    <%= render "debates/show/partials/upcoming/expected_topic_discussion" %>
+    <!-- Debate Schedule (condensed timeline) -->
+    <%= render "debates/show/partials/upcoming/debate_schedule" %>
+    <!-- Participation Notice (compact, replaces disabled panels) -->
+    <%= render "debates/show/partials/upcoming/participation_notice" %>
+    <!-- CTA with Notify Me (gold reserved for primary action) -->
+    <%= render "debates/show/partials/upcoming/notify_me" %>
+  </section>
+  <!-- Sidebar Column -->
+  <section class="lg:col-span-4">
+    <aside class="space-y-5">
+      <div class="sticky top-24 space-y-5">
+        <!-- Debate Information (merged Current Status + Debate Info) -->
+        <%= render "debates/show/partials/upcoming/debate_info" %>
+        <!-- Discussion Opens Soon (enhanced reminder) -->
+        <%= render "debates/show/partials/upcoming/discussion_reminder" %>
+      </div>
+    </aside>
+  </section>
+</main>

@@ -1,0 +1,50 @@
+<% level ||= 1 %>
+
+<div id="<%= dom_id(reply) %>" 
+  class="<%= 'ml-8 pl-5 border-l border-border/60 space-y-5' if level > 1 %>"
+     data-controller="reply"
+     data-reply-count="<%= reply.reply_count %>">
+  
+  <div class="group relative">
+    <div class="flex gap-4">
+      <!-- Content -->
+      <div class="flex-1 space-y-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="w-5 h-5 rounded-full bg-surfaceAlt border border-border flex items-center justify-center text-[10px] text-muted">
+            <%= render "users/avatar", user: reply&.user %>
+          </div>
+          <span class="text-xs font-medium text-primary">
+            <%= reply.user&.display_name || "Unknown" %>
+          </span>
+          <span class="text-[11px] text-muted">
+            • <%= time_ago_in_words(reply.created_at) %> ago
+          </span>
+        </div>
+
+        <p class="text-sm text-secondary leading-relaxed">
+          <%= reply.body %>
+        </p>
+
+        <!-- Reply Actions -->
+        <%= render "debates/show/partials/reply_action_buttons", item: reply %>
+
+        <!-- Nested Replies -->
+        <div id="<%= dom_id(reply, 'nested') %>" 
+          data-reply-target="replies" class="<%= 'hidden' unless reply.replies.any? %> mt-4 space-y-4">
+          <% reply.nested_replies.each do |nested_reply| %>
+            <%= level %>
+            <%= render "replies/reply", reply: nested_reply, claim: claim, debate: @debate, level: level + 1 %>
+          <% end %>
+        </div>
+
+        <!-- Nested Reply Form -->
+        <div id="<%= dom_id(reply, 'nested-reply-form') %>" 
+          data-reply-target="form" 
+            class="hidden mt-5 ml-8 pl-5 border-l border-border/60">
+          <%= render "replies/form", claim: claim, parent: reply %>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</div>

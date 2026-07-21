@@ -1,0 +1,14 @@
+<section class="flex flex-wrap items-center gap-3 pt-1">
+  <%= link_to debates_path,
+      class: "bg-gold hover:bg-gold-light text-black font-semibold py-2 px-5 rounded-md transition-premium text-sm group flex items-center gap-2" do %>
+    <span>Browse More Debates</span>
+    <%= heroicon "arrow-right", variant: :outline, options: { class: "h-5 w-5" } %>
+  <% end %>
+
+  <% if current_user.admin? %>
+    <%= link_to new_debate_path,
+        class: "bg-surface hover:bg-surfaceAlt border border-border text-primary font-medium py-2 px-5 rounded-md transition-premium text-sm" do %>
+      Start a New Debate
+    <% end %>
+  <% end %>
+</section>

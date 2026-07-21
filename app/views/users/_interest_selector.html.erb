@@ -1,0 +1,24 @@
+<div data-controller="interests" data-interests-variant-value="signup">
+  <label class="form-label">Interests</label>
+
+  <div class="flex flex-wrap gap-1.5">
+    <% Category.pluck(:name).each do |interest| %>
+
+      <button
+        type="button"
+        class="interest-chip"
+        data-action="click->interests#toggle"
+        data-interest="<%= interest %>">
+        <%= interest %>
+      </button>
+
+    <% end %>
+  </div>
+  <div data-interests-target="inputs"></div>
+
+
+
+  <p class="text-xs text-muted mt-1">
+    Select one or more interests.
+  </p>
+</div>

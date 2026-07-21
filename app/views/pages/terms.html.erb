@@ -1,0 +1,111 @@
+   <!-- Header -->
+    <header class="text-center mb-10">
+      <h1 class="text-4xl font-bold text-primary tracking-tight">
+        Terms of <span class="text-gold">Service</span>
+      </h1>
+      <p class="text-secondary text-lg max-w-2xl mx-auto mt-2">
+        Please read these terms carefully before using Debate Forum.
+      </p>
+      <div class="text-xs text-muted mt-2">Last updated: <%= Date.current.strftime("%B %d, %Y") %></div>
+    </header>
+    
+    <div class="space-y-6">
+      
+      <!-- 1. Acceptance -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">1. Acceptance of Terms</h3>
+        <p class="text-secondary text-sm leading-relaxed mt-1">
+          By using Debate Forum, you agree to these terms. If you do not agree, 
+          please do not use the platform.
+        </p>
+      </div>
+      
+      <!-- 2. User Accounts -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">2. User Accounts</h3>
+        <ul class="text-secondary text-sm leading-relaxed mt-1 space-y-1">
+          <li>• You are responsible for maintaining the security of your account.</li>
+          <li>• You are responsible for all activity on your account.</li>
+          <li>• You must be at least 15 years old to use this platform.</li>
+        </ul>
+      </div>
+      
+      <!-- 3. User Content -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">3. User Content</h3>
+        <ul class="text-secondary text-sm leading-relaxed mt-1 space-y-1">
+          <li>• You retain ownership of your content.</li>
+          <li>• You grant us a license to display and distribute your content.</li>
+          <li>• You are responsible for the content you post.</li>
+          <li>• We reserve the right to remove content that violates our guidelines.</li>
+        </ul>
+      </div>
+      
+      <!-- 4. Prohibited Conduct -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">4. Prohibited Conduct</h3>
+        <ul class="text-secondary text-sm leading-relaxed mt-1 space-y-1">
+          <li>• Harassment, hate speech, and personal attacks are prohibited.</li>
+          <li>• Spam and self-promotion are prohibited.</li>
+          <li>• Impersonation of others is prohibited.</li>
+          <li>• Illegal activities are prohibited.</li>
+          <li>• Any attempt to manipulate the platform is prohibited.</li>
+        </ul>
+      </div>
+      
+      <!-- 5. Moderation -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">5. Moderation</h3>
+        <ul class="text-secondary text-sm leading-relaxed mt-1 space-y-1">
+          <li>• We reserve the right to moderate all content.</li>
+          <li>• We may remove content or suspend accounts at our discretion.</li>
+          <li>• Decisions by moderators are final.</li>
+        </ul>
+      </div>
+      
+      <!-- 6. Intellectual Property -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">6. Intellectual Property</h3>
+        <p class="text-secondary text-sm leading-relaxed mt-1">
+          The Debate Forum platform, including its design, code, and branding, 
+          is our intellectual property. You may not reproduce or copy it without permission.
+        </p>
+      </div>
+      
+      <!-- 7. Disclaimer -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">7. Disclaimer</h3>
+        <p class="text-secondary text-sm leading-relaxed mt-1">
+          The platform is provided "as is." We do not guarantee the accuracy or 
+          reliability of any content. Use the platform at your own risk.
+        </p>
+      </div>
+      
+      <!-- 8. Termination -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">8. Termination</h3>
+        <p class="text-secondary text-sm leading-relaxed mt-1">
+          We may terminate or suspend your account at any time for violation 
+          of these terms or for any other reason.
+        </p>
+      </div>
+      
+      <!-- 9. Changes -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">9. Changes to Terms</h3>
+        <p class="text-secondary text-sm leading-relaxed mt-1">
+          We may update these terms from time to time. Continued use of the platform 
+          constitutes acceptance of the updated terms.
+        </p>
+      </div>
+      
+      <!-- 10. Contact -->
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">10. Contact</h3>
+        <p class="text-secondary text-sm leading-relaxed mt-1">
+          Questions about these terms? Contact us at:
+          <%= mail_to "support@debate-forum.com", "support@debate-forum.com", class: "text-gold hover:text-gold-light" %>
+        </p>
+      </div>
+      
+    </div>

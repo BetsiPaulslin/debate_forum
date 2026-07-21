@@ -1,0 +1,30 @@
+<div class="bg-surface border border-border rounded-lg p-5 border-l-2 border-gold/30">
+  <h3 class="text-xs font-bold uppercase tracking-widest text-muted mb-2">
+    👤 Your Contribution
+  </h3>
+
+  <div class="space-y-1 text-sm">
+    <div class="flex justify-between">
+      <span class="text-secondary">Claims</span>
+      <span class="text-primary font-medium">
+        <%= @current_user_stats[:claims_count] %>
+      </span>
+    </div>
+
+    <div class="flex justify-between">
+      <span class="text-secondary">Total Ratings</span>
+      <span class="text-primary font-medium">
+        <%= @current_user_stats[:total_ratings] %>
+      </span>
+    </div>
+
+    <div class="flex justify-between text-xs text-muted border-t border-border/80 pt-2 mt-2">
+      <span>Excellent: <%= @current_user_stats[:excellent] %></span>
+      <span>Good: <%= @current_user_stats[:good] %></span>
+      <span>Moderate: <%= @current_user_stats[:moderate] %></span>
+      <span>Weak: <%= @current_user_stats[:weak] %></span>
+    </div>
+
+    
+  </div>
+</div>

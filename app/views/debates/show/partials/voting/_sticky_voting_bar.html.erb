@@ -1,0 +1,6 @@
+<% if @debate.final_votes.present? %>
+  <%#= render "debates/show/partials/voting/pending_voting_bar",f: f, total_arguments: @claims.size %>
+  <%= render "debates/show/partials/voting/submitted_voting_bar",f: f, total_arguments: @claims.size %>
+<% else %>
+  <%= render "debates/show/partials/voting/new_voting_bar", f: f, total_arguments: @claims.size %>
+<% end %>

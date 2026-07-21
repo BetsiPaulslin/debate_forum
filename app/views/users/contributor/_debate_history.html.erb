@@ -1,0 +1,28 @@
+<%# app/views/users/_debate_history.html.erb %>
+
+<% debate_history ||= [] %>
+
+<section>
+  <h2 class="text-sm font-semibold text-primary mb-3 border-b border-border pb-2">Debate History</h2>
+
+  <div class="bg-surface border border-border rounded-lg p-4">
+    <div class="space-y-0">
+      <% if debate_history.any? %>
+        <% debate_history.each do |debate| %>
+          <div class="timeline-item flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div>
+              <span class="text-primary font-medium"><%= debate.title %></span>
+              <span class="text-xs text-muted ml-2"><%= debate.phase.capitalize %></span>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-muted">
+              <span><%= debate.created_at.strftime("%b %Y") %></span>
+              <%= link_to "View", debate_path(debate), class: "btn btn-ghost text-[10px]" %>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="text-muted text-sm py-2">No debate history yet.</p>
+      <% end %>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,2 @@
+module FinalVotesHelper
+end

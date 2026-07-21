@@ -1,0 +1,8 @@
+<%= turbo_stream.update "participants_preview" do %>
+  <%= render "debates/show/partials/upcoming/participants_preview" %>
+<% end %>
+
+<%= turbo_stream.replace "toast" do %>
+  <%= render "shared/toast",
+      message: "You've joined the debate!", type: "success" %>
+<% end %>

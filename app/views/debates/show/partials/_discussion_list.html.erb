@@ -1,0 +1,28 @@
+<section class="space-y-8">
+  <div class="flex items-center justify-between border-b border-border pb-4">
+      <h2 class="text-xl font-semibold text-textMain flex items-center gap-2">
+          <%= heroicon "chat-bubble-bottom-center-text", variant: :outline, options: { class: "h-5 w-5 text-gold" } %>
+          Discussion Floor
+          <span
+              class="text-sm font-normal text-muted ml-2 bg-surface px-2 py-0.5 rounded border border-white/5"><%= @claims_count %>
+              Active Arguments</span>
+      </h2>
+
+      <!-- Sort Dropdown (Visual Only) -->
+      <div class="relative group">
+          <button
+              class="text-sm text-muted hover:text-textMain flex items-center gap-1 transition-colors">
+              Sort by: Top Voted
+              <%= heroicon "chevron-down", variant: :outline, options: { class: "h-4 w-4" } %>
+          </button>
+      </div>
+  </div>
+
+  <%= turbo_frame_tag "claims" do %>
+    <% if @claims.blank? %>
+      <div class="text-center text-secondary">Be the first to share your argument and start the discussion.</div>
+    <% else %>
+      <%= render partial: "debates/show/partials/claim_card", collection: @claims, as: :claim %>
+    <% end %>
+  <% end %>
+</section>

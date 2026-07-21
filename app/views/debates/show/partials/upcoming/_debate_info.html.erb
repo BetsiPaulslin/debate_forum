@@ -1,0 +1,49 @@
+<div class="bg-surface border border-border rounded-lg p-5">
+  <h3 class="text-xs font-bold uppercase tracking-widest text-muted mb-3">
+    Debate Information
+  </h3>
+
+  <div class="space-y-2 text-sm">
+    <div class="flex justify-between border-b border-border/40 pb-2">
+      <span class="text-secondary">Status</span>
+      <span class="text-gold font-medium">
+        <%= @debate.phase.titleize %>
+      </span>
+    </div>
+
+    <div class="flex justify-between border-b border-border/40 pb-2">
+      <span class="text-secondary">Participants</span>
+      <span class="text-primary font-medium">
+        <%= @participants_count %>
+      </span>
+    </div>
+
+    <div class="flex justify-between border-b border-border/40 pb-2">
+      <span class="text-secondary">Discussion Opens</span>
+      <span class="text-primary font-medium">
+        <%= @debate.discussion_starts_at.strftime("%b %-d, %H:%M") %>
+      </span>
+    </div>
+
+    <div class="flex justify-between border-b border-border/40 pb-2">
+      <span class="text-secondary">Voting Opens</span>
+      <span class="text-primary font-medium">
+        <%= @debate.voting_starts_at.strftime("%b %-d, %H:%M") %>
+      </span>
+    </div>
+
+    <div class="flex justify-between border-b border-border/40 pb-2">
+      <span class="text-secondary">Verdict</span>
+      <span class="text-primary font-medium">
+        <%= @debate.verdict_at.strftime("%b %-d, %H:%M") %>
+      </span>
+    </div>
+
+    <div class="flex justify-between">
+      <span class="text-secondary">Duration</span>
+      <span class="text-primary font-medium">
+        <%= debate_duration(@debate) %> total
+      </span>
+    </div>
+  </div>
+</div>

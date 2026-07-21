@@ -1,0 +1,58 @@
+<tr class="table-row-hover border-b border-border/20 transition-premium" id="<%= dom_id(debate) %>">
+  <td class="py-3 px-4 text-primary font-medium"><%= debate.title %></td>
+  <td class="py-3 px-4 text-secondary"><%= debate.category.name %></td>
+  <td class="py-3 px-4">
+    <span class="badge-phase">
+      <%= debate.phase.titleize %>
+    </span>
+  </td>
+  <td class="py-3 px-4 text-secondary hidden lg:table-cell"><%= debate.starts_at.strftime("%b %d, %H:%M") %></td>
+  <td class="py-3 px-4 text-muted hidden xl:table-cell"><%= debate.discussion_ends_at.strftime("%b %d, %H:%M") %></td>
+  <td class="py-3 px-4 text-muted hidden xl:table-cell"><%= debate.voting_ends_at.strftime("%b %d, %H:%M") %></td>
+  <td class="py-3 px-4 text-right">
+    <% edit_enabled = debate.upcoming? || debate.discussion? || debate.voting? %>
+    <% delete_enabled = debate.upcoming? %>
+
+    <div class="flex items-center justify-end gap-1">
+      <!-- View -->
+    <%= link_to debate_path(debate),
+          class: "rounded-md p-2 text-gold-dark hover:text-gold-light transition-colors",
+          data: { turbo_frame: "_top" },
+          title: "View" do %>
+        <%= heroicon "eye", variant: :outline, options: { class: "h-5 w-5" } %>
+      <% end %>
+
+      <!-- Edit -->
+      <%= link_to(
+            edit_enabled ? edit_admin_debate_path(debate) : "#",
+            class: class_names(
+              "rounded-md p-2 transition-colors",
+              "text-gold-dark hover:text-gold-light" => edit_enabled,
+              "text-muted opacity-50 cursor-not-allowed" => !edit_enabled
+            ),
+            title: "Edit",
+            data: { turbo_frame: "debate_form" } 
+          ) do %>
+        <%= heroicon "pencil", variant: :outline, options: { class: "h-5 w-5" } %>
+      <% end %>
+
+      <!-- Delete -->
+      <%= button_to admin_debate_path(debate),
+          method: :delete,
+          disabled: !delete_enabled,
+          form: {
+            data: {
+              turbo_confirm: "Are you sure you want to delete this debate? This action cannot be undone?"
+            }
+          },
+          class: class_names(
+            "rounded-md p-2 transition-colors",
+            "text-gold-dark hover:text-gold-light" => delete_enabled,
+            "text-muted opacity-50 cursor-not-allowed" => !delete_enabled
+          ),
+          title: "Delete" do %>
+        <%= heroicon "trash", variant: :outline, options: { class: "h-5 w-5" } %>
+      <% end %>
+    </div>
+  </td> 
+</tr>

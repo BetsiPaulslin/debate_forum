@@ -1,0 +1,37 @@
+<section class="card">
+  <div class="section-header">
+    <h2>Your Impact</h2>
+    
+    <%= link_to user_profile_path(current_user.username), class: "flex gap-1 items-center btn btn-ghost text-xs text-muted hover:text-secondary" do %>
+      View Profile
+      <%= heroicon "chevron-right", variant: :outline, options: { class: "h-4 w-4" } %>
+    <% end %>
+  </div>
+  
+  <div class="grid grid-cols-3 md:grid-cols-6 gap-3 flex">
+    <div class="stat">
+      <span class="value"><%= @user_stats[:reputation] %></span>
+      <span class="label">Reputation</span>
+    </div>
+    <div class="stat">
+      <span class="value">#<%= @user_stats[:rank] %></span>
+      <span class="label">Rank</span>
+    </div>
+    <div class="stat">
+      <span class="value"><%= @user_stats[:claims_count] %></span>
+      <span class="label">Claims</span>
+    </div>
+    <div class="stat">
+      <span class="value"><%= @user_stats[:wins_count] %></span>
+      <span class="label">Wins</span>
+    </div>
+    <div class="stat">
+      <span class="value"><%= @user_stats[:avg_rating] %></span>
+      <span class="label">Avg Rating</span>
+    </div>
+    <div class="stat">
+      <span class="value"><%= @user_stats[:debates_count] %></span>
+      <span class="label">Debates</span>
+    </div>
+  </div>
+</section>

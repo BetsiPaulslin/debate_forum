@@ -1,0 +1,50 @@
+<div class="px-6">
+  <%= render "debates/index/filter_bar", 
+                categories: @categories, 
+                selected_category: @selected_category,
+                selected_phase: @selected_phase,
+                sort_by: @sort_by,
+                search_query: @search_query %>
+      
+  <!-- Results -->
+  <div class="flex flex-col lg:flex-row gap-8">
+    <div class="flex-1 min-w-0">
+      
+      <!-- Results Meta -->
+      <%#= render "debates/index/results_meta", 
+                  debates: @debates, 
+                  total_count: @total_count %>
+      
+      <!-- Debate Cards -->
+      <div id="debate-list">
+        <% if @debates.any? %>
+          <% @debates.each do |debate| %>
+            <%= render "debates/index/debate_card", debate: debate %>
+          <% end %>
+        <% else %>
+          <%= render "shared/empty_state", 
+                      title: "No debates found",
+                      message: "Try adjusting your filters or search terms." %>
+        <% end %>
+      </div>
+
+      <% if @next_page.present? %>
+        <%= turbo_frame_tag "next_page",
+              src: debates_path(page: @next_page, format: :turbo_stream, **filter_params),
+              loading: :lazy,
+              class: "block mt-4" do %>
+          
+          <div class="text-center py-8">
+            <div class="inline-block animate-spin rounded-full h-8 w-8 border-2 border-gold border-t-transparent"></div>
+            <p class="text-muted text-sm mt-2">Loading more debates...</p>
+          </div>
+          
+        <% end %>
+      <% else %>
+        <div class="text-center py-8">
+          <p class="text-muted text-sm">You've reached the end of the list</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

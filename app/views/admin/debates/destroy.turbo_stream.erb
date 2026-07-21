@@ -1,0 +1,7 @@
+<%= turbo_stream.remove dom_id(@debate) %>
+<%= turbo_stream.update "debate-count", @debates_count %>
+
+<%= turbo_stream.replace "toast" do %>
+  <%= render "shared/toast",
+      message: "Debate destroyed successfully!", type: "success" %>
+<% end %>

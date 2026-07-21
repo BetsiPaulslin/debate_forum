@@ -1,0 +1,29 @@
+<div class="bg-atmosphere min-h-screen flex flex-col">
+  <div class="flex-grow w-full max-w-[1150px] mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+    <!-- Content Column -->
+    <section class="lg:col-span-8 space-y-8">
+
+      <%= render "users/contributor/contributor_header", user: @user, stats: @stats, is_own_profile: @is_own_profile %>
+
+      <%= render "users/contributor/reputation_summary", stats: @stats %>
+
+      <%= render "users/contributor/featured_contributions", featured_contributions: @featured_contributions %>
+
+      <%= render "users/contributor/debate_history", debate_history: @debate_history %>
+
+      <%= render "users/contributor/awards", awards: @awards %>
+
+      <%= render "users/contributor/contribution_philosophy", user: @user %>
+
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="sticky top-24 space-y-6">
+        <%= render "users/contributor/sidebar", user: @user, stats: @stats, frequently_debated_topics: @frequently_debated_topics %>
+      </div>
+    </aside>
+
+  </div>
+</div>

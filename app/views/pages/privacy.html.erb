@@ -1,0 +1,68 @@
+
+    
+    <header class="text-center mb-10">
+      <h1 class="text-4xl font-bold text-primary tracking-tight">
+        Privacy <span class="text-gold">Policy</span>
+      </h1>
+      <p class="text-secondary text-lg max-w-2xl mx-auto mt-2">
+        How we collect, use, and protect your data.
+      </p>
+      <div class="text-xs text-muted mt-2">Last updated: <%= Date.current.strftime("%B %d, %Y") %></div>
+    </header>
+    
+    <div class="space-y-6">
+      
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">1. Information We Collect</h3>
+        <ul class="text-secondary text-sm leading-relaxed mt-1 space-y-1">
+          <li>• Account information (email, username)</li>
+          <li>• Content you create (claims, replies)</li>
+          <li>• Interactions (votes, activity)</li>
+          <li>• Usage data (pages visited, time spent)</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">2. How We Use Your Data</h3>
+        <ul class="text-secondary text-sm leading-relaxed mt-1 space-y-1">
+          <li>• To moderate content and enforce guidelines</li>
+          <li>• To personalize your experience</li>
+          <li>• To communicate with you about updates</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">3. Data Security</h3>
+        <p class="text-secondary text-sm leading-relaxed mt-1">
+          We take reasonable measures to protect your data. However, no method 
+          of transmission is 100% secure.
+        </p>
+      </div>
+      
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">4. Third-Party Services</h3>
+        <p class="text-secondary text-sm leading-relaxed mt-1">
+          We do not sell your data. We use third-party services (like hosting) 
+          that may process data on our behalf.
+        </p>
+      </div>
+      
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">5. Your Rights</h3>
+        <ul class="text-secondary text-sm leading-relaxed mt-1 space-y-1">
+          <li>• Access your data</li>
+          <li>• Correct your data</li>
+          <li>• Delete your account</li>
+          <li>• Opt out of communications</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h3 class="text-lg font-semibold text-primary">6. Contact</h3>
+        <p class="text-secondary text-sm leading-relaxed mt-1">
+          Questions about privacy? Contact us at:
+          <%= mail_to "privacy@debate-forum.com", "privacy@debate-forum.com", class: "text-gold hover:text-gold-light" %>
+        </p>
+      </div>
+      
+    </div>

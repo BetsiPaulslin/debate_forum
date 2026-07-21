@@ -1,0 +1,53 @@
+.tab-btn {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 0;
+}
+
+.tab-btn:hover {
+  color: var(--color-secondary);
+}
+
+.tab-btn.active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Moderation card */
+.mod-card {
+  border-left: 2px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.2s ease;
+}
+
+.mod-card:hover {
+  border-left-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.mod-context {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.8rem;
+  color: #888888;
+}
+
+.mod-context .highlight {
+  color: var(--color-secondary);
+}
