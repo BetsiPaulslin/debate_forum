@@ -1,0 +1,64 @@
+<%# app/views/admin/moderation_reports/_ai_reviewed_report_card.html.erb %>
+
+<div class="mod-card bg-surface border border-blue-500/30 rounded-lg p-4 hover:border-blue-500/50 transition-premium">
+  
+  <!-- Status Badge -->
+  <div class="flex items-center justify-between mb-2">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="badge-phase text-[8px] bg-blue-500/20 text-blue-400 border-blue-500/20">
+        AI Reviewed
+      </span>
+      <span class="text-[10px] text-blue-400 flex items-center gap-1">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+        Confidence: <%= (report.ai_confidence_score * 100).round %>% 
+        (<%= report.ai_suggested_action.humanize %>)
+      </span>
+    </div>
+    <span class="text-[10px] text-muted"><%= time_ago_in_words(report.created_at) %> ago</span>
+  </div>
+
+  <!-- AI Details -->
+  <div class="bg-blue-500/5 p-2 rounded border border-blue-500/10 mb-3">
+    <span class="text-muted text-[10px] uppercase tracking-wider">AI Analysis</span>
+    <p class="text-xs text-blue-300 mt-0.5"><%= report.ai_detected_reason || "AI analysis in progress..." %></p>
+  </div>
+
+  <!-- Content -->
+  <div class="flex flex-wrap items-start justify-between gap-2">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs text-secondary font-medium"><%= report.content_title %></span>
+      </div>
+      
+      <div class="mod-context mt-1">
+        <span class="text-muted text-[10px] uppercase tracking-wider">Original Claim</span>
+        <p class="text-xs highlight mt-0.5"><%= report.reportable&.body&.truncate(100) || "Content not available" %></p>
+      </div>
+      
+      <div class="mod-context mt-1">
+        <span class="text-muted text-[10px] uppercase tracking-wider">Reported Reply</span>
+        <p class="text-xs highlight mt-0.5"><%= report.details || "No additional details" %></p>
+      </div>
+    </div>
+    
+    <div class="flex flex-col items-end gap-1">
+      <span class="text-[10px] text-red-400"><%= report.reason.humanize %></span>
+    </div>
+  </div>
+  
+  <!-- Meta -->
+  <div class="flex items-center gap-3 text-xs text-muted mt-2">
+    <span>Reported by <%= report.reporter&.username || "Unknown" %></span>
+    <span>•</span>
+    <span><%= report.reported_user&.previous_reports_count || 0 %> previous reports</span>
+    <span>•</span>
+    <span class="text-blue-400">AI Suggested: <%= report.ai_suggested_action.humanize %></span>
+  </div>
+  
+  <!-- Actions -->
+  <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-border/30 mt-3">
+    <%= render "admin/moderation_reports/action_buttons", report: report %>
+  </div>
+</div>

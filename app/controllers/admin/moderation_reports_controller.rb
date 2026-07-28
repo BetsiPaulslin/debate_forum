@@ -2,7 +2,6 @@ class Admin::ModerationReportsController < ApplicationController
   before_action :authenticate_user!
   before_action :check_admin
   before_action :set_report, only: [ :warn_user, :suspend_user, :ban_user, :resolve ]
-  after_action :calculate_stats, only: [ :warn_user, :suspend_user, :ban_user, :resolve ]
 
   def warn_user
     if @report.resolve!("warn_user", current_user.id, params[:reason] || "User warned")
@@ -18,6 +17,7 @@ class Admin::ModerationReportsController < ApplicationController
         }
       )
       @report.notify_reporter!
+      calculate_stats
 
       respond_to do |format|
         format.turbo_stream { render :update, locals: { notice: "User warned successfully." } }
@@ -51,6 +51,7 @@ class Admin::ModerationReportsController < ApplicationController
         }
       )
       @report.notify_reporter!
+      calculate_stats
 
       respond_to do |format|
         format.turbo_stream { render :update, locals: { notice: "User suspended for #{suspend_days} days." } }
@@ -81,6 +82,7 @@ class Admin::ModerationReportsController < ApplicationController
         }
       )
       @report.notify_reporter!
+      calculate_stats
 
       respond_to do |format|
         format.turbo_stream { render :update, locals: { notice: "User banned successfully." } }
@@ -96,6 +98,7 @@ class Admin::ModerationReportsController < ApplicationController
 
   def resolve
     if @report.resolve!("no_action", current_user.id, params[:reason] || "Resolved")
+      calculate_stats
       respond_to do |format|
         format.turbo_stream { render :update, locals: { notice: "Report resolved successfully." } }
         format.html { redirect_to admin_moderation_reports_path, notice: "Report resolved successfully." }
@@ -131,7 +134,7 @@ class Admin::ModerationReportsController < ApplicationController
   def calculate_stats
     @stats = {
       total: ModerationReport.count,
-      pending: ModerationReport.pending.count,
+      pending: ModerationReport.pending_count,
       resolved: ModerationReport.resolved.count,
       weekly_change: "+#{ModerationReport.where('created_at > ?', 1.week.ago).count} this week",
       resolution_rate:

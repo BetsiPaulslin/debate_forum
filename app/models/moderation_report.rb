@@ -25,7 +25,7 @@ class ModerationReport < ApplicationRecord
     no_action: "no_action",
     warn_user: "warn_user",
     suspend_user: "suspend_user",
-    ban_user: "ban_user",
+    ban_user: "ban_user"
   }, prefix: true
 
   # ============================================
@@ -216,6 +216,82 @@ class ModerationReport < ApplicationRecord
       details: details,
       status: "pending"
     )
+  end
+
+  def analyze_with_ai!
+    return if analyzed_by_ai?
+
+    service = AiModerationService.new(self)
+    result = service.analyze
+
+    if result[:error].present?
+      update!(
+        ai_confidence_score: 0.5,
+        ai_detected_reason: "Analysis failed",
+        ai_suggested_action: "dismiss"
+      )
+      return
+    end
+
+    update!(
+      ai_confidence_score: result[:confidence],
+      ai_detected_reason: result[:explanation],
+      ai_suggested_action: result[:recommended_action],
+      status: "ai_reviewed"
+    )
+
+    # Auto-resolve if confidence is very high
+    Rails.logger.info result
+    if result[:confidence] >= 0.90 && result[:valid]
+      auto_resolve!(result[:recommended_action])
+    end
+
+    result
+  end
+
+  def auto_resolve!(action)
+    Rails.logger.info action
+    case action
+    when "resolve"
+      resolve!("dismiss", User.ai_user.id, "Auto-dismissed by AI (confidence: #{ai_confidence_score * 100}%)")
+    when "warn"
+      resolve!("warn_user", User.ai_user.id, "Auto-warned by AI (confidence: #{ai_confidence_score * 100}%)")
+      Notification.create!(
+        user: reported_user,
+        category: "moderation_action",
+        message: "You have been warned for: #{reason}",
+        metadata: { report_id: id, action: "warn_user", ai_confidence: ai_confidence_score }
+      )
+    when "suspend"
+      days = 3
+      resolve!("suspend_user", User.ai_user.id, "Auto-suspended by AI (confidence: #{ai_confidence_score * 100}%)")
+      reported_user.update!(suspended_until: days.days.from_now)
+      Notification.create!(
+        user: reported_user,
+        category: "moderation_action",
+        message: "You have been suspended for #{days} days.",
+        metadata: { report_id: id, action: "suspend_user", ai_confidence: ai_confidence_score }
+      )
+    when "ban"
+      resolve!("ban_user", User.ai_user.id, "Auto-banned by AI (confidence: #{ai_confidence_score * 100}%)")
+      reported_user.update!(banned: true)
+      Notification.create!(
+        user: reported_user,
+        category: "moderation_action",
+        message: "You have been permanently banned.",
+        metadata: { report_id: id, action: "ban_user", ai_confidence: ai_confidence_score }
+      )
+    end
+
+    notify_reporter!
+  end
+
+  def analyzed_by_ai?
+    ai_confidence_score.present? || status == "ai_reviewed"
+  end
+
+  def self.pending_count
+    ModerationReport.where(status: [ "pending", "ai_reviewed" ]).count
   end
 
   private

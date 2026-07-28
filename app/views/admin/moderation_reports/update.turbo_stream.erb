@@ -9,6 +9,6 @@
 
 <%= turbo_stream.remove("report-modal") %>
 
-<%= turbo_stream.replace "moderation_status" do %>
+<%= turbo_stream.replace "moderation_stats" do %>
   <%= render "admin/moderation_reports/stats", stats: @stats %>
 <% end %>

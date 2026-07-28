@@ -7,7 +7,7 @@ class ReportsController < ApplicationController
     @reportable_type = params[:reportable_type]
     @reportable_id = params[:reportable_id]
     @content_preview = get_content_preview(@reportable_type, @reportable_id)
-    
+
     respond_to do |format|
       format.turbo_stream
     end
@@ -15,15 +15,16 @@ class ReportsController < ApplicationController
 
   def create
     reportable = params[:reportable_type].constantize.find(params[:reportable_id])
-    
+
     @report = ModerationReport.report_by_user!(
       current_user,
       reportable,
       params[:reason],
       params[:details]
     )
-    
+
     if @report.persisted?
+      AnalyzeReportJob.perform_later(@report.id)
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to root_path, notice: "Report submitted." }
@@ -42,7 +43,7 @@ class ReportsController < ApplicationController
 
   def get_content_preview(type, id)
     content = type.constantize.find(id)
-    
+
     case content
     when Claim
       content.body.truncate(200)

@@ -74,7 +74,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :reports, only: [:create] do
+  resources :reports, only: [ :create ] do
     collection do
       get :modal
     end

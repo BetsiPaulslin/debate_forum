@@ -11,9 +11,10 @@ class Notification < ApplicationRecord
     moderator_announcement: "moderator_announcement",
     pending_reply: "pending_reply",
     pending_vote: "pending_vote",
-    #Moderation Categories
+    # Moderation Categories
     moderation_action: "moderation_action",
-    moderation_update: "moderation_update"
+    moderation_update: "moderation_update",
+    moderation_auto_resolve: "moderation_auto_resolve"
   }
 
   enum :priority, {
