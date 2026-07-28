@@ -1,0 +1,26 @@
+
+<div id="moderation_stats" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6">
+  <div class="bg-surface border border-border rounded-lg p-4">
+    <div class="flex items-center justify-between">
+      <span class="text-xs text-muted">Total Reports</span>
+      <span class="text-lg font-bold text-primary"><%= stats[:total] %></span>
+    </div>
+    <div class="text-[10px] text-muted mt-1"><%= stats[:weekly_change] %></div>
+  </div>
+  
+  <div class="bg-surface border border-border rounded-lg p-4">
+    <div class="flex items-center justify-between">
+      <span class="text-xs text-muted">Pending</span>
+      <span class="text-lg font-bold text-gold"><%= stats[:pending] %></span>
+    </div>
+    <div class="text-[10px] text-muted mt-1">Needs review</div>
+  </div>
+  
+  <div class="bg-surface border border-border rounded-lg p-4">
+    <div class="flex items-center justify-between">
+      <span class="text-xs text-muted">Resolved</span>
+      <span class="text-lg font-bold text-green-400"><%= stats[:resolved] %></span>
+    </div>
+    <div class="text-[10px] text-muted mt-1"><%= stats[:resolution_rate] %> resolved</div>
+  </div>
+</div>

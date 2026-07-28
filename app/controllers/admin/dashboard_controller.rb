@@ -2,6 +2,7 @@
 class Admin::DashboardController < ApplicationController
   before_action :authenticate_user!
   before_action :require_admin
+  PER_PAGE = 10
   def index
     @active_tab = params[:tab] || "overview"
   end
@@ -24,10 +25,8 @@ class Admin::DashboardController < ApplicationController
       @debate = Debate.new
       @debates = Debate.all
       @categories = Category.all
-      # @debate_stats = fetch_debate_stats
-      # @recent_debates = fetch_recent_debates
     when "moderation"
-      @reports = moderation_reports
+      moderation_reports
     when "users"
       @users = fetch_recent_users
     end
@@ -54,41 +53,6 @@ class Admin::DashboardController < ApplicationController
     ]
   end
 
-  def fetch_debate_stats
-    { total: 25, active: 12, completed: 8, pending: 5 }
-  end
-
-  def fetch_recent_debates
-    # Debate.recent.limit(5)
-    # Debate.all
-    false
-  end
-
-  def fetch_pending_reports
-    [
-      { id: 1, type: "Spam", content: "Inappropriate comment", reported_by: "user@example.com", time: 10.minutes.ago },
-      { id: 2, type: "Harassment", content: "Offensive post", reported_by: "user2@example.com", time: 30.minutes.ago }
-    ]
-  end
-
-  def fetch_flagged_content
-    [
-      { id: 1, type: "Comment", content: "Suspicious link", flag_count: 3, status: "pending" },
-      { id: 2, type: "Debate", content: "Misleading title", flag_count: 5, status: "reviewing" }
-    ]
-  end
-
-  def fetch_moderation_queue
-    [
-      { id: 1, item: "Comment #123", action: "Review", priority: "high", time: 5.minutes.ago },
-      { id: 2, item: "Debate #456", action: "Approve", priority: "medium", time: 15.minutes.ago }
-    ]
-  end
-
-  def fetch_user_metrics
-    { total: 150, active: 45, new_today: 3, blocked: 2 }
-  end
-
   def fetch_recent_users
     User.all.limit(5)
   end
@@ -102,56 +66,52 @@ class Admin::DashboardController < ApplicationController
     }
   end
 
-  require "ostruct"
-
 
   def moderation_reports
-    [
-  OpenStruct.new(
-    id: 1,
-    debate_title: "AI in Software Engineering",
-    claim_content: "AI will eventually replace all software engineers within the next decade.",
-    reply_content: "This is completely false and shows you have no understanding of AI limitations.",
-    reason: "Personal Attack",
-    reporter_name: "Sarah J.",
-    created_at: 2.hours.ago
-  ),
-  OpenStruct.new(
-    id: 2,
-    debate_title: "Should Go Replace Python?",
-    claim_content: "Go's simplicity makes it superior for teaching beginners compared to Python.",
-    reply_content: "You're clearly biased and have never taught a class in your life.",
-    reason: "Harassment",
-    reporter_name: "Mike R.",
-    created_at: 4.hours.ago
-  ),
-  OpenStruct.new(
-    id: 3,
-    debate_title: "Remote Work Productivity",
-    claim_content: "Remote employees are always less productive than office workers.",
-    reply_content: "Only lazy people believe that nonsense.",
-    reason: "Insult",
-    reporter_name: "Emily T.",
-    created_at: 6.hours.ago
-  ),
-  OpenStruct.new(
-    id: 4,
-    debate_title: "Java vs Kotlin",
-    claim_content: "Kotlin should completely replace Java in enterprise development.",
-    reply_content: "Your opinion is worthless if you have never worked on enterprise systems.",
-    reason: "Harassment",
-    reporter_name: "David K.",
-    created_at: 8.hours.ago
-  ),
-  OpenStruct.new(
-    id: 5,
-    debate_title: "AI Generated Art",
-    claim_content: "AI-generated art should be considered real art.",
-    reply_content: "People like you are ruining creativity.",
-    reason: "Toxic Language",
-    reporter_name: "Lisa M.",
-    created_at: 1.day.ago
-  )
-]
+    @page = (params[:page] || 1).to_i
+    @offset = (@page - 1) * PER_PAGE
+
+    # Base query
+    query = ModerationReport.includes(:reporter, :reported_user, :reportable)
+
+    # Apply filters
+    if params[:status].present? && params[:status] != "All Reports"
+      query = query.where(status: params[:status].downcase)
+    end
+
+    if params[:reason].present? && params[:reason] != "All Types"
+      query = query.where(reason: params[:reason].downcase)
+    end
+
+    if params[:search].present?
+      query = query.where("details ILIKE ?", "%#{params[:search]}%")
+    end
+
+    # Get total count before pagination
+    @total_count = query.count
+
+    # Apply pagination
+    @reports = query
+      .order(created_at: :desc)
+      .limit(PER_PAGE)
+      .offset(@offset)
+
+    # Pagination metadata
+    @total_pages = (@total_count / PER_PAGE.to_f).ceil
+    @has_next = @page < @total_pages
+    @has_prev = @page > 1
+
+    @stats = {
+      total: ModerationReport.count,
+      pending: ModerationReport.pending.count,
+      resolved: ModerationReport.resolved.count,
+      weekly_change: "+#{ModerationReport.where('created_at > ?', 1.week.ago).count} this week",
+      resolution_rate:
+      if ModerationReport.count > 0
+        "#{(ModerationReport.resolved.count.to_f / ModerationReport.count * 100).round}%"
+      else
+        "0%"
+      end
+        }
   end
 end

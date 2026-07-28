@@ -1,0 +1,18 @@
+
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 border-b border-border pb-3 mb-4">
+  <div class="flex flex-wrap items-center gap-3">
+    <h2 class="text-sm font-semibold text-primary">Moderation Queue</h2>
+    <span class="text-xs text-muted bg-surface px-2 py-0.5 rounded-full border border-border">
+      <%= reports.count %> pending
+    </span>
+  </div>
+  
+  <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+    <button class="btn btn-primary text-sm px-4 py-2 whitespace-nowrap w-full sm:w-auto flex-1 sm:flex-none">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      New Report
+    </button>
+  </div>
+</div>

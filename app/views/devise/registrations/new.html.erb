@@ -1,300 +1,311 @@
 <main class="flex-grow flex items-center justify-center px-4 py-6">
-
-    <div class="w-full max-w-[1150px] mx-auto">
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-
-            <!-- ===== LEFT PANEL ===== -->
-            <div class="split-panel order-2 lg:order-1 px-4 py-8 lg:py-12 rounded-2xl lg:rounded-none">
-
-                <!-- Logo -->
-                <div class="flex items-center gap-2 mb-6">
-                    <span class="text-gold text-xl">⚖️</span>
-                    <span class="text-primary font-semibold tracking-wide text-lg">Debate Forum</span>
-                </div>
-
-                <!-- Headline -->
-                <h1 class="text-3xl md:text-4xl font-bold text-primary leading-tight mb-4">
-                    Join the Community That Values <span class="text-gold">Better Arguments.</span>
-                </h1>
-
-                <p class="text-secondary text-base leading-relaxed max-w-sm mb-8">
-                    Create your profile, participate in structured debates, challenge ideas with evidence,
-                    and contribute to fair, community-driven verdicts.
-                </p>
-
-                <!-- Feature Highlights -->
-                <div class="space-y-1.5 mb-8">
-                    <div class="feature-item">
-                        <span class="icon">📋</span>
-                        <span class="text">Participate in structured debates</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="icon">🏆</span>
-                        <span class="text">Build your reputation through quality contributions</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="icon">🗳️</span>
-                        <span class="text">Vote on the strongest arguments</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="icon">🎖️</span>
-                        <span class="text">Earn badges and community recognition</span>
-                    </div>
-                </div>
-
-                <!-- Stats -->
-                <div class="flex flex-wrap gap-3 mb-8">
-                    <div class="stat-card">
-                        <div class="value">12K+</div>
-                        <div class="label">Members</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="value">2.3K</div>
-                        <div class="label">Active Debates</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="value">95K</div>
-                        <div class="label">Arguments Posted</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="value">180+</div>
-                        <div class="label">Countries</div>
-                    </div>
-                </div>
-
-                <!-- Illustration -->
-                <div class="brand-illustration">
-                    ⚖️ · 💡 · 🗳️ · 📜
-                </div>
-
-            </div>
-
-            <!-- ===== RIGHT PANEL (Sign-up Card) ===== -->
-            <div class="order-1 lg:order-2 flex justify-center">
-
-                <div class="signup-card">
-
-                    <!-- Header -->
-                    <div class="mb-5">
-                        <h2 class="text-xl font-semibold text-primary">Create Your Account</h2>
-                        <p class="text-secondary text-sm mt-0.5">Start participating in meaningful discussions today.</p>
-                    </div>
-
-                    <!-- Form -->
-                    <div data-controller="username">
-                      <!-- Signup form -->
-                      <%= form_for(resource, as: resource_name, url: registration_path(resource_name),
-                        html: { id: "signupForm", class: "space-y-4" }) do |f| %>
-
-                        <%= render "devise/shared/error_messages", resource: resource %>
-
-                        <!-- FIRST NAME AND LAST NAME-->
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
-                          <div>
-                            <label class="form-label" for="first_name">
-                              Full Name <span class="required">*</span>
-                            </label>
-
-                            <%= f.text_field :first_name,
-                              id: "first_name",
-                              placeholder: "Alex",
-                              class: "form-input",
-                              required: true %>
-                          </div>
-
-                          <div>
-                            <label class="form-label" for="last_name">
-                                Last Name
-                              </label>
-
-                              <%= f.text_field :last_name,
-                                id: "last_name",
-                                placeholder: "Rivera",
-                                class: "form-input" %>
-                          </div>
-                        </div>
-                          
-                        <!--USERNAME -->
-                        <div data-username-delay-value="400" class="mb-2">
-                          <label class="form-label" for="username">
-                            Username <span class="required">*</span>
-                          </label>
-
-                          <!-- Visible username field -->
-                          <%= f.text_field :username,
-                              placeholder: "alex_rivera",
-                              data: { action: "input->username#check" },
-                              class: "form-input" %>
-
-                          <%= turbo_frame_tag "username_status" do %>
-                            <div id="usernameStatus"></div>
-                          <% end %>
-
-                        </div>
-                        <!-- EMAIL -->
-                        <div class="mb-2">
-                          <label class="form-label" for="email">
-                            Email Address <span class="required">*</span>
-                          </label>
-
-                          <%= f.email_field :email,
-                            id: "email",
-                            placeholder: "alex@debateforum.org",
-                            class: "form-input",
-                            required: true %>
-                        </div>
-
-                        <!-- PASSWORD -->
-                        <div class="mb-2">
-                          <label class="form-label" for="password">
-                            Password <span class="required">*</span>
-                          </label>
-
-                          <div class="relative" data-controller="password-toggle">
-                            <%= f.password_field :password,
-                              id: "password",
-                              placeholder: "••••••••",
-                              class: "form-input pr-10",
-                              required: true,
-                              data: {
-                                password_toggle_target: "input"
-                              } %>
-
-                            <button type="button" class="toggle-password" tabindex="-1"
-                              data-action="click->password-toggle#toggle">
-                              <svg xmlns="http://www.w3.org/2000/svg"
-                                  width="18"
-                                  height="18"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="2"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  data-password-toggle-target="icon">
-                                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                  <circle cx="12" cy="12" r="3"/>
-                              </svg>
-                            </button>
-                          </div>
-                        </div>
-
-                        <!-- PASSWORD CONFIRM -->
-                        <div class="mb-2">
-                          <label class="form-label" for="password_confirmation">
-                            Confirm Password <span class="required">*</span>
-                          </label>
-
-                          <div class="relative" data-controller="password-toggle">
-                            <%= f.password_field :password_confirmation,
-                              id: "password_confirmation",
-                              placeholder: "••••••••",
-                              class: "form-input pr-10",
-                              required: true,
-                              data: {
-                                password_toggle_target: "input"
-                              } %>
-
-                            <button type="button" tabindex="-1" class="toggle-password"
-                              data-action="click->password-toggle#toggle">
-                              <svg xmlns="http://www.w3.org/2000/svg"
-                                  width="18"
-                                  height="18"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="2"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  data-password-toggle-target="icon">
-                                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                  <circle cx="12" cy="12" r="3"/>
-                              </svg>
-                            </button>
-                          </div>
-                        </div>
-
-                        <!-- BIOGRAPHY -->
-                        <div class="mb-2">
-                          <label class="form-label" for="biography">
-                            Bio <span class="text-muted text-[10px]">(optional)</span>
-                          </label>
-
-                          <%= f.text_area :biography,
-                            id: "biography",
-                            rows: 3,
-                            placeholder: "What topics are you passionate about?",
-                            class: "form-input resize-y" %>
-                        </div>
-
-                        <!-- CONTRIBUTION PHILOSOPHY -->
-                        <div class="mb-2">
-                          <label class="form-label" for="contribution_philosophy">
-                            Contribution Philosophy <span class="text-muted text-[10px]">(optional)</span>
-                          </label>
-
-                          <%= f.text_area :contribution_philosophy,
-                            id: "contribution_philosophy",
-                            rows: 3,
-                            placeholder: "How do you approach debates and discussions?",
-                            class: "form-input resize-y" %>
-                        </div>
-
-                        <!-- INTERESTS (TEXT COLUMN) -->
-                        <div class="mb-2">
-                          <%= render "users/interest_selector", f: f %>
-                        </div>
-
-                        <!-- NOTIFICATION PREFERENCES (JSONB) -->
-                        <div class="space-y-2 mb-2">
-                          <label class="flex items-start gap-2 text-xs text-secondary cursor-pointer">
-                            <%= check_box_tag "user[terms_of_service]", "1", false,
-                                required: true,
-                                class: "checkbox mt-0.5",
-                                id: "termsCheckbox" %>
-
-                            <span>
-                              I agree to the
-                              <%= link_to "Terms of Service", terms_path, class: "text-gold hover:text-gold-light transition-premium" %>
-                              and
-                              <%= link_to "Community Guidelines", guidelines_path, class: "text-gold hover:text-gold-light transition-premium" %>.
-                              <span class="text-error">*</span>
-                            </span>
-                          </label>
-
-                          <label class="flex items-start gap-2 text-xs text-muted cursor-pointer">
-                            <%= check_box_tag "user[notification_preferences][updates]", "1", false,
-                                class: "checkbox mt-0.5" %>
-
-                            <span>
-                              Send me updates about new debates and community announcements.
-                            </span>
-                          </label>
-                        </div>
-
-                        <!-- SUBMIT -->
-                        <%= f.submit "Create Account", class: "btn-primary mb-2" %>
-
-                        <!-- SIGN IN -->
-                        <div class="text-center text-sm mt-3">
-                          <span class="text-muted">Already have an account?</span>
-                          <a href="<%= new_session_path(resource_name) %>"
-                            class="text-gold hover:text-gold-light font-medium">
-                            Sign In
-                          </a>
-                        </div>
-
-                      <% end %>
-                    </div>
-
-                </div>
-
-            </div>
-
+  <div class="w-full max-w-[1150px] mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+      <!-- ===== LEFT PANEL ===== -->
+      <div class="split-panel order-2 lg:order-1 px-4 py-8 lg:py-12 rounded-2xl lg:rounded-none">
+        <!-- Logo -->
+        <div class="flex items-center gap-2 mb-6">
+          <span class="text-gold text-xl">⚖️</span>
+          <span class="text-primary font-semibold tracking-wide text-lg">Debate Forum</span>
         </div>
 
-    </div>
-</main>
+        <!-- Headline -->
+        <h1 class="text-3xl md:text-4xl font-bold text-primary leading-tight mb-4">
+          Join the Community That Values <span class="text-gold">Better Arguments.</span>
+        </h1>
 
+        <p class="text-secondary text-base leading-relaxed max-w-sm mb-8">
+          Create your profile, participate in structured debates, challenge ideas with evidence,
+          and contribute to fair, community-driven verdicts.
+        </p>
+
+        <!-- Feature Highlights -->
+        <div class="space-y-1.5 mb-8">
+          <div class="feature-item">
+            <span class="icon">📋</span>
+            <span class="text">Participate in structured debates</span>
+          </div>
+          <div class="feature-item">
+            <span class="icon">🏆</span>
+            <span class="text">Build your reputation through quality contributions</span>
+          </div>
+          <div class="feature-item">
+            <span class="icon">🗳️</span>
+            <span class="text">Vote on the strongest arguments</span>
+          </div>
+          <div class="feature-item">
+            <span class="icon">🎖️</span>
+            <span class="text">Earn badges and community recognition</span>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex flex-wrap gap-3 mb-8">
+          <div class="stat-card">
+            <div class="value">12K+</div>
+            <div class="label">Members</div>
+          </div>
+          <div class="stat-card">
+            <div class="value">2.3K</div>
+            <div class="label">Active Debates</div>
+          </div>
+          <div class="stat-card">
+            <div class="value">95K</div>
+            <div class="label">Arguments Posted</div>
+          </div>
+          <div class="stat-card">
+            <div class="value">180+</div>
+            <div class="label">Countries</div>
+          </div>
+        </div>
+
+        <!-- Illustration -->
+        <div class="brand-illustration">
+          ⚖️ · 💡 · 🗳️ · 📜
+        </div>
+      </div>
+
+      <!-- ===== RIGHT PANEL (Sign-up Card) ===== -->
+      <div class="order-1 lg:order-2 flex justify-center">
+        <div class="signup-card">
+          <!-- Header -->
+          <div class="mb-5">
+            <h2 class="text-xl font-semibold text-primary">Create Your Account</h2>
+            <p class="text-secondary text-sm mt-0.5">Start participating in meaningful discussions today.</p>
+          </div>
+
+          <!-- Form -->
+          <div data-controller="username password-strength">
+            <%= form_for(resource, as: resource_name, url: registration_path(resource_name),
+              html: { id: "signupForm", class: "space-y-4" }) do |f| %>
+
+              <%= render "devise/shared/error_messages", resource: resource %>
+
+              <!-- FIRST NAME AND LAST NAME -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                <div>
+                  <label class="form-label" for="first_name">
+                    First Name <span class="required">*</span>
+                  </label>
+                  <%= f.text_field :first_name,
+                    id: "first_name",
+                    placeholder: "Alex",
+                    class: "form-input",
+                    required: true %>
+                </div>
+
+                <div>
+                  <label class="form-label" for="last_name">
+                    Last Name
+                  </label>
+                  <%= f.text_field :last_name,
+                    id: "last_name",
+                    placeholder: "Rivera",
+                    class: "form-input" %>
+                </div>
+              </div>
+
+              <!-- USERNAME -->
+              <div data-username-delay-value="400" class="mb-2">
+                <label class="form-label" for="username">
+                  Username <span class="required">*</span>
+                </label>
+                <%= f.text_field :username,
+                  placeholder: "alex_rivera",
+                  data: { action: "input->username#check" },
+                  class: "form-input" %>
+
+                <%= turbo_frame_tag "username_status" do %>
+                  <div id="usernameStatus"></div>
+                <% end %>
+              </div>
+
+              <!-- EMAIL -->
+              <div class="mb-2">
+                <label class="form-label" for="email">
+                  Email Address <span class="required">*</span>
+                </label>
+                <%= f.email_field :email,
+                  id: "email",
+                  placeholder: "alex@debateforum.org",
+                  class: "form-input",
+                  required: true %>
+              </div>
+
+              <!-- PASSWORD -->
+              <div class="mb-2">
+                <label class="form-label" for="password">
+                  Password <span class="required">*</span>
+                </label>
+                <div class="relative" data-controller="password-toggle">
+                  <%= f.password_field :password,
+                    id: "password",
+                    placeholder: "••••••••",
+                    class: "form-input pr-10",
+                    required: true,
+                    data: {
+                      password_toggle_target: "input",
+                      password_strength_target: "password",
+                      action: "input->password-strength#checkStrength"
+                    } %>
+
+                  <button type="button" class="toggle-password" tabindex="-1"
+                    data-action="click->password-toggle#toggle">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      data-password-toggle-target="icon">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="strength-bar">
+                  <div id="strengthFill" 
+                    class="fill" 
+                    data-password-strength-target="strengthFill">
+                  </div>
+                </div>
+
+                <!-- Password Requirements -->
+                <div class="password-requirements" id="passwordReqs">
+                  <div class="req">
+                    <span class="check" data-password-strength-target="reqLength">○</span> 
+                    At least 8 characters
+                  </div>
+                  <div class="req">
+                    <span class="check" data-password-strength-target="reqUpper">○</span> 
+                    One uppercase letter
+                  </div>
+                  <div class="req">
+                    <span class="check" data-password-strength-target="reqNumber">○</span> 
+                    One number
+                  </div>
+                  <div class="req">
+                    <span class="check" data-password-strength-target="reqSpecial">○</span> 
+                    One special character
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASSWORD CONFIRM -->
+              <div class="mb-2">
+                <label class="form-label" for="password_confirmation">
+                  Confirm Password <span class="required">*</span>
+                </label>
+                <div class="relative" data-controller="password-toggle">
+                  <%= f.password_field :password_confirmation,
+                    id: "password_confirmation",
+                    placeholder: "••••••••",
+                    class: "form-input pr-10",
+                    required: true,
+                    data: {
+                      password_toggle_target: "input",
+                      password_strength_target: "confirmPassword",
+                      action: "input->password-strength#checkMatchOnConfirm"
+                    } %>
+
+                  <button type="button" tabindex="-1" class="toggle-password"
+                    data-action="click->password-toggle#toggle">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      data-password-toggle-target="icon">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+                <div id="passwordMatch" 
+                  class="validation-message" 
+                  data-password-strength-target="matchMessage">
+                </div>
+              </div>
+
+              <!-- BIOGRAPHY -->
+              <div class="mb-2">
+                <label class="form-label" for="biography">
+                  Bio <span class="text-muted text-[10px]">(optional)</span>
+                </label>
+                <%= f.text_area :biography,
+                  id: "biography",
+                  rows: 3,
+                  placeholder: "What topics are you passionate about?",
+                  class: "form-input resize-y" %>
+              </div>
+
+              <!-- CONTRIBUTION PHILOSOPHY -->
+              <div class="mb-2">
+                <label class="form-label" for="contribution_philosophy">
+                  Contribution Philosophy <span class="text-muted text-[10px]">(optional)</span>
+                </label>
+                <%= f.text_area :contribution_philosophy,
+                  id: "contribution_philosophy",
+                  rows: 3,
+                  placeholder: "How do you approach debates and discussions?",
+                  class: "form-input resize-y" %>
+              </div>
+
+              <!-- INTERESTS (TEXT COLUMN) -->
+              <div class="mb-2">
+                <%= render "users/interest_selector", f: f %>
+              </div>
+
+              <!-- NOTIFICATION PREFERENCES (JSONB) -->
+              <div class="space-y-2 mb-2">
+                <label class="flex items-start gap-2 text-xs text-secondary cursor-pointer">
+                  <%= check_box_tag "user[terms_of_service]", "1", false,
+                    required: true,
+                    class: "checkbox mt-0.5",
+                    id: "termsCheckbox" %>
+
+                  <span>
+                    I agree to the
+                    <%= link_to "Terms of Service", terms_path, class: "text-gold hover:text-gold-light transition-premium" %>
+                    and
+                    <%= link_to "Community Guidelines", guidelines_path, class: "text-gold hover:text-gold-light transition-premium" %>.
+                    <span class="text-error">*</span>
+                  </span>
+                </label>
+
+                <label class="flex items-start gap-2 text-xs text-muted cursor-pointer">
+                  <%= check_box_tag "user[notification_preferences][updates]", "1", false,
+                    class: "checkbox mt-0.5" %>
+
+                  <span>
+                    Send me updates about new debates and community announcements.
+                  </span>
+                </label>
+              </div>
+
+              <!-- SUBMIT -->
+              <%= f.submit "Create Account", class: "btn-primary mb-2" %>
+
+              <!-- SIGN IN -->
+              <div class="text-center text-sm mt-3">
+                <span class="text-muted">Already have an account?</span>
+                <a href="<%= new_session_path(resource_name) %>"
+                  class="text-gold hover:text-gold-light font-medium">
+                  Sign In
+                </a>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

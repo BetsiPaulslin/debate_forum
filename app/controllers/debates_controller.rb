@@ -64,10 +64,52 @@ class DebatesController < ApplicationController
     @verdict = @debate.verdict_summary
   end
 
+  def create_from_chat
+    @debate = Debate.new(debate_params)
+    @debate.created_by = current_user || User.first
+    @debate.phase = "upcoming"
+    @debate.starts_at ||= Time.current + 1.hour
+    @debate.discussion_duration ||= 48
+    @debate.voting_duration ||= 72
+
+    if @debate.save
+      # Create debate participant for creator
+      DebateParticipant.find_or_create_by!(
+        user: @debate.created_by,
+        debate: @debate
+      )
+
+      # Create user activity
+      UserActivityService.record_debate_created(@debate.created_by, @debate)
+
+      # Create debate transition
+      DebateTransitionService.record_new_debate(@debate, @debate.created_by)
+
+      # Send notification (optional)
+      # NotificationService.notify_debate_created(@debate)
+
+      render json: {
+        success: true,
+        id: @debate.id,
+        title: @debate.title,
+        slug: @debate.slug,
+        url: debate_url(@debate),
+        message: "Debate created successfully!"
+      }, status: :created
+    else
+      render json: {
+        success: false,
+        errors: @debate.errors.full_messages
+      }, status: :unprocessable_entity
+    end
+  end
+
    private
 
   def set_debate
-    @debate = Debate.find(params[:id])
+    @debate = Debate.friendly.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to debates_path, alert: "Debate not found"
   end
 
   def filter_debates(debates = Debate)
@@ -106,5 +148,9 @@ class DebatesController < ApplicationController
     end
 
     debates
+  end
+
+  def debate_params
+    params.require(:debate).permit(:title, :description, :category_id, :starts_at, :discussion_duration, :voting_duration, tags: [])
   end
 end

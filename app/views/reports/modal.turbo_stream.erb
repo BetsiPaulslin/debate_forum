@@ -1,0 +1,6 @@
+<%= turbo_stream.append "modal-container" do %>
+  <%= render 'reports/report_modal', 
+    reportable_type: @reportable_type,
+    reportable_id: @reportable_id,
+    content_preview: @content_preview %>
+<% end %>

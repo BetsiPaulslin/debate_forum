@@ -1,6 +1,24 @@
 /* ==========================================================================
    Utilities
    ========================================================================== */
+.validation-message {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  transition: all 0.3s ease;
+  min-height: 1.25rem;
+}
+
+.validation-message.success {
+  color: #10b981;
+}
+
+.validation-message.error {
+  color: #ef4444;
+}
+
+.validation-message.info {
+  color: #6b7280;
+}
 
 .strength-bar {
     height: 3px;

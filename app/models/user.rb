@@ -18,6 +18,10 @@ class User < ApplicationRecord
   has_one :user_stat, dependent: :destroy
   has_many :user_achievements, dependent: :destroy
 
+  validate :password_complexity, if: -> { password.present? }
+  validate :password_length_custom, if: -> { password.present? }
+  validate :validate_interests_count
+
   after_create :create_user_stat
 
   def create_user_stat
@@ -71,5 +75,43 @@ class User < ApplicationRecord
 
   def human?
     !system_user
+  end
+
+  def suspended?
+    suspended_until.present? && suspended_until > Time.current
+  end
+
+  def banned?
+    banned == true
+  end
+
+  def active?
+    !banned? && !suspended?
+  end
+
+  private
+
+  def password_complexity
+    return if password.blank?
+
+    errors.add(:password, "must contain at least one uppercase letter") unless password.match?(/[A-Z]/)
+    errors.add(:password, "must contain at least one number") unless password.match?(/\d/)
+    errors.add(:password, "must contain at least one special character") unless password.match?(/[!@#$%^&*(),.?":{}|<>]/)
+  end
+
+  def password_length_custom
+    return if password.blank?
+
+    if password.length < 8
+      errors.add(:password, "must be at least 8 characters long")
+    end
+  end
+
+  def validate_interests_count
+    if interests.blank?
+      errors.add(:interests, "must be selected")
+    elsif interests.count < 3
+      errors.add(:interests, "must select at least 3 interests (you selected #{interests.count})")
+    end
   end
 end

@@ -46,9 +46,15 @@ gem "devise", "~> 5.0"
 # SVG icon library with 300+ Heroicons for Rails views
 gem "heroicon", "~> 1.0"
 
-# Gemfile
+# Background job processing
 gem "sidekiq"
+
+# In-memory data store used by Sidekiq for job queues
 gem "redis", "~> 5.0"
+
+# Adds SEO-friendly slugs to URLs instead of numeric IDs
+gem "friendly_id", "~> 5.4.0"
+
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

@@ -46,6 +46,7 @@ class UsersController < ApplicationController
 
     @stats = @user.stats
     @achievements = @user.user_achievements
+    @awards = @stats.awards
     @featured_contributions = @user.claims.includes(:debate, :discussion_votes).limit(5)
     @debate_history = @user.debates.order(created_at: :desc).limit(10)
     @is_own_profile = user_signed_in? && current_user == @user

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_17_190230) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_22_201004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -103,6 +103,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_17_190230) do
     t.text "description", null: false
     t.integer "discussion_duration", default: 48, null: false
     t.string "phase", default: "upcoming", null: false
+    t.string "slug"
     t.datetime "starts_at", null: false
     t.string "tags", default: [], array: true
     t.string "title", null: false
@@ -112,6 +113,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_17_190230) do
     t.index ["category_id"], name: "index_debates_on_category_id"
     t.index ["created_by_id"], name: "index_debates_on_created_by_id"
     t.index ["phase"], name: "index_debates_on_phase"
+    t.index ["slug"], name: "index_debates_on_slug", unique: true
     t.index ["starts_at"], name: "index_debates_on_starts_at"
     t.index ["tags"], name: "index_debates_on_tags", using: :gin
   end
@@ -136,6 +138,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_17_190230) do
     t.index ["claim_id"], name: "index_final_votes_on_claim_id"
     t.index ["user_id", "claim_id"], name: "index_final_votes_on_user_id_and_claim_id", unique: true
     t.index ["user_id"], name: "index_final_votes_on_user_id"
+  end
+
+  create_table "friendly_id_slugs", force: :cascade do |t|
+    t.datetime "created_at"
+    t.string "scope"
+    t.string "slug", null: false
+    t.integer "sluggable_id", null: false
+    t.string "sluggable_type", limit: 50
+    t.index ["slug", "sluggable_type", "scope"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_scope", unique: true
+    t.index ["slug", "sluggable_type"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type"
+    t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
   end
 
   create_table "moderation_reports", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -258,6 +271,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_17_190230) do
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.boolean "admin", default: false, null: false
+    t.boolean "banned", default: false
     t.text "biography"
     t.text "contribution_philosophy"
     t.datetime "created_at", null: false
@@ -267,9 +281,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_17_190230) do
     t.text "interests", default: [], null: false, array: true
     t.string "last_name"
     t.jsonb "notification_preferences", default: {}
+    t.integer "previous_reports_count", default: 0
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
+    t.datetime "suspended_until"
     t.boolean "system_user", default: false
     t.text "tags", default: [], null: false, array: true
     t.datetime "updated_at", null: false

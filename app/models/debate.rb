@@ -1,6 +1,8 @@
 # app/models/debate.rb
 class Debate < ApplicationRecord
   include DebateResult
+  extend FriendlyId
+  friendly_id :slug_candidates, use: [ :slugged, :finders ]
 
   belongs_to :category
   belongs_to :created_by, class_name: "User"
@@ -192,6 +194,13 @@ class Debate < ApplicationRecord
 
   def user_participating?(user)
     debate_participants.exists?(user: user)
+  end
+
+  def slug_candidates
+    [
+      :title,
+      [ :title, :id ]
+    ]
   end
 
   private

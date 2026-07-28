@@ -1,0 +1,6 @@
+<%= turbo_stream.replace "toast" do %>
+  <%= render "shared/toast",
+      message: "Reported successfully!", type: "success" %>
+<% end %>
+
+<%= turbo_stream.remove("report-modal") %>

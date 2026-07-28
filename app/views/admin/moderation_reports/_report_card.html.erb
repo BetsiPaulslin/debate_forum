@@ -1,0 +1,73 @@
+
+<div id=<%= dom_id(report)%>>
+<% if report.resolved? %>
+  <!-- Resolved/Dismissed View -->
+  <div class="mod-card bg-surface/50 border border-green-500/20 rounded-lg p-4 opacity-70">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="badge-phase text-[8px] bg-green-500/20 text-green-400 border-green-500/20">
+        <%= report.status.capitalize %>
+      </span>
+      <span class="text-[10px] text-green-400">
+        ✓ <%= report.action_taken.present? ? report.action_taken.humanize : "Closed" %>
+      </span>
+      <span class="text-[10px] text-muted">•</span>
+      <span class="text-[10px] text-muted"><%= report.content_title %></span>
+    </div>
+    
+    <p class="text-xs text-muted mt-1 line-through">
+      <%= report.reportable&.body&.truncate(80) || "Content not available" %>
+    </p>
+    
+    <% if report.resolution_notes.present? %>
+      <p class="text-[10px] text-muted mt-1 italic">
+        " <%= report.resolution_notes %> "
+      </p>
+    <% end %>
+    
+    <div class="flex items-center gap-3 text-[10px] text-muted mt-2">
+      <span>Reported by <%= report.reporter&.username || "Unknown" %></span>
+      <span>•</span>
+      <span>Resolved <%= time_ago_in_words(report.resolved_at) %> ago</span>
+    </div>
+  </div>
+<% else %>
+  <!-- Pending View -->
+  <div class="mod-card bg-surface border border-red-500/30 rounded-lg p-4 hover:border-red-500/50 transition-premium">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="badge-phase badge-discussion text-[8px]"><%= report.status.capitalize %></span>
+          <span class="text-xs text-secondary font-medium"><%= report.content_title %></span>
+        </div>
+        
+        <div class="mod-context mt-1">
+          <span class="text-muted text-[10px] uppercase tracking-wider">Original Claim</span>
+          <p class="text-xs highlight mt-0.5"><%= report.reportable&.body&.truncate(100) || "Content not available" %></p>
+        </div>
+        
+        <div class="mod-context mt-1">
+          <span class="text-muted text-[10px] uppercase tracking-wider">Reported Reply</span>
+          <p class="text-xs highlight mt-0.5"><%= report.details || "No additional details" %></p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col items-end gap-1">
+        <span class="text-[10px] text-muted"><%= time_ago_in_words(report.created_at) %> ago</span>
+        <span class="text-[10px] text-red-400"><%= report.reason.humanize %></span>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-3 text-xs text-muted mt-2">
+      <span>Reported by <%= report.reporter&.username || "Unknown" %></span>
+      <span>•</span>
+      <span><%= report.reported_user&.previous_reports_count || 0 %> previous reports</span>
+      <% if report.status == "pending" %>
+        <span>•</span>
+        <span class="text-gold">New</span>
+      <% end %>
+    </div>
+    
+    <%= render "admin/moderation_reports/action_buttons", report: report%>
+  </div>
+<% end %>
+</div>

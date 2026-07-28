@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  post "/chat", to: "chat#create"
+  post "/chat/quick", to: "chat#quick_action"
   get "final_votes/create"
   get "claims/create"
   get "home/index"
@@ -7,8 +9,13 @@ Rails.application.routes.draw do
   get "terms", to: "pages#terms"
   get "privacy", to: "pages#privacy"
   get "help", to: "pages#help"
+  constraints ->(req) { req.session[:user_id] && User.find(req.session[:user_id]).admin? } do
+    post "/chat/generate_debate", to: "chat#generate_debate"
+  end
 
   devise_for :users
+
+  resources :categories, only: [ :index, :create ]
 
   resources :users do
     member do
@@ -27,6 +34,7 @@ Rails.application.routes.draw do
     collection do
       get :search
       get :filter
+      post :create_from_chat
     end
     resources :claims, only: [ :create, :update, :destroy ] do
       resource :discussion_vote, only: [ :create, :update, :destroy ]
@@ -47,20 +55,29 @@ Rails.application.routes.draw do
     get "dashboard/tab/:tab", to: "dashboard#tab", as: :dashboard_tab
 
     resources :debates, only: [ :new, :create, :edit, :show, :update, :destroy ]
-    # resources :users, only: [ :index ] do
-    #   member do
-    #     patch :promote
-    #     patch :toggle_status
-    #   end
-    # end
+   # resources :users, only: [ :index ] do
+   #   member do
+   #     patch :promote
+   #     patch :toggle_status
+   #   end
+   # end
 
-    # resources :moderation, only: [ :index ] do
-    #   collection do
-    #     patch :approve
-    #     delete :remove
-    #     patch :suspend
-    #   end
-    # end
+   resources :moderation_reports, only: [ :show ] do
+      member do
+        patch :dismiss
+        patch :warn_user
+        patch :suspend_user
+        patch :ban_user
+        patch :resolve
+        get :resolve_modal
+      end
+    end
+  end
+
+  resources :reports, only: [:create] do
+    collection do
+      get :modal
+    end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

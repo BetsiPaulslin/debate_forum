@@ -7,18 +7,18 @@ export default class extends Controller {
 
   open(event) {
     event.preventDefault()  // Stop the default behavior temporarily
-    
+
     // Store the event and element
     this.pendingEvent = event
     this.pendingElement = event.currentTarget
     this.pendingForm = event.currentTarget.closest('form')
-    
+
     // Store the original action
     if (this.pendingForm) {
       this.originalAction = this.pendingForm.action
       this.originalMethod = this.pendingForm.method
     }
-    
+
     // Set modal content
     if (this.hasTitleTarget) {
       this.titleTarget.textContent = this.pendingElement.dataset.title || "Confirm Action"
@@ -29,7 +29,7 @@ export default class extends Controller {
     if (this.hasConfirmButtonTarget) {
       this.confirmButtonTarget.textContent = this.pendingElement.dataset.confirmText || "Confirm"
     }
-    
+
     this.show()
   }
 
@@ -58,13 +58,19 @@ export default class extends Controller {
   confirm(event) {
     event.preventDefault()
     this.close()
-    
+
     // After modal closes, re-trigger the default behavior
     setTimeout(() => {
       if (this.pendingForm) {
-        // Submit the form naturally
-        this.pendingForm.setAttribute('data-turbo', 'false')
-        this.pendingForm.submit()
+        if (this.pendingForm.dataset.turbo === "false") {
+          // Submit the form naturally
+          this.pendingForm.setAttribute('data-turbo', 'false')
+          this.pendingForm.submit()
+        }
+        else {
+          // Let Turbo handle the submission
+          this.pendingForm.requestSubmit()
+        }
       } else if (this.pendingElement) {
         // For regular links, navigate
         window.location.href = this.pendingElement.href

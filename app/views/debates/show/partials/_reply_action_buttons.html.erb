@@ -1,5 +1,6 @@
 <div id="<%= dom_id(item, 'replies-action') %>" 
   class="flex items-center gap-2 pt-1 flex-wrap">
+  
   <!-- Reply Toggle Button -->
   <% if item.reply_count > 0 %>
     <button data-action="click->reply#toggleReplies"
@@ -25,4 +26,26 @@
       Reply
     </button>
   <% end %>
+
+  <!-- Separator for Report -->
+  <span class="text-muted text-[11px]">•</span>
+
+  <%= button_to modal_reports_path(format: :turbo_stream),
+      method: :get,
+        params: {
+        reportable_type: item.class.name,
+        reportable_id: item.id
+      },
+      data: {
+        turbo: true,
+        action: "click->modal#openModal",
+        modal_path: modal_reports_path(format: :turbo_stream),
+        reportable_type: item.class.name,
+        reportable_id: item.id
+      },
+      class:"text-xs font-medium text-muted hover:text-red-400 transition-colors flex items-center gap-1 cursor-pointer" do %>
+    <%= heroicon "flag", variant: :outline, options: { class: "h-3.5 w-3.5 inline mr-1" } %>
+    Report
+  <% end %>
+  
 </div>

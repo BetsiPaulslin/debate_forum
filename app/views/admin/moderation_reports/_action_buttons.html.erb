@@ -1,0 +1,56 @@
+<div class="flex flex-wrap items-center gap-2 pt-3 border-t border-border/30 mt-3">
+    
+    <!-- Warn User -->
+    <%= button_to warn_user_admin_moderation_report_path(report), 
+        method: :patch,
+        class: "btn btn-secondary text-xs px-4 py-1.5",
+        data: {
+          action: "click->confirmation#open",
+          title: "Warn User",
+          message: "Send a warning to the reported user.",
+          confirm_text: "Warn",
+          danger: false
+        } do %>
+      Warn User
+    <% end %>
+    
+    <!-- Suspend User -->
+    <%= button_to suspend_user_admin_moderation_report_path(report, days: 7), 
+        method: :patch,
+        class: "btn btn-secondary text-xs px-4 py-1.5",
+        data: {
+          action: "click->confirmation#open",
+          title: "Suspend User",
+          message: "Suspend this user for 7 days.",
+          confirm_text: "Suspend",
+          danger: true
+        } do %>
+      Suspend (7d)
+    <% end %>
+    
+    <!-- Ban User -->
+    <%= button_to ban_user_admin_moderation_report_path(report), 
+        method: :patch,
+        class: "btn btn-danger text-xs px-4 py-1.5 bg-red-600/10 text-red-500 border-red-600/20 hover:bg-red-600/20",
+        data: {
+          action: "click->confirmation#open",
+          title: "Ban User",
+          message: "This will permanently ban the user",
+          confirm_text: "Ban",
+          danger: true
+        } do %>
+      Ban User
+    <% end %>
+
+    <%= button_to "Resolve", 
+      resolve_modal_admin_moderation_report_path(report, format: :turbo_stream),
+      method: :get,
+      data: { 
+        turbo: true,
+        action: "click->modal#openModal"
+      },
+      class: "btn btn-primary text-xs px-4 py-1.5" %>
+    
+    <span class="flex-1"></span>
+    <span class="text-[10px] text-muted">Report #<%= report.id.to_s[0..6] %></span>
+  </div>
