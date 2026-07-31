@@ -79,6 +79,8 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem "mocha"
+  gem "rails-controller-testing"
 end
 
 gem "tailwindcss-rails", "~> 4.6"

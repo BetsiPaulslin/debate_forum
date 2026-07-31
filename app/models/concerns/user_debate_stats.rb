@@ -5,9 +5,9 @@ module UserDebateStats
   def contribution_for(debate)
     claims = self.claims.where(debate: debate)
 
-    votes = FinalVote.joins(:claim)
-                     .where(claims: { user_id: id, debate_id: debate.id })
-
+    votes = FinalVote.where(user_id: id)
+            .joins(:claim)
+            .where(claims: { debate_id: debate.id })
     counts = votes.group(:score).count
 
     total_ratings = counts.values.sum

@@ -1,11 +1,134 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/discussion_votes.yml
 
-one:
-  user: one
-  claim: one
-  value: 1
+# AI Debate Upvotes
+alice_upvote_ai_augment:
+  user: alice
+  claim: claim_ai_augment
+  vote_value: 1
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
 
-two:
-  user: two
-  claim: two
-  value: 1
+carol_upvote_ai_augment:
+  user: carol
+  claim: claim_ai_augment
+  vote_value: 1
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+dave_upvote_ai_augment:
+  user: dave
+  claim: claim_ai_augment
+  vote_value: 1
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+bob_downvote_ai_augment:
+  user: bob
+  claim: claim_ai_augment
+  vote_value: -1
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+# Rails Debate Votes
+carol_upvote_rails_startups:
+  user: carol
+  claim: claim_rails_startups
+  vote_value: 1
+  created_at: <%= 23.days.ago %>
+  updated_at: <%= 23.days.ago %>
+
+dave_downvote_rails_startups:
+  user: dave
+  claim: claim_rails_startups
+  vote_value: -1
+  created_at: <%= 23.days.ago %>
+  updated_at: <%= 23.days.ago %>
+
+# Voting Debate Votes
+bob_upvote_ai_drug_discovery:
+  user: bob
+  claim: claim_ai_drug_discovery
+  vote_value: 1
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+carol_upvote_ai_drug_discovery:
+  user: carol
+  claim: claim_ai_drug_discovery
+  vote_value: 1
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+alice_downvote_ai_drug_discovery:
+  user: alice
+  claim: claim_ai_drug_discovery
+  vote_value: -1
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+# UBI Debate Votes
+alice_upvote_ubi_solution:
+  user: alice
+  claim: claim_ubi_solution
+  vote_value: 1
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+bob_downvote_ubi_solution:
+  user: bob
+  claim: claim_ubi_solution
+  vote_value: -1
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+# 5G Debate Votes
+bob_upvote_5g_revolution:
+  user: bob
+  claim: claim_5g_revolution
+  vote_value: 1
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+carol_upvote_5g_revolution:
+  user: carol
+  claim: claim_5g_revolution
+  vote_value: 1
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+alice_downvote_5g_revolution:
+  user: alice
+  claim: claim_5g_revolution
+  vote_value: -1
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+# Webdev Debate Votes
+carol_upvote_webdev_highschool:
+  user: carol
+  claim: claim_webdev_highschool
+  vote_value: 1
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+dave_downvote_webdev_highschool:
+  user: dave
+  claim: claim_webdev_highschool
+  vote_value: -1
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+# Creativity Debate Votes
+carol_upvote_ai_not_creative:
+  user: carol
+  claim: claim_ai_not_creative
+  vote_value: 1
+  created_at: <%= 7.days.ago %>
+  updated_at: <%= 7.days.ago %>
+
+bob_downvote_ai_not_creative:
+  user: bob
+  claim: claim_ai_not_creative
+  vote_value: -1
+  created_at: <%= 7.days.ago %>
+  updated_at: <%= 7.days.ago %>

@@ -14,38 +14,40 @@
   <% end %>
 
   <!-- Separator -->
-  <% if item.reply_count > 0 && @debate.discussion? %>
+  <% unless item.is_reported? %>
+    <% if item.reply_count > 0 && @debate.discussion? %>
+      <span class="text-muted text-[11px]">•</span>
+    <% end %>
+
+    <!-- Reply Button -->
+    <% if @debate.discussion? %>
+      <button data-action="click->reply#showReplyForm"
+              class="text-xs font-medium text-muted hover:text-accent transition-colors flex items-center gap-1 cursor-pointer">
+        <%= heroicon "arrow-uturn-left", variant: :outline, options: { class: "h-4 w-4" } %>
+        Reply
+      </button>
+    <% end %>
+
+    <!-- Separator for Report -->
     <span class="text-muted text-[11px]">•</span>
-  <% end %>
 
-  <!-- Reply Button -->
-  <% if @debate.discussion? %>
-    <button data-action="click->reply#showReplyForm"
-            class="text-xs font-medium text-muted hover:text-accent transition-colors flex items-center gap-1 cursor-pointer">
-      <%= heroicon "arrow-uturn-left", variant: :outline, options: { class: "h-4 w-4" } %>
-      Reply
-    </button>
-  <% end %>
-
-  <!-- Separator for Report -->
-  <span class="text-muted text-[11px]">•</span>
-
-  <%= button_to modal_reports_path(format: :turbo_stream),
-      method: :get,
-        params: {
-        reportable_type: item.class.name,
-        reportable_id: item.id
-      },
-      data: {
-        turbo: true,
-        action: "click->modal#openModal",
-        modal_path: modal_reports_path(format: :turbo_stream),
-        reportable_type: item.class.name,
-        reportable_id: item.id
-      },
-      class:"text-xs font-medium text-muted hover:text-red-400 transition-colors flex items-center gap-1 cursor-pointer" do %>
-    <%= heroicon "flag", variant: :outline, options: { class: "h-3.5 w-3.5 inline mr-1" } %>
-    Report
+    <%= button_to modal_reports_path(format: :turbo_stream),
+        method: :get,
+          params: {
+          reportable_type: item.class.name,
+          reportable_id: item.id
+        },
+        data: {
+          turbo: true,
+          action: "click->modal#openModal",
+          modal_path: modal_reports_path(format: :turbo_stream),
+          reportable_type: item.class.name,
+          reportable_id: item.id
+        },
+        class:"text-xs font-medium text-muted hover:text-red-400 transition-colors flex items-center gap-1 cursor-pointer" do %>
+      <%= heroicon "flag", variant: :outline, options: { class: "h-3.5 w-3.5 inline mr-1" } %>
+      Report
+    <% end %>
   <% end %>
   
 </div>

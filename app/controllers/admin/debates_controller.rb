@@ -1,7 +1,7 @@
 class Admin::DebatesController < ApplicationController
   before_action :authenticate_user!
-  before_action :require_admin, only: [ :new, :create ]
-  before_action :set_debate, only: [ :edit, :show, :update, :destroy ]
+  before_action :require_admin, only: [ :new, :create, :edit, :update, :destroy ]
+  before_action :set_debate, only: [ :edit, :update, :destroy ]
 
   def new
     @debate = Debate.new
@@ -19,7 +19,7 @@ class Admin::DebatesController < ApplicationController
       DebateTransitionService.record_new_debate(@debate, current_user)
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to @debate, notice: "Debate created successfully." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "debates"), notice: "Debate created successfully." }
       end
     else
       @categories = Category.order(:name)
@@ -31,17 +31,15 @@ class Admin::DebatesController < ApplicationController
     @categories = Category.order(:name)
   end
 
-  def show
-  end
-
   def update
+    @categories = Category.order(:name)
+    process_tags
     if @debate.update(debate_params)
       @new_debate = Debate.new
-      @categories = Category.order(:name)
 
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to admin_debates_path, notice: "Debate updated." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "debates"), notice: "Debate updated." }
       end
     else
       respond_to do |format|
@@ -57,7 +55,7 @@ class Admin::DebatesController < ApplicationController
       UserActivityService.record_debate_destroyed(current_user, @debate)
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to @debate, notice: "Debate destroyed successfully." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "debates"), notice: "Debate destroyed successfully." }
       end
     else
       # render :index, status: :unprocessable_entity
@@ -68,6 +66,8 @@ class Admin::DebatesController < ApplicationController
 
   def set_debate
     @debate = Debate.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to admin_dashboard_tab_path(tab: "debates"), alert: "Debate not found."
   end
 
   def process_tags

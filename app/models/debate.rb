@@ -11,7 +11,7 @@ class Debate < ApplicationRecord
   has_many :final_votes, through: :claims
   has_many :debate_participants, dependent: :destroy
   has_many :participants, through: :debate_participants, source: :user
-  has_many :debate_transition, dependent: :destroy
+  has_many :debate_transitions, dependent: :destroy
 
   after_save :clear_trending_cache
   after_destroy :clear_trending_cache
@@ -38,6 +38,7 @@ class Debate < ApplicationRecord
   }.freeze
 
   validates :title, presence: true
+  validates :description, presence: true
   validates :starts_at, presence: true
   validates :discussion_duration, :voting_duration,
             presence: true,
@@ -201,6 +202,10 @@ class Debate < ApplicationRecord
       :title,
       [ :title, :id ]
     ]
+  end
+
+  def final_votes_for_user(user)
+    final_votes.where(user: user)
   end
 
   private

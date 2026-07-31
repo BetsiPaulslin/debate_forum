@@ -1,11 +1,359 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/debate_transitions.yml
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+# AI Debate Transitions
+ai_debate_new:
+  debate: ai_debate
+  actor: alice
+  event_type: new_debate
+  title: New debate published
+  subtitle: Should AI replace software engineers?
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 30.days.ago.iso8601 %>
+    category: Technology
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+ai_debate_discussion:
+  debate: ai_debate
+  actor: alice
+  event_type: discussion_started
+  title: Discussion started
+  subtitle: Should AI replace software engineers?
+  badge_label: New
+  metadata:
+    phase: discussion
+    started_at: <%= 28.days.ago.iso8601 %>
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+ai_debate_voting:
+  debate: ai_debate
+  actor: alice
+  event_type: voting_opened
+  title: Voting opened
+  subtitle: Voting now open for "Should AI replace software engineers?"
+  badge_label: Voting
+  metadata:
+    phase: voting
+    started_at: <%= 4.days.ago.iso8601 %>
+  created_at: <%= 4.days.ago %>
+  updated_at: <%= 4.days.ago %>
+
+ai_debate_verdict:
+  debate: ai_debate
+  actor: alice
+  event_type: verdict_published
+  title: Verdict published
+  subtitle: Winner announced for "Should AI replace software engineers?"
+  badge_label: Verdict
+  metadata:
+    phase: verdict
+    winning_claim_title: AI will augment, not replace
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+# Rails Debate Transitions
+rails_debate_new:
+  debate: rails_debate
+  actor: carol
+  event_type: new_debate
+  title: New debate published
+  subtitle: Should Ruby on Rails still be taught in 2026?
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 25.days.ago.iso8601 %>
+    category: Education
+  created_at: <%= 25.days.ago %>
+  updated_at: <%= 25.days.ago %>
+
+rails_debate_discussion:
+  debate: rails_debate
+  actor: carol
+  event_type: discussion_started
+  title: Discussion started
+  subtitle: Should Ruby on Rails still be taught in 2026?
+  badge_label: New
+  metadata:
+    phase: discussion
+    started_at: <%= 23.days.ago.iso8601 %>
+  created_at: <%= 23.days.ago %>
+  updated_at: <%= 23.days.ago %>
+
+rails_debate_voting:
+  debate: rails_debate
+  actor: carol
+  event_type: voting_opened
+  title: Voting opened
+  subtitle: Voting now open for "Should Ruby on Rails still be taught in 2026?"
+  badge_label: Voting
+  metadata:
+    phase: voting
+    started_at: <%= 3.days.ago.iso8601 %>
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+rails_debate_verdict:
+  debate: rails_debate
+  actor: carol
+  event_type: verdict_published
+  title: Verdict published
+  subtitle: Winner announced for "Should Ruby on Rails still be taught in 2026?"
+  badge_label: Verdict
+  metadata:
+    phase: verdict
+    winning_claim_title: Rails is still the best for startups
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+# Climate Debate Transitions
+climate_debate_new:
+  debate: climate_debate
+  actor: dave
+  event_type: new_debate
+  title: New debate published
+  subtitle: Climate Change - Is it too late?
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 20.days.ago.iso8601 %>
+    category: Environment
+  created_at: <%= 20.days.ago %>
+  updated_at: <%= 20.days.ago %>
+
+climate_debate_discussion:
+  debate: climate_debate
+  actor: dave
+  event_type: discussion_started
+  title: Discussion started
+  subtitle: Climate Change - Is it too late?
+  badge_label: New
+  metadata:
+    phase: discussion
+    started_at: <%= 18.days.ago.iso8601 %>
+  created_at: <%= 18.days.ago %>
+  updated_at: <%= 18.days.ago %>
+
+climate_debate_voting:
+  debate: climate_debate
+  actor: dave
+  event_type: voting_opened
+  title: Voting opened
+  subtitle: Voting now open for "Climate Change - Is it too late?"
+  badge_label: Voting
+  metadata:
+    phase: voting
+    started_at: <%= 3.days.ago.iso8601 %>
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+climate_debate_verdict:
+  debate: climate_debate
+  actor: dave
+  event_type: verdict_published
+  title: Verdict published
+  subtitle: Winner announced for "Climate Change - Is it too late?"
+  badge_label: Verdict
+  metadata:
+    phase: verdict
+    winning_claim_title: Technology can save us
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+# Voting Debate Transitions
+voting_debate_new:
+  debate: voting_debate
+  actor: bob
+  event_type: new_debate
+  title: New debate published
+  subtitle: Future of AI in Scientific Discovery
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 7.days.ago.iso8601 %>
+    category: AI & Ethics
+  created_at: <%= 7.days.ago %>
+  updated_at: <%= 7.days.ago %>
+
+voting_debate_discussion:
+  debate: voting_debate
+  actor: bob
+  event_type: discussion_started
+  title: Discussion started
+  subtitle: Future of AI in Scientific Discovery
+  badge_label: New
+  metadata:
+    phase: discussion
+    started_at: <%= 5.days.ago.iso8601 %>
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+voting_debate_voting:
+  debate: voting_debate
+  actor: bob
+  event_type: voting_opened
+  title: Voting opened
+  subtitle: Voting now open for "Future of AI in Scientific Discovery"
+  badge_label: Voting
+  metadata:
+    phase: voting
+    started_at: <%= 3.days.ago.iso8601 %>
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+# UBI Debate Transitions
+ubi_debate_new:
+  debate: ubi_debate
+  actor: alice
+  event_type: new_debate
+  title: New debate published
+  subtitle: Is Universal Basic Income the solution?
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 5.days.ago.iso8601 %>
+    category: Politics
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+ubi_debate_discussion:
+  debate: ubi_debate
+  actor: alice
+  event_type: discussion_started
+  title: Discussion started
+  subtitle: Is Universal Basic Income the solution?
+  badge_label: New
+  metadata:
+    phase: discussion
+    started_at: <%= 3.days.ago.iso8601 %>
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+ubi_debate_voting:
+  debate: ubi_debate
+  actor: alice
+  event_type: voting_opened
+  title: Voting opened
+  subtitle: Voting now open for "Is Universal Basic Income the solution?"
+  badge_label: Voting
+  metadata:
+    phase: voting
+    started_at: <%= 1.day.ago.iso8601 %>
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+# 5G Debate Transitions
+discussion_debate_new:
+  debate: discussion_debate
+  actor: bob
+  event_type: new_debate
+  title: New debate published
+  subtitle: The Impact of 5G Technology
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 4.days.ago.iso8601 %>
+    category: Technology
+  created_at: <%= 4.days.ago %>
+  updated_at: <%= 4.days.ago %>
+
+discussion_debate_discussion:
+  debate: discussion_debate
+  actor: bob
+  event_type: discussion_started
+  title: Discussion started
+  subtitle: The Impact of 5G Technology
+  badge_label: New
+  metadata:
+    phase: discussion
+    started_at: <%= 2.days.ago.iso8601 %>
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+# Webdev Debate Transitions
+webdev_debate_new:
+  debate: webdev_debate
+  actor: carol
+  event_type: new_debate
+  title: New debate published
+  subtitle: Should Web Development Be Taught in High School?
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 3.days.ago.iso8601 %>
+    category: Education
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+webdev_debate_discussion:
+  debate: webdev_debate
+  actor: carol
+  event_type: discussion_started
+  title: Discussion started
+  subtitle: Should Web Development Be Taught in High School?
+  badge_label: New
+  metadata:
+    phase: discussion
+    started_at: <%= 1.day.ago.iso8601 %>
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+# Creativity Debate Transitions
+creativity_debate_new:
+  debate: creativity_debate
+  actor: carol
+  event_type: new_debate
+  title: New debate published
+  subtitle: AI vs Human Creativity
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 9.days.ago.iso8601 %>
+    category: Philosophy
+  created_at: <%= 9.days.ago %>
+  updated_at: <%= 9.days.ago %>
+
+creativity_debate_discussion:
+  debate: creativity_debate
+  actor: carol
+  event_type: discussion_started
+  title: Discussion started
+  subtitle: AI vs Human Creativity
+  badge_label: New
+  metadata:
+    phase: discussion
+    started_at: <%= 7.days.ago.iso8601 %>
+  created_at: <%= 7.days.ago %>
+  updated_at: <%= 7.days.ago %>
+
+# Mars Debate Transitions
+mars_debate_new:
+  debate: mars_debate
+  actor: dave
+  event_type: new_debate
+  title: New debate published
+  subtitle: Should Mars be colonized?
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 2.days.from_now.iso8601 %>
+    category: Science
+  created_at: <%= 2.days.from_now %>
+  updated_at: <%= 2.days.from_now %>
+
+# Open Source Debate Transitions
+opensource_debate_new:
+  debate: opensource_debate
+  actor: alice
+  event_type: new_debate
+  title: New debate published
+  subtitle: The Role of Open Source in Education
+  badge_label: New
+  metadata:
+    phase: upcoming
+    starts_at: <%= 4.days.from_now.iso8601 %>
+    category: Education
+  created_at: <%= 4.days.from_now %>
+  updated_at: <%= 4.days.from_now %>

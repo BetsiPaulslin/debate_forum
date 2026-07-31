@@ -1,11 +1,132 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/replies.yml
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+reply_ai_agree:
+  claim: claim_ai_augment
+  user: carol
+  parent: null
+  body: Exactly! People said the same about electricity and computers. New industries will emerge.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+#nested replies for reply_ai_agree
+bob_nested_reply_ai_agree:
+  claim: claim_ai_augment
+  user: bob
+  parent: reply_ai_agree
+  body: I agree with Carol! New industries always emerge.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+alice_nested_reply_ai_agree:
+  claim: claim_ai_augment
+  user: alice
+  parent: reply_ai_agree
+  body: Both sides have valid points. The key is how we manage the transition.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+reply_ai_disagree:
+  claim: claim_ai_augment
+  user: bob
+  parent: null
+  body: I disagree. AI will eliminate more jobs than it creates. The transition will be painful.
+  stance: con
+  vote_value: 0
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+reply_rails_agree:
+  claim: claim_rails_startups
+  user: bob
+  parent: null
+  body: Absolutely! Rails is still the fastest way to build a prototype. I've used it for years and it's still my go-to.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 23.days.ago %>
+  updated_at: <%= 23.days.ago %>
+
+reply_rails_disagree:
+  claim: claim_rails_startups
+  user: alice
+  parent: null
+  body: I disagree. Modern startups are using Node.js and Python. Rails is seen as legacy.
+  stance: con
+  vote_value: 0
+  created_at: <%= 23.days.ago %>
+  updated_at: <%= 23.days.ago %>
+
+reply_climate_agree:
+  claim: claim_climate_technology
+  user: alice
+  parent: null
+  body: Yes, technology is our best hope. But we need political will to implement it at scale.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 18.days.ago %>
+  updated_at: <%= 18.days.ago %>
+
+reply_voting_agree:
+  claim: claim_ai_drug_discovery
+  user: carol
+  parent: null
+  body: The potential is incredible. I've seen AI models predict protein structures that took years to solve before.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 4.days.ago %>
+  updated_at: <%= 4.days.ago %>
+
+reply_ubi_agree:
+  claim: claim_ubi_solution
+  user: carol
+  parent: null
+  body: UBI has been proven in many pilots. It doesn't discourage work, it enables people to pursue meaningful work.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+reply_5g_agree:
+  claim: claim_5g_revolution
+  user: carol
+  parent: null
+  body: 5G is a game changer for IoT. The low latency and high bandwidth enable entirely new applications.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+reply_5g_disagree:
+  claim: claim_5g_overhyped
+  user: bob
+  parent: null
+  body: The applications exist, but the adoption is slow. Most consumers don't need 5G yet.
+  stance: con
+  vote_value: 0
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+reply_webdev_agree:
+  claim: claim_webdev_highschool
+  user: bob
+  parent: null
+  body: Absolutely! Digital literacy is as important as traditional literacy now.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+reply_creativity_agree:
+  claim: claim_ai_can_create
+  user: alice
+  parent: null
+  body: AI can definitely generate novel patterns that humans wouldn't think of. That's creativity.
+  stance: pro
+  vote_value: 0
+  created_at: <%= 7.days.ago %>
+  updated_at: <%= 7.days.ago %>

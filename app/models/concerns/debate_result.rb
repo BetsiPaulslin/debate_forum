@@ -11,7 +11,7 @@ module DebateResult
     pro_pct = total.zero? ? 50 : (totals[:pro] * 100.0 / total).round
     con_pct = 100 - pro_pct
 
-    {
+    result = {
       pro_score: totals[:pro],
       con_score: totals[:con],
       pro_percentage: pro_pct,
@@ -23,6 +23,8 @@ module DebateResult
       duration: total_duration_hours,
       community_verdict: verdict
     }
+    result[:winner_percentage] = result["#{result[:winner]}_percentage".to_sym]
+    result
   end
 
   def top_pro_claim

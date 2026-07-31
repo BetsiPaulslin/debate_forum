@@ -6,6 +6,7 @@ class Reply < ApplicationRecord
 
 
   has_many :replies, class_name: "Reply", foreign_key: :parent_id, dependent: :destroy
+  has_many :moderation_reports, as: :reportable
 
   delegate :debate, to: :claim
   delegate :title, to: :claim, prefix: true
@@ -54,5 +55,9 @@ class Reply < ApplicationRecord
 
   def nested_replies
     replies.includes(:user, :replies).ordered_by_votes
+  end
+
+  def is_reported?
+    moderation_reports.where(status: "resolved", action_taken: [ "ban_user", "suspend_user", "warn_user" ]).present?
   end
 end

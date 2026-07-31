@@ -11,7 +11,7 @@ class FinalVote < ApplicationRecord
     moderate: 2,
     good: 3,
     excellent: 4
-  }
+  }, validate: true
 
   validates :user_id, uniqueness: { scope: :claim_id }
   validate :debate_in_voting_phase
@@ -19,7 +19,7 @@ class FinalVote < ApplicationRecord
   private
 
   def debate_in_voting_phase
-    return if claim.debate.voting?
+    return if claim&.debate&.voting?
 
     errors.add(:base, "Final voting is only allowed during the voting phase")
   end

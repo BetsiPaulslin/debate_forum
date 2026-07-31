@@ -22,7 +22,11 @@
         </div>
 
         <p class="text-sm text-secondary leading-relaxed">
-          <%= reply.body %>
+          <% if reply.is_reported? %>
+            <span class="text-xs"><u><i>Content removed for policy violation</i></u></span>
+          <% else %>
+            <%= reply.body %>
+          <% end %>
         </p>
 
         <!-- Reply Actions -->

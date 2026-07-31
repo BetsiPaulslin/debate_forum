@@ -1,8 +1,8 @@
 # app/controllers/chat_controller.rb
 
 class ChatController < ApplicationController
-  before_action :verify_authenticity_token, only: [ :create, :quick_action ]
-  before_action :authenticate_user!, only: [ :create, :quick_action ]
+  before_action :verify_authenticity_token, only: [ :create, :quick_action, :generate_debate ]
+  before_action :authenticate_user!, only: [ :create, :quick_action, :generate_debate ]
 
   def create
     message = params[:message]

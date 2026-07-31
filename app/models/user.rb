@@ -14,15 +14,23 @@ class User < ApplicationRecord
   has_many :final_votes, dependent: :destroy
   has_many :claims
   has_many :replies
+  has_many :notifications
+  has_many :submitted_reports, class_name: "ModerationReport", foreign_key: "reporter_id"
+  has_many :received_reports, class_name: "ModerationReport", foreign_key: "reported_user_id"
+  has_many :handled_reports, class_name: "ModerationReport", foreign_key: "moderator_id"
 
   has_one :user_stat, dependent: :destroy
   has_many :user_achievements, dependent: :destroy
+  has_many :user_activities, dependent: :destroy
 
   validate :password_complexity, if: -> { password.present? }
   validate :password_length_custom, if: -> { password.present? }
   validate :validate_interests_count
+  validates :username, presence: true, uniqueness: true
+  validates :first_name, presence: true
 
   after_create :create_user_stat
+  before_validation :downcase_username
 
   def create_user_stat
     build_user_stat.save
@@ -45,7 +53,7 @@ class User < ApplicationRecord
   end
 
   def display_name
-    [ first_name, last_name ].join(" ")
+    [ first_name, last_name ].join(" ").strip()
   end
 
   def participating_in?(debate)
@@ -86,10 +94,24 @@ class User < ApplicationRecord
   end
 
   def active?
-    !banned? && !suspended?
+    active && !banned? && !suspended?
+  end
+
+  def frequently_debated_topics
+    claims
+        .joins(debate: :category)
+        .group("categories.name")
+        .count
+        .sort_by { |_, count| -count }
+        .first(6)
+        .to_h
   end
 
   private
+
+  def downcase_username
+    self.username = username&.downcase&.strip
+  end
 
   def password_complexity
     return if password.blank?

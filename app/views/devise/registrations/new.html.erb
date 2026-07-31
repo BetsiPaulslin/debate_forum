@@ -75,7 +75,7 @@
           </div>
 
           <!-- Form -->
-          <div data-controller="username password-strength">
+          <div data-controller="password-strength">
             <%= form_for(resource, as: resource_name, url: registration_path(resource_name),
               html: { id: "signupForm", class: "space-y-4" }) do |f| %>
 
@@ -106,7 +106,10 @@
               </div>
 
               <!-- USERNAME -->
-              <div data-username-delay-value="400" class="mb-2">
+              <div data-controller="username"
+                data-username-delay-value="400" 
+                data-username-url-value="/users/check_username"
+                class="mb-2">
                 <label class="form-label" for="username">
                   Username <span class="required">*</span>
                 </label>
@@ -114,6 +117,8 @@
                   placeholder: "alex_rivera",
                   data: { action: "input->username#check" },
                   class: "form-input" %>
+                
+                <input type="hidden" data-username-target="hidden">
 
                 <%= turbo_frame_tag "username_status" do %>
                   <div id="usernameStatus"></div>

@@ -1,11 +1,175 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/debates.yml
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+ai_debate:
+  title: Should AI replace software engineers?
+  description: With the rise of AI coding assistants, will software engineers become obsolete?
+  category: technology
+  created_by: alice
+  phase: verdict
+  starts_at: <%= 30.days.ago %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["AI", "Software Engineering", "Future of Work"]
+  verdict: AI will augment software engineers, not replace them.
+  slug: should-ai-replace-software-engineers
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+rails_debate:
+  title: Should Ruby on Rails still be taught in 2026?
+  description: Is Rails still relevant for modern web development education?
+  category: education
+  created_by: carol
+  phase: verdict
+  starts_at: <%= 25.days.ago %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["Ruby on Rails", "Education", "Web Development"]
+  verdict: Rails remains valuable for teaching MVC concepts.
+  slug: should-ruby-on-rails-still-be-taught
+  created_at: <%= 25.days.ago %>
+  updated_at: <%= 25.days.ago %>
+
+climate_debate:
+  title: Climate Change - Is it too late?
+  description: Have we passed the tipping point for climate change reversal?
+  category: environment
+  created_by: dave
+  phase: verdict
+  starts_at: <%= 20.days.ago %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["Climate", "Environment", "Sustainability"]
+  verdict: While significant damage has been done, it's not too late.
+  slug: climate-change-is-it-too-late
+  created_at: <%= 20.days.ago %>
+  updated_at: <%= 20.days.ago %>
+
+voting_debate:
+  title: Future of AI in Scientific Discovery
+  description: Can AI accelerate scientific breakthroughs in medicine, physics, and chemistry?
+  category: ai_ethics
+  created_by: bob
+  phase: voting
+  starts_at: <%= 5.days.ago %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["AI", "Science", "Research"]
+  slug: future-of-ai-in-scientific-discovery
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+ubi_debate:
+  title: Is Universal Basic Income the solution?
+  description: Will universal basic income solve poverty and unemployment caused by automation?
+  category: politics
+  created_by: alice
+  phase: voting
+  starts_at: <%= 3.days.ago %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["UBI", "Economics", "Automation"]
+  slug: is-universal-basic-income-the-solution
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+discussion_debate:
+  title: The Impact of 5G Technology
+  description: Will 5G technology revolutionize communication and IoT, or is it overhyped?
+  category: technology
+  created_by: bob
+  phase: discussion
+  starts_at: <%= 2.days.ago %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["5G", "Technology", "IoT"]
+  slug: the-impact-of-5g-technology
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+webdev_debate:
+  title: Should Web Development Be Taught in High School?
+  description: Should web development become a standard part of high school curriculum?
+  category: education
+  created_by: carol
+  phase: discussion
+  starts_at: <%= 1.day.ago %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["Education", "Web Development", "Curriculum"]
+  slug: should-web-development-be-taught-in-high-school
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+creativity_debate:
+  title: AI vs Human Creativity
+  description: Can AI truly be creative, or is it just pattern matching?
+  category: philosophy
+  created_by: carol
+  phase: discussion
+  starts_at: <%= 7.days.ago %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["AI", "Creativity", "Philosophy"]
+  slug: ai-vs-human-creativity
+  created_at: <%= 7.days.ago %>
+  updated_at: <%= 7.days.ago %>
+
+mars_debate:
+  title: Should Mars be colonized?
+  description: Is colonizing Mars a necessary step for human survival or a waste of resources?
+  category: science
+  created_by: dave
+  phase: upcoming
+  starts_at: <%= 2.days.from_now %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["Space", "Mars", "Colonization"]
+  slug: should-mars-be-colonized
+  created_at: <%= 2.days.from_now %>
+  updated_at: <%= 2.days.from_now %>
+
+opensource_debate:
+  title: The Role of Open Source in Education
+  description: How important is open source contribution for computer science students?
+  category: education
+  created_by: alice
+  phase: upcoming
+  starts_at: <%= 4.days.from_now %>
+  discussion_duration: 48
+  voting_duration: 72
+  tags: ["Open Source", "Education", "Career"]
+  slug: the-role-of-open-source-in-education
+  created_at: <%= 4.days.from_now %>
+  updated_at: <%= 4.days.from_now %>
+
+  # Archived debate
+tech_ethics_debate_archived:
+  title: "AI Ethics in Modern Society"
+  category: technology
+  created_at: <%= 60.days.ago %>
+  created_by: alice
+  description: "A comprehensive debate on the ethical implications of artificial intelligence in modern society"
+  discussion_duration: 48
+  phase: "archived"
+  slug: "ai-ethics-modern-society"
+  starts_at: <%= 60.days.ago %>
+  tags: ["AI", "Ethics", "Technology"]
+  updated_at: <%= 30.days.ago %>
+  verdict: "International regulation combined with industry self-regulation is the optimal approach"
+  voting_duration: 72
+  
+climate_debate_archived:
+  title: "Climate Change Solutions - Policy vs Technology"
+  category: philosophy
+  created_at: <%= 90.days.ago %>
+  created_by: bob # Bob
+  description: "Debate on whether policy changes or technological innovation is more effective in addressing climate change"
+  discussion_duration: 48
+  phase: "archived"
+  slug: "climate-change-policy-vs-technology"
+  starts_at: <%= 90.days.ago %>
+  tags: ["Climate", "Policy", "Technology", "Environment"]
+  updated_at: <%= 45.days.ago %>
+  verdict: "Both policy changes and technological innovation are necessary for effective climate action"
+  voting_duration: 72

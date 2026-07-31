@@ -23,7 +23,7 @@ class ReportsController < ApplicationController
       params[:details]
     )
 
-    if @report.persisted?
+    if @report&.persisted?
       AnalyzeReportJob.perform_later(@report.id)
       respond_to do |format|
         format.turbo_stream
@@ -32,7 +32,7 @@ class ReportsController < ApplicationController
     else
       respond_to do |format|
         format.turbo_stream do
-          render turbo_stream: turbo_stream.replace("toast", partial: "shared/toast", locals: { alert: "Failed to submit report." })
+          render turbo_stream: turbo_stream.replace("toast", partial: "shared/toast", locals: { message: "Failed to submit report.", type: "error" })
         end
         format.html { redirect_to root_path, alert: "Failed to submit report." }
       end

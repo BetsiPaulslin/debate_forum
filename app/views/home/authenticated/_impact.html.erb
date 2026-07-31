@@ -10,27 +10,27 @@
   
   <div class="grid grid-cols-3 md:grid-cols-6 gap-3 flex">
     <div class="stat">
-      <span class="value"><%= @user_stats[:reputation] %></span>
+      <span class="value"><%= @user_stats[:reputation] || 0 %></span>
       <span class="label">Reputation</span>
     </div>
     <div class="stat">
-      <span class="value">#<%= @user_stats[:rank] %></span>
+      <span class="value">#<%= @user_stats[:rank] || 0 %></span>
       <span class="label">Rank</span>
     </div>
     <div class="stat">
-      <span class="value"><%= @user_stats[:claims_count] %></span>
+      <span class="value"><%= @user_stats[:claims_count] || 0 %></span>
       <span class="label">Claims</span>
     </div>
     <div class="stat">
-      <span class="value"><%= @user_stats[:wins_count] %></span>
+      <span class="value"><%= @user_stats[:wins_count] || 0 %></span>
       <span class="label">Wins</span>
     </div>
     <div class="stat">
-      <span class="value"><%= @user_stats[:avg_rating] %></span>
+      <span class="value"><%= @user_stats[:avg_rating] || 0 %></span>
       <span class="label">Avg Rating</span>
     </div>
     <div class="stat">
-      <span class="value"><%= @user_stats[:debates_count] %></span>
+      <span class="value"><%= @user_stats[:debates_count] || 0 %></span>
       <span class="label">Debates</span>
     </div>
   </div>

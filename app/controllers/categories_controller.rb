@@ -1,8 +1,8 @@
 # app/controllers/categories_controller.rb
 
 class CategoriesController < ApplicationController
-  before_action :authenticate_user!
-  before_action :set_category, only: [ :edit, :update, :destroy ]
+  before_action :authenticate_user!, only: [ :create ]
+  before_action :check_admin, only: [ :create ]
 
   def index
     @categories = Category.all
@@ -10,10 +10,6 @@ class CategoriesController < ApplicationController
       format.html
       format.json { render json: { categories: @categories.map { |c| { id: c.id, name: c.name } } } }
     end
-  end
-
-  def new
-    @category = Category.new
   end
 
   def create
@@ -32,43 +28,7 @@ class CategoriesController < ApplicationController
     end
   end
 
-  def edit
-  end
-
-  def update
-    if @category.update(category_params)
-      respond_to do |format|
-        format.html { redirect_to categories_path, notice: "Category updated successfully!" }
-        format.json { render json: { success: true, category: @category, message: "Category updated successfully!" } }
-      end
-    else
-      respond_to do |format|
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: { success: false, errors: @category.errors.full_messages }, status: :unprocessable_entity }
-      end
-    end
-  end
-
-  def destroy
-    if @category.debates.exists?
-      respond_to do |format|
-        format.html { redirect_to categories_path, alert: "Cannot delete category with existing debates." }
-        format.json { render json: { success: false, error: "Cannot delete category with existing debates." }, status: :unprocessable_entity }
-      end
-    else
-      @category.destroy
-      respond_to do |format|
-        format.html { redirect_to categories_path, notice: "Category deleted successfully!" }
-        format.json { render json: { success: true, message: "Category deleted successfully!" } }
-      end
-    end
-  end
-
   private
-
-  def set_category
-    @category = Category.find(params[:id])
-  end
 
   def category_params
     params.require(:category).permit(:name, :description)

@@ -9,9 +9,7 @@ Rails.application.routes.draw do
   get "terms", to: "pages#terms"
   get "privacy", to: "pages#privacy"
   get "help", to: "pages#help"
-  constraints ->(req) { req.session[:user_id] && User.find(req.session[:user_id]).admin? } do
-    post "/chat/generate_debate", to: "chat#generate_debate"
-  end
+  post "/chat/generate_debate", to: "chat#generate_debate"
 
   devise_for :users
 
@@ -54,7 +52,7 @@ Rails.application.routes.draw do
     get "dashboard", to: "dashboard#index"
     get "dashboard/tab/:tab", to: "dashboard#tab", as: :dashboard_tab
 
-    resources :debates, only: [ :new, :create, :edit, :show, :update, :destroy ]
+    resources :debates, only: [ :new, :create, :edit, :update, :destroy ]
    # resources :users, only: [ :index ] do
    #   member do
    #     patch :promote

@@ -5,10 +5,10 @@ class DiscussionVote < ApplicationRecord
   enum :vote_value, {
     down: -1,
     up: 1
-  }
+  }, validate: true
 
-  validates :user_id, uniqueness: { scope: :claim_id }, unless: :vote_value_changed?
-  validate :debate_in_discussion_phase
+  validates :user, uniqueness: { scope: :claim, message: "can only vote once per claim" }, on: :create
+  validate :debate_in_discussion_phase, on: [ :create, :update ], if: :vote_value_changed?
 
   private
 

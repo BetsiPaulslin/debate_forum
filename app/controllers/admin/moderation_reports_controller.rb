@@ -21,12 +21,12 @@ class Admin::ModerationReportsController < ApplicationController
 
       respond_to do |format|
         format.turbo_stream { render :update, locals: { notice: "User warned successfully." } }
-        format.html { redirect_to admin_dashboard_path, notice: "User warned successfully." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "moderation"), notice: "User warned successfully." }
       end
     else
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to admin_dashboard_path, alert: "Failed to warn user." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "moderation"), alert: "Failed to warn user." }
       end
     end
   end
@@ -55,12 +55,12 @@ class Admin::ModerationReportsController < ApplicationController
 
       respond_to do |format|
         format.turbo_stream { render :update, locals: { notice: "User suspended for #{suspend_days} days." } }
-        format.html { redirect_to admin_moderation_reports_path, notice: "User suspended for #{suspend_days} days." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "moderation"), notice: "User suspended for #{suspend_days} days." }
       end
     else
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to admin_moderation_reports_path, alert: "Failed to suspend user." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "moderation"), alert: "Failed to suspend user." }
       end
     end
   end
@@ -86,12 +86,12 @@ class Admin::ModerationReportsController < ApplicationController
 
       respond_to do |format|
         format.turbo_stream { render :update, locals: { notice: "User banned successfully." } }
-        format.html { redirect_to admin_moderation_reports_path, notice: "User banned successfully." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "moderation"), notice: "User banned successfully." }
       end
     else
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to admin_moderation_reports_path, alert: "Failed to ban user." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "moderation"), alert: "Failed to ban user." }
       end
     end
   end
@@ -101,12 +101,12 @@ class Admin::ModerationReportsController < ApplicationController
       calculate_stats
       respond_to do |format|
         format.turbo_stream { render :update, locals: { notice: "Report resolved successfully." } }
-        format.html { redirect_to admin_moderation_reports_path, notice: "Report resolved successfully." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "moderation"), notice: "Report resolved successfully." }
       end
     else
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to admin_moderation_reports_path, alert: "Failed to resolve report." }
+        format.html { redirect_to admin_dashboard_tab_path(tab: "moderation"), alert: "Failed to resolve report." }
       end
     end
   end

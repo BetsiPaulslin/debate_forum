@@ -9,7 +9,7 @@ class ModerationReport < ApplicationRecord
     pending: "pending",
     ai_reviewed: "ai_reviewed",
     resolved: "resolved"
-  }
+  }, validate: true
 
   enum :reason, {
     harassment: "harassment",
@@ -19,7 +19,7 @@ class ModerationReport < ApplicationRecord
     misinformation: "misinformation",
     inappropriate: "inappropriate",
     other: "other"
-  }
+  }, validate: true
 
   enum :action_taken, {
     no_action: "no_action",
@@ -35,7 +35,7 @@ class ModerationReport < ApplicationRecord
   belongs_to :reporter, class_name: "User"
   belongs_to :moderator, class_name: "User", optional: true
   belongs_to :reported_user, class_name: "User"
-  belongs_to :reportable, polymorphic: true  # Claim, Reply, Debate
+  belongs_to :reportable, polymorphic: true  # Claim, Reply
 
   # ============================================
   # VALIDATIONS

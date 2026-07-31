@@ -25,6 +25,7 @@
     <!-- Category -->
     <div class="filter-group-inline">
       <span class="label">Category</span>
+      <%= params[:search] %>
       <% categories.each do |category| %>
         <% active = selected_category == category.id.to_s %>
         <%= link_to debates_path(category: category.id, phase: selected_phase, sort_by: sort_by), 
@@ -81,10 +82,9 @@
   <div class="flex flex-wrap items-center gap-1.5 text-xs">
     <span class="text-muted mr-1">Active:</span>
     
-    <% if selected_category.present? %>
-      <% category = Category.find(selected_category) %>
+    <% if selected_category.present? && category = Category.find_by(id: selected_category)%>
       <span class="filter-chip active text-[0.6rem] py-0.5 px-3">
-        <%= category.name %> 
+        <%= category&.name %> 
         <%= link_to debates_path(category: nil, phase: selected_phase, sort_by: sort_by), 
                     class: "remove" do %>×<% end %>
       </span>

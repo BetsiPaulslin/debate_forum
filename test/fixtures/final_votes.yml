@@ -1,11 +1,209 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/final_votes.yml
 
-one:
-  user: one
-  claim: one
-  score: 1
+# AI Debate Final Votes
+alice_final_vote_ai_augment:
+  user: alice
+  claim: claim_ai_augment
+  score: 4
+  created_at: <%= 6.days.ago %>
+  updated_at: <%= 6.days.ago %>
 
-two:
-  user: two
-  claim: two
-  score: 1
+bob_final_vote_job_displacement:
+  user: bob
+  claim: claim_job_displacement
+  score: 4
+  created_at: <%= 6.days.ago %>
+  updated_at: <%= 6.days.ago %>
+
+carol_final_vote_ai_augment:
+  user: carol
+  claim: claim_ai_augment
+  score: 4
+  created_at: <%= 6.days.ago %>
+  updated_at: <%= 6.days.ago %>
+
+dave_final_vote_ai_augment:
+  user: dave
+  claim: claim_ai_augment
+  score: 3
+  created_at: <%= 6.days.ago %>
+  updated_at: <%= 6.days.ago %>
+
+dave_final_vote_job_displacement:
+  user: dave
+  claim: claim_job_displacement
+  score: 3
+  created_at: <%= 6.days.ago %>
+  updated_at: <%= 6.days.ago %>
+
+carol_final_vote_new_roles:
+  user: carol
+  claim: claim_new_roles
+  score: 4
+  created_at: <%= 6.days.ago %>
+  updated_at: <%= 6.days.ago %>
+
+bob_final_vote_new_roles:
+  user: bob
+  claim: claim_new_roles
+  score: 2
+  created_at: <%= 6.days.ago %>
+  updated_at: <%= 6.days.ago %>
+
+# Rails Debate Final Votes
+carol_final_vote_rails_startups:
+  user: carol
+  claim: claim_rails_startups
+  score: 4
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+dave_final_vote_rails_startups:
+  user: dave
+  claim: claim_rails_startups
+  score: 3
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+alice_final_vote_js_dominates:
+  user: alice
+  claim: claim_js_dominates
+  score: 4
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+bob_final_vote_rails_mvc:
+  user: bob
+  claim: claim_rails_mvc
+  score: 3
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+# Voting Debate Final Votes
+alice_final_vote_ai_drug_discovery:
+  user: alice
+  claim: claim_ai_drug_discovery
+  score: 4
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+bob_final_vote_ai_drug_discovery:
+  user: bob
+  claim: claim_ai_drug_discovery
+  score: 4
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+carol_final_vote_ai_drug_discovery:
+  user: carol
+  claim: claim_ai_drug_discovery
+  score: 4
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+dave_final_vote_ai_drug_discovery:
+  user: dave
+  claim: claim_ai_drug_discovery
+  score: 3
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+alice_final_vote_ai_interpretability:
+  user: alice
+  claim: claim_ai_interpretability
+  score: 4
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+bob_final_vote_ai_interpretability:
+  user: bob
+  claim: claim_ai_interpretability
+  score: 2
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+carol_final_vote_ai_data_analysis:
+  user: carol
+  claim: claim_ai_data_analysis
+  score: 4
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+# UBI Debate Final Votes
+alice_final_vote_ubi_solution:
+  user: alice
+  claim: claim_ubi_solution
+  score: 4
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+bob_final_vote_ubi_discourage:
+  user: bob
+  claim: claim_ubi_discourage
+  score: 3
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+carol_final_vote_ubi_solution:
+  user: carol
+  claim: claim_ubi_solution
+  score: 4
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+alice_tech_ethics_final_vote:
+  claim: tech_ethics_claim_1
+  created_at: <%= 35.days.ago %>
+  score: 3
+  updated_at: <%= 35.days.ago %>
+  user: alice
+
+bob_tech_ethics_final_vote:
+  claim: tech_ethics_claim_2
+  created_at: <%= 35.days.ago %>
+  score: 4
+  updated_at: <%= 35.days.ago %>
+  user: bob
+
+carol_tech_ethics_final_vote:
+  claim: tech_ethics_claim_3
+  created_at: <%= 34.days.ago %>
+  score: 2
+  updated_at: <%= 34.days.ago %>
+  user: carol
+
+dave_tech_ethics_final_vote:
+  claim: tech_ethics_claim_1
+  created_at: <%= 34.days.ago %>
+  score: 3
+  updated_at: <%= 34.days.ago %>
+  user: dave
+
+# Final Votes for Climate Change Debate
+alice_climate_final_vote:
+  claim: climate_claim_1
+  created_at: <%= 50.days.ago %>
+  score: 4
+  updated_at: <%= 50.days.ago %>
+  user: alice
+
+bob_climate_final_vote:
+  claim: climate_claim_2
+  created_at: <%= 50.days.ago %>
+  score: 4
+  updated_at: <%= 50.days.ago %>
+  user: bob
+
+carol_climate_final_vote:
+  claim: climate_claim_3
+  created_at: <%= 49.days.ago %>
+  score: 4
+  updated_at: <%= 49.days.ago %>
+  user: carol
+
+dave_climate_final_vote:
+  claim: climate_claim_4
+  created_at: <%= 48.days.ago %>
+  score: 3
+  updated_at: <%= 48.days.ago %>
+  user: dave
