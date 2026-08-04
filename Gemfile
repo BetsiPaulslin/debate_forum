@@ -50,7 +50,7 @@ gem "heroicon", "~> 1.0"
 gem "sidekiq"
 
 # In-memory data store used by Sidekiq for job queues
-gem "redis", "~> 5.0"
+gem "redis", "~> 6.0"
 
 # Adds SEO-friendly slugs to URLs instead of numeric IDs
 gem "friendly_id", "~> 5.4.0"
