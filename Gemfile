@@ -53,7 +53,7 @@ gem "sidekiq"
 gem "redis", "~> 6.0"
 
 # Adds SEO-friendly slugs to URLs instead of numeric IDs
-gem "friendly_id", "~> 5.4.0"
+gem "friendly_id", "~> 5.7.0"
 
 
 group :development, :test do
