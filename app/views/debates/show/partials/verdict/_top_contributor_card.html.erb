@@ -3,8 +3,16 @@
     <span class="text-2xl"><%#= contributor.rank_emoji %></span>
 
     <div>
-      <div class="text-sm font-medium text-primary">
-        <%= contributor.display_name %>
+      <div class="flex items-center gap-2">
+        <%= link_to user_profile_url(contributor.username), class: "hover:underline" do %>
+          <div class="text-sm font-medium text-primary hover:text-gold transition-colors">
+            <%= contributor.display_name %>
+          </div>
+        <% end %>
+        
+        <% if contributor == current_user %>
+          <span class="text-[10px] bg-gold/10 text-gold px-2 py-0.5 rounded-full">You</span>
+        <% end %>
       </div>
 
       <div class="text-xs text-muted">

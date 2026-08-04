@@ -1,11 +1,73 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/moderation_reports.yml
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+pending_report:  
+  reporter: alice
+  reported_user: bob
+  reportable_type: Claim
+  reportable_id: <%= ActiveRecord::FixtureSet.identify(:claim_job_displacement, :uuid) %>
+  reason: personal_attack
+  details: This user attacked me personally in their response.
+  status: pending
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+ai_reviewed_report:
+  reporter: bob
+  reported_user: carol
+  reportable_type: Reply
+  reportable_id: <%= ActiveRecord::FixtureSet.identify(:reply_ai_agree, :uuid) %>
+  reason: toxic_language
+  details: Toxic language used in reply.
+  status: ai_reviewed
+  ai_confidence_score: 0.92
+  ai_detected_reason: Contains clear personal attack and hostile language.
+  ai_suggested_action: warn
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+resolved_report:
+  reporter: dave
+  reported_user: alice
+  reportable_type: Reply
+  reportable_id: <%= ActiveRecord::FixtureSet.identify(:reply_rails_disagree, :uuid) %>
+  reason: spam
+  details: Promotional content with external links.
+  status: resolved
+  action_taken: delete_content
+  resolution_notes: Content deleted due to spam violation.
+  moderator: dave
+  resolved_at: <%= 1.day.ago %>
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 1.day.ago %>
+
+dismissed_report:
+  reporter: carol
+  reported_user: dave
+  reportable_type: Claim
+  reportable_id: <%= ActiveRecord::FixtureSet.identify(:claim_climate_too_late, :uuid) %>
+  reason: misinformation
+  details: Spreading misinformation about climate science.
+  status: dismissed
+  resolution_notes: No violation found.
+  moderator: dave
+  resolved_at: <%= 1.day.ago %>
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 1.day.ago %>
+
+ai_resolved_report:
+  reporter: ai_user
+  reported_user: bob
+  reportable_type: Claim
+  reportable_id: <%= ActiveRecord::FixtureSet.identify(:claim_ubi_discourage, :uuid) %>
+  reason: harassment
+  details: AI detected harassment pattern.
+  status: resolved
+  ai_confidence_score: 0.96
+  ai_detected_reason: Severe harassment with profanity and personal attacks.
+  ai_suggested_action: delete_content
+  action_taken: delete_content
+  resolution_notes: Auto-resolved by AI
+  moderator: ai_user
+  resolved_at: <%= 1.day.ago %>
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 1.day.ago %>

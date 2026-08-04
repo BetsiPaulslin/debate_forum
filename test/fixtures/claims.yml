@@ -1,15 +1,279 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/claims.yml
 
-one:
-  title: MyString
-  body: MyText
-  stance: MyString
-  user: one
-  debate: one
+# AI Debate Claims (verdict phase)
+claim_ai_augment:
+  debate: ai_debate
+  user: alice
+  stance: pro
+  title: AI will augment, not replace
+  body: AI will handle repetitive tasks, allowing engineers to focus on higher-level problem solving.
+  created_at: <%= 29.days.ago %>
+  updated_at: <%= 29.days.ago %>
 
-two:
-  title: MyString
-  body: MyText
-  stance: MyString
-  user: two
-  debate: two
+claim_job_displacement:
+  debate: ai_debate
+  user: bob
+  stance: con
+  title: Massive job displacement inevitable
+  body: Historically, automation has always displaced workers. AI coding will be no different.
+  created_at: <%= 29.days.ago %>
+  updated_at: <%= 29.days.ago %>
+
+claim_new_roles:
+  debate: ai_debate
+  user: carol
+  stance: pro
+  title: New roles will emerge
+  body: New roles like AI trainers, prompt engineers, and ethics specialists will emerge.
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+# Rails Debate Claims (verdict phase)
+claim_rails_startups:
+  debate: rails_debate
+  user: carol
+  stance: pro
+  title: Rails is still the best for startups
+  body: Rails' convention over configuration approach allows startups to ship products faster.
+  created_at: <%= 24.days.ago %>
+  updated_at: <%= 24.days.ago %>
+
+claim_js_dominates:
+  debate: rails_debate
+  user: alice
+  stance: con
+  title: JavaScript frameworks dominate
+  body: The job market favors React and Node.js developers. Teaching Rails is doing students a disservice.
+  created_at: <%= 24.days.ago %>
+  updated_at: <%= 24.days.ago %>
+
+claim_rails_mvc:
+  debate: rails_debate
+  user: bob
+  stance: pro
+  title: Rails teaches MVC fundamentals
+  body: Rails is the best way to teach MVC architecture. Its clean conventions help students understand separation of concerns.
+  created_at: <%= 23.days.ago %>
+  updated_at: <%= 23.days.ago %>
+
+# Climate Debate Claims (verdict phase)
+claim_climate_too_late:
+  debate: climate_debate
+  user: dave
+  stance: con
+  title: It's too late to reverse damage
+  body: We've already passed critical tipping points. The damage is irreversible.
+  created_at: <%= 19.days.ago %>
+  updated_at: <%= 19.days.ago %>
+
+claim_climate_technology:
+  debate: climate_debate
+  user: carol
+  stance: pro
+  title: Technology can save us
+  body: Carbon capture, renewable energy, and AI-driven climate modeling offer hope.
+  created_at: <%= 19.days.ago %>
+  updated_at: <%= 19.days.ago %>
+
+# Voting Debate Claims (voting phase)
+claim_ai_drug_discovery:
+  debate: voting_debate
+  user: bob
+  stance: pro
+  title: AI is revolutionizing drug discovery
+  body: AI is already accelerating drug discovery by predicting molecular interactions months faster.
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+claim_ai_data_analysis:
+  debate: voting_debate
+  user: carol
+  stance: pro
+  title: Data analysis at unprecedented scale
+  body: AI enables analysis of massive datasets that humans simply cannot process.
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+claim_ai_interpretability:
+  debate: voting_debate
+  user: alice
+  stance: con
+  title: Interpretability remains a challenge
+  body: AI can find patterns but cannot explain why. This limits its usefulness in scientific discovery.
+  created_at: <%= 4.days.ago %>
+  updated_at: <%= 4.days.ago %>
+
+# UBI Debate Claims (voting phase)
+claim_ubi_solution:
+  debate: ubi_debate
+  user: alice
+  stance: pro
+  title: UBI will solve automation unemployment
+  body: As automation eliminates jobs, UBI provides a safety net. People can pursue creativity without fear of poverty.
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+claim_ubi_discourage:
+  debate: ubi_debate
+  user: bob
+  stance: con
+  title: UBI discourages work
+  body: Universal income reduces motivation to work. We need incentive-based systems that encourage contribution to society.
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+# Discussion Debate Claims (discussion phase)
+claim_5g_revolution:
+  debate: discussion_debate
+  user: bob
+  stance: pro
+  title: 5G will revolutionize IoT
+  body: 5G enables massive device connectivity and real-time data processing. It will unlock new possibilities in smart cities and autonomous vehicles.
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+claim_5g_overhyped:
+  debate: discussion_debate
+  user: alice
+  stance: con
+  title: 5G is overhyped
+  body: The benefits of 5G are marginal compared to 4G for most users. The infrastructure costs are enormous.
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+claim_webdev_highschool:
+  debate: webdev_debate
+  user: carol
+  stance: pro
+  title: Web dev should be taught in high school
+  body: Digital skills are essential for the modern workforce. Web development teaches problem-solving and creativity.
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+claim_webdev_core_subjects:
+  debate: webdev_debate
+  user: dave
+  stance: con
+  title: Core subjects should come first
+  body: High school should focus on math, science, and language skills. Web development is too specialized for core curriculum.
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+claim_ai_not_creative:
+  debate: creativity_debate
+  user: carol
+  stance: con
+  title: AI cannot truly be creative
+  body: AI systems are pattern-matching engines, not creative thinkers. They lack consciousness and intentionality.
+  created_at: <%= 7.days.ago %>
+  updated_at: <%= 7.days.ago %>
+
+claim_ai_can_create:
+  debate: creativity_debate
+  user: bob
+  stance: pro
+  title: AI can generate genuinely novel ideas
+  body: AI systems can explore solution spaces far beyond human capabilities and generate genuinely novel ideas.
+  created_at: <%= 7.days.ago %>
+  updated_at: <%= 7.days.ago %>
+
+# Upcoming Debate Claims (no votes)
+claim_mars_necessary:
+  debate: mars_debate
+  user: dave
+  stance: pro
+  title: Mars colonization is necessary
+  body: Expanding to Mars ensures human survival and technological progress. It's the next step in our evolution.
+  created_at: <%= 2.days.from_now %>
+  updated_at: <%= 2.days.from_now %>
+
+claim_mars_waste:
+  debate: mars_debate
+  user: alice
+  stance: con
+  title: Mars is a waste of resources
+  body: We should focus on solving Earth's problems first. The resources could be used to address climate change and poverty.
+  created_at: <%= 2.days.from_now %>
+  updated_at: <%= 2.days.from_now %>
+
+claim_opensource_essential:
+  debate: opensource_debate
+  user: alice
+  stance: pro
+  title: Open source is essential for education
+  body: Open source teaches collaboration and real-world development skills. Students learn by contributing to real projects.
+  created_at: <%= 4.days.from_now %>
+  updated_at: <%= 4.days.from_now %>
+
+claim_opensource_not_for_all:
+  debate: opensource_debate
+  user: carol
+  stance: con
+  title: Open source is not for everyone
+  body: Students need structured learning before contributing to open source. Not all students are ready for the complexity.
+  created_at: <%= 4.days.from_now %>
+  updated_at: <%= 4.days.from_now %>
+
+tech_ethics_claim_1:
+  body: "International regulations are essential to prevent AI misuse and ensure ethical development across borders."
+  created_at: <%= 55.days.ago %>
+  debate: tech_ethics_debate_archived # References the debate fixture
+  stance: "pro"
+  title: "AI should be regulated internationally"
+  updated_at: <%= 50.days.ago %>
+  user: dave
+
+tech_ethics_claim_2:
+  body: "Self-regulation by tech companies is more flexible and can adapt faster to emerging AI challenges."
+  created_at: <%= 54.days.ago %>
+  debate: tech_ethics_debate_archived
+  stance: "con"
+  title: "AI development should be self-regulated"
+  updated_at: <%= 49.days.ago %>
+  user: bob
+
+tech_ethics_claim_3:
+  body: "Diverse teams are crucial for identifying and mitigating bias in AI systems."
+  created_at: <%= 53.days.ago %>
+  debate: tech_ethics_debate_archived
+  stance: "pro"
+  title: "Ethical AI requires diverse representation"
+  updated_at: <%= 48.days.ago %>
+  user: alice
+
+# Claims for Climate Change Debate
+climate_claim_1:
+  body: "Government policies and regulations can create systemic change faster than market-based technological solutions."
+  created_at: <%= 85.days.ago %>
+  debate: climate_debate_archived
+  stance: "pro"
+  title: "Policy changes are more effective for climate action"
+  updated_at: <%= 80.days.ago %>
+  user: alice
+
+climate_claim_2:
+  body: "Technological breakthroughs in renewable energy and carbon capture offer the most promising path forward."
+  created_at: <%= 84.days.ago %>
+  debate: climate_debate_archived
+  stance: "con"
+  title: "Technology innovation is the key to climate solutions"
+  updated_at: <%= 79.days.ago %>
+  user: bob
+
+climate_claim_3:
+  body: "Effective climate action requires a combination of strong policies and technological innovation working together."
+  created_at: <%= 83.days.ago %>
+  debate: climate_debate_archived
+  stance: "pro"
+  title: "Both policy and technology are needed"
+  updated_at: <%= 78.days.ago %>
+  user: alice
+
+climate_claim_4:
+  body: "Carbon pricing and market mechanisms can effectively drive emissions reductions without heavy regulation."
+  created_at: <%= 82.days.ago %>
+  debate: climate_debate_archived
+  stance: "con"
+  title: "Market-based solutions are sufficient"
+  updated_at: <%= 77.days.ago %>
+  user: dave

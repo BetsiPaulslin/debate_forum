@@ -3,17 +3,18 @@
 class Notification < ApplicationRecord
   # Enums
   enum :category, {
-    # Existing categories
     debate_invitation: "debate_invitation",
     reply: "reply",
     mention: "mention",
     voting_phase: "voting_phase",
     verdict_announcement: "verdict_announcement",
     moderator_announcement: "moderator_announcement",
-
-    # New for Continue Your Debates
     pending_reply: "pending_reply",
-    pending_vote: "pending_vote"
+    pending_vote: "pending_vote",
+    # Moderation Categories
+    moderation_action: "moderation_action",
+    moderation_update: "moderation_update",
+    moderation_auto_resolve: "moderation_auto_resolve"
   }
 
   enum :priority, {

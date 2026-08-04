@@ -1,11 +1,57 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/categories.yml
 
-one:
-  name: MyString
-  slug: MyString
-  description: MyText
+technology:
+  name: Technology
+  slug: technology
+  description: Debates about technology and innovation.
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
 
-two:
-  name: MyString
-  slug: MyString
-  description: MyText
+science:
+  name: Science
+  slug: science
+  description: Scientific discoveries and theories.
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+politics:
+  name: Politics
+  slug: politics
+  description: Political discourse and policy.
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+philosophy:
+  name: Philosophy
+  slug: philosophy
+  description: Deep philosophical questions.
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+ai_ethics:
+  name: AI & Ethics
+  slug: ai-ethics
+  description: Ethical implications of artificial intelligence.
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+education:
+  name: Education
+  slug: education
+  description: Debates about education and learning.
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+programming:
+  name: Programming
+  slug: programming
+  description: Programming languages and practices.
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+environment:
+  name: Environment
+  slug: environment
+  description: Environmental and climate debates.
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>

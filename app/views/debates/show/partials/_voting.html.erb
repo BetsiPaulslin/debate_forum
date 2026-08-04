@@ -1,5 +1,5 @@
 <div data-controller="vote-progress" data-vote-progress-total-value="<%= @claims.length %>">
-  <%= form_with url: debate_final_votes_path(@debate), method: :post do |f| %>
+  <%= form_with url: debate_final_votes_path(@debate.id), method: :post do |f| %>
       <main class="flex-grow w-full max-w-[1150px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10" 
         >
         <!-- Content Column -->
@@ -21,7 +21,7 @@
 
             <%= render "shared/stat_card", label: "Participants", value: @debate.participants.count %>
           </div>
-          <% if @debate.final_votes.present? %>
+          <% if @debate.final_votes_for_user(current_user).present? %>
             <!-- Vote submitted Banner -->
             <%= render "debates/show/partials/voting/vote_submitted_banner" %>
           <% else %>
@@ -39,11 +39,13 @@
               <!-- Card 1: Voting Guidelines -->
               <%= render "debates/show/partials/voting/sidebar/voting_guidelines" %>
 
-              <!-- Card 2: Voting Progress (enhanced) -->
-              <%= render "debates/show/partials/voting/sidebar/voting_progress", total_arguments: @claims.length %>
+              <% if current_user %>
+                <!-- Card 2: Voting Progress (enhanced) -->
+                <%= render "debates/show/partials/voting/sidebar/voting_progress", total_arguments: @claims.length %>
 
-              <!-- Card 3: Your Selections -->
-              <%= render "debates/show/partials/voting/sidebar/selection_summary" %>
+                <!-- Card 3: Your Selections -->
+                <%= render "debates/show/partials/voting/sidebar/selection_summary" %>
+              <% end %>
 
               <!-- Card 4: Voting Tips (new) -->
               <%= render "debates/show/partials/voting/sidebar/voting_tips" %>

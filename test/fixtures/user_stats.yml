@@ -1,11 +1,109 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/user_stats.yml
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+alice_stats:
+  user: alice
+  reputation: 245
+  rank: 1
+  claims_count: 4
+  wins_count: 2
+  avg_rating: 4.2
+  debates_count: 6
+  debates_participated: 6
+  community_favorites: 2
+  accepted_rebuttals: 1
+  moderator_highlights: 1
+  preferred_stance: Pro
+  strongest_category: Technology
+  awards:
+    winning_arguments: 2
+    community_favorites: 2
+    accepted_rebuttals: 1
+    moderator_highlights: 1
+  frequently_debated_topics:
+    Technology: 3
+    AI & Ethics: 2
+    Education: 1
+  last_calculated_at: <%= 1.hour.ago %>
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 1.hour.ago %>
+
+bob_stats:
+  user: bob
+  reputation: 180
+  rank: 2
+  claims_count: 3
+  wins_count: 1
+  avg_rating: 3.8
+  debates_count: 5
+  debates_participated: 5
+  community_favorites: 1
+  accepted_rebuttals: 2
+  moderator_highlights: 0
+  preferred_stance: Con
+  strongest_category: Programming
+  awards:
+    winning_arguments: 1
+    community_favorites: 1
+    accepted_rebuttals: 2
+    moderator_highlights: 0
+  frequently_debated_topics:
+    Programming: 2
+    Technology: 2
+    Education: 1
+  last_calculated_at: <%= 1.hour.ago %>
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 1.hour.ago %>
+
+carol_stats:
+  user: carol
+  reputation: 210
+  rank: 3
+  claims_count: 5
+  wins_count: 2
+  avg_rating: 4.0
+  debates_count: 7
+  debates_participated: 7
+  community_favorites: 3
+  accepted_rebuttals: 1
+  moderator_highlights: 0
+  preferred_stance: Pro
+  strongest_category: Science
+  awards:
+    winning_arguments: 2
+    community_favorites: 3
+    accepted_rebuttals: 1
+    moderator_highlights: 0
+  frequently_debated_topics:
+    Science: 3
+    AI & Ethics: 2
+    Education: 2
+  last_calculated_at: <%= 1.hour.ago %>
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 1.hour.ago %>
+
+dave_stats:
+  user: dave
+  reputation: 150
+  rank: 4
+  claims_count: 2
+  wins_count: 1
+  avg_rating: 3.5
+  debates_count: 4
+  debates_participated: 4
+  community_favorites: 0
+  accepted_rebuttals: 1
+  moderator_highlights: 1
+  preferred_stance: Balanced
+  strongest_category: Environment
+  awards:
+    winning_arguments: 1
+    community_favorites: 0
+    accepted_rebuttals: 1
+    moderator_highlights: 1
+  frequently_debated_topics:
+    Environment: 2
+    Politics: 1
+    Science: 1
+  last_calculated_at: <%= 1.hour.ago %>
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 1.hour.ago %>

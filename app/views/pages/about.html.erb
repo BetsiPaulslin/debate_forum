@@ -26,29 +26,29 @@
 
 <!-- Stats -->
 <section class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-  <div class="bg-surface border border-border rounded-xl p-5 text-center">
-    <div class="text-3xl font-bold text-gold"><%= @stats[:total_debates] %></div>
-    <div class="text-xs text-muted uppercase tracking-widest mt-1">Debates</div>
+  <div class="stat-card bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="number text-3xl font-bold text-gold"><%= @stats[:total_debates] %></div>
+    <div class="label text-xs text-muted uppercase tracking-widest mt-1">Debates</div>
   </div>
-  <div class="bg-surface border border-border rounded-xl p-5 text-center">
-    <div class="text-3xl font-bold text-gold"><%= @stats[:total_users] %></div>
-    <div class="text-xs text-muted uppercase tracking-widest mt-1">Users</div>
+  <div class="stat-card bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="number text-3xl font-bold text-gold"><%= @stats[:total_users] %></div>
+    <div class="label text-xs text-muted uppercase tracking-widest mt-1">Users</div>
   </div>
-  <div class="bg-surface border border-border rounded-xl p-5 text-center">
-    <div class="text-3xl font-bold text-gold"><%= @stats[:total_claims] %></div>
-    <div class="text-xs text-muted uppercase tracking-widest mt-1">Claims</div>
+  <div class="stat-card bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="number text-3xl font-bold text-gold"><%= @stats[:total_claims] %></div>
+    <div class="label text-xs text-muted uppercase tracking-widest mt-1">Claims</div>
   </div>
-  <div class="bg-surface border border-border rounded-xl p-5 text-center">
-    <div class="text-3xl font-bold text-gold"><%= @stats[:total_verdicts] %></div>
-    <div class="text-xs text-muted uppercase tracking-widest mt-1">Verdicts</div>
+  <div class="stat-card bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="number text-3xl font-bold text-gold"><%= @stats[:total_verdicts] %></div>
+    <div class="label text-xs text-muted uppercase tracking-widest mt-1">Verdicts</div>
   </div>
-  <div class="bg-surface border border-border rounded-xl p-5 text-center">
-    <div class="text-3xl font-bold text-gold"><%= @stats[:total_participants] %></div>
-    <div class="text-xs text-muted uppercase tracking-widest mt-1">Participants</div>
+  <div class="stat-card bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="number text-3xl font-bold text-gold"><%= @stats[:total_participants] %></div>
+    <div class="label text-xs text-muted uppercase tracking-widest mt-1">Participants</div>
   </div>
-  <div class="bg-surface border border-border rounded-xl p-5 text-center">
-    <div class="text-3xl font-bold text-gold"><%= @stats[:total_replies] %></div>
-    <div class="text-xs text-muted uppercase tracking-widest mt-1">Replies</div>
+  <div class="stat-card bg-surface border border-border rounded-xl p-5 text-center">
+    <div class="number text-3xl font-bold text-gold"><%= @stats[:total_replies] %></div>
+    <div class="label text-xs text-muted uppercase tracking-widest mt-1">Replies</div>
   </div>
 </section>
 

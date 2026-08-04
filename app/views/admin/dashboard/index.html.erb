@@ -8,19 +8,8 @@
 <div class="border-b border-border mb-6 flex gap-1 overflow-x-auto" 
      data-controller="admin-tabs">
   
-  <%= link_to admin_dashboard_tab_path(tab: "overview"), 
-      class: "tab-btn active", 
-      data: { 
-        admin_tabs_target: "tab", 
-        tab: "overview",
-        action: "click->admin-tabs#switch",
-        turbo_frame: "tab-content"
-      } do %>
-    Overview
-  <% end %>
-  
   <%= link_to admin_dashboard_tab_path(tab: "debates"), 
-      class: "tab-btn", 
+      class: "tab-btn active", 
       data: { 
         admin_tabs_target: "tab", 
         tab: "debates",
@@ -55,7 +44,7 @@
 
 <%# Turbo Frame for lazy loading %>
 <%= turbo_frame_tag "tab-content", 
-    src: admin_dashboard_tab_path(tab: params[:tab] || "overview"),
+    src: admin_dashboard_tab_path(tab: params[:tab] || "debates"),
     loading: :lazy do %>
   
   <div class="space-y-6 animate-pulse">

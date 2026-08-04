@@ -50,12 +50,12 @@
 
   <div>
     <%= f.label :discussion_duration, "Discussion Duration (hours)", class: "form-label" %>
-    <%= f.number_field :discussion_duration, value: 24, min: 1, max: 168, class: "form-input", required: true %>
+    <%= f.number_field :discussion_duration, min: 1, max: 168, class: "form-input", required: true %>
   </div>
 
   <div>
     <%= f.label :voting_duration, "Voting Duration (hours)", class: "form-label" %>
-    <%= f.number_field :voting_duration, value: 24, min: 1, max: 168, class: "form-input", required: true %>
+    <%= f.number_field :voting_duration, min: 1, max: 168, class: "form-input", required: true %>
   </div>
 
   <div class="md:col-span-2 flex items-center gap-3 pt-2">

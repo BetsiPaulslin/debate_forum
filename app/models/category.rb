@@ -1,16 +1,16 @@
 # app/models/category.rb
 class Category < ApplicationRecord
-  validates :name, presence: true
+  validates :name, presence: true, uniqueness: true
   validates :slug, presence: true, uniqueness: true
+  extend FriendlyId
+  friendly_id :slug_candidates, use: [ :slugged, :finders ]
 
   has_many :debates
 
-  # Optional: auto-generate slug from name
-  before_validation :generate_slug, if: -> { name.present? && slug.blank? }
-
-  private
-
-  def generate_slug
-    self.slug = name.parameterize
+  def slug_candidates
+    [
+      :name,
+      [ :name, :id ]
+    ]
   end
 end

@@ -32,6 +32,8 @@
       <%= render "shared/header" %>
       <%= render "shared/toast", message: "", type: "" %>
       <%= render "shared/confirmation_modal" %>
+      <%= render "shared/chat" %>
+      <div id="modal-container"></div>
     <% else %>
       <%= render "devise/shared/auth_nav" %>
     <% end %>

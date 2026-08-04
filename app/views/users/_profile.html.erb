@@ -111,16 +111,18 @@
         </div>
       </div>
 
-      <!-- Public Portfolio -->
-      <div class="mt-5 pt-5 border-t border-border/30">
-        <div class="text-xs text-muted">
-          Public Portfolio:
+      <% if @user&.username.present? %>
+        <!-- Public Portfolio -->
+        <div class="mt-5 pt-5 border-t border-border/30">
+          <div class="text-xs text-muted">
+            Public Portfolio:
 
-          <%= link_to user_profile_url(@user.username), user_profile_url(@user.username), class: "text-secondary font-mono", target: "_blank" %>
+            <%= link_to user_profile_url(@user.username), user_profile_url(@user.username), class: "text-secondary font-mono", target: "_blank" %>
 
-          <span class="text-muted ml-1">↗</span>
+            <span class="text-muted ml-1">↗</span>
+          </div>
         </div>
-      </div>
+      <% end %>
 
       <!-- Actions -->
       <div class="flex items-center gap-3 mt-5 pt-4 border-t border-border/30">

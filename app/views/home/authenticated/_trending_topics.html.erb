@@ -1,11 +1,11 @@
 <div class="card">
-  <div class="section-header">
+  <div class="section-header flex items-center justify-between">
     <h2>Trending Topics</h2>
-    <%= link_to debates_path(tag: "trending"), class: "btn btn-ghost text-xs text-muted hover:text-secondary transition-premium" do %>
-      More
-      <svg class="inline-block w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-      </svg>
+
+    <%= link_to debates_path(tag: "trending"),
+        class: "flex items-center gap-1 text-xs text-muted transition-premium hover:text-secondary" do %>
+      <span>More</span>
+      <%= icon "chevron-right", class: "h-4 w-4" %>
     <% end %>
   </div>
   

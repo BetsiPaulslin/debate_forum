@@ -1,11 +1,67 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/user_achievements.yml
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+alice_winning_argument:
+  user: alice
+  name: 🏆 Winning Argument
+  category: winning_argument
+  description: Your argument prevailed in a debate
+  metadata:
+    debate_count: 2
+  unlocked_at: <%= 5.days.ago %>
+  created_at: <%= 5.days.ago %>
+  updated_at: <%= 5.days.ago %>
+
+alice_community_favorite:
+  user: alice
+  name: ★ Community Favorite
+  category: community_favorite
+  description: Your argument was rated top by the community
+  metadata:
+    votes_count: 15
+  unlocked_at: <%= 7.days.ago %>
+  created_at: <%= 7.days.ago %>
+  updated_at: <%= 7.days.ago %>
+
+bob_accepted_rebuttal:
+  user: bob
+  name: ✓ Accepted Rebuttal
+  category: accepted_rebuttal
+  description: Successfully countered an opposing claim
+  metadata:
+    rebuttal_count: 2
+  unlocked_at: <%= 3.days.ago %>
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+carol_winning_argument:
+  user: carol
+  name: 🏆 Winning Argument
+  category: winning_argument
+  description: Your argument prevailed in a debate
+  metadata:
+    debate_count: 2
+  unlocked_at: <%= 4.days.ago %>
+  created_at: <%= 4.days.ago %>
+  updated_at: <%= 4.days.ago %>
+
+carol_community_favorite:
+  user: carol
+  name: ★ Community Favorite
+  category: community_favorite
+  description: Your argument was rated top by the community
+  metadata:
+    votes_count: 20
+  unlocked_at: <%= 6.days.ago %>
+  created_at: <%= 6.days.ago %>
+  updated_at: <%= 6.days.ago %>
+
+dave_moderator_highlight:
+  user: dave
+  name: ✦ Moderator Highlight
+  category: moderator_highlight
+  description: Recognized by moderators for quality
+  metadata:
+    highlight_count: 1
+  unlocked_at: <%= 2.days.ago %>
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>

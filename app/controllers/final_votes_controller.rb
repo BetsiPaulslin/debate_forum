@@ -4,7 +4,7 @@ class FinalVotesController < ApplicationController
     @debate = Debate.find(params[:debate_id])
 
     FinalVote.transaction do
-      params[:votes].each do |claim_id, vote|
+      params[:votes].present? && params[:votes].each do |claim_id, vote|
         FinalVote.find_or_initialize_by(
           user: current_user,
           claim_id: claim_id,
@@ -13,7 +13,6 @@ class FinalVotesController < ApplicationController
     end
 
     respond_to do |format|
-      format.turbo_stream
       format.html { redirect_to @debate, notice: "Votes submitted." }
     end
 
@@ -21,9 +20,9 @@ class FinalVotesController < ApplicationController
     respond_to do |format|
       format.turbo_stream do
         render turbo_stream: turbo_stream.replace(
-          "flash",
-          partial: "shared/flash",
-          locals: { alert: e.record.errors.full_messages.to_sentence }
+          "toast",
+          partial: "shared/toast",
+          locals: { message: e.record.errors.full_messages.to_sentence, type: "error" }
         ), status: :unprocessable_entity
       end
 

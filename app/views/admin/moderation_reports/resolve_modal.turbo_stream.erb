@@ -1,0 +1,5 @@
+<%# app/views/admin/moderation_reports/show.turbo_stream.erb %>
+
+<%= turbo_stream.append "modal-container" do %>
+  <%= render 'admin/moderation_reports/resolve_modal', report: @report %>
+<% end %>

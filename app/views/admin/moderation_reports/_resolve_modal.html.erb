@@ -1,0 +1,39 @@
+
+<div id="report-modal" 
+     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+     data-controller="modal"
+     data-modal-target="modal"
+     data-action="click->modal#closeOnOverlay keydown->modal#handleKeydown">
+  
+  <div class="bg-surface border border-border rounded-xl max-w-2xl w-full p-6">
+    <!-- Header with Title and Close -->
+    <div class="flex items-center justify-between border-b border-border pb-3 mb-4">
+      <h3 class="text-lg font-semibold text-primary">Resolve Report</h3>
+      <button data-action="click->modal#close" class="text-muted hover:text-secondary transition-colors p-1 rounded-lg hover:bg-surfaceAlt">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+     <%= form_with url: resolve_admin_moderation_report_path(@report), 
+        method: :patch,
+        data: { turbo: true },
+        class: "space-y-4" do |f| %>
+      
+      <div>
+        <label class="text-xs text-muted block mb-1.5">Resolution Notes</label>
+        <%= text_area_tag :resolution_notes, nil, 
+            rows: 3,
+            placeholder: "Add resolution notes...",
+            class: "w-full bg-bg border border-border rounded-md px-3 py-2 text-sm text-primary placeholder-muted focus:outline-none focus:border-gold/50 resize-none" %>
+        <p class="text-[10px] text-muted mt-1">Optional</p>
+      </div>
+      
+      <div class="flex gap-2">
+        <%= f.submit "Resolve", class: "btn btn-primary text-sm px-4 py-2" %>
+        <button type="button" data-action="click->modal#close" class="btn btn-secondary text-sm px-4 py-2">Cancel</button>
+      </div>
+    <% end %>
+    
+  </div>
+</div>

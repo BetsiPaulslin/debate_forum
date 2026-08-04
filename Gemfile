@@ -46,9 +46,15 @@ gem "devise", "~> 5.0"
 # SVG icon library with 300+ Heroicons for Rails views
 gem "heroicon", "~> 1.0"
 
-# Gemfile
+# Background job processing
 gem "sidekiq"
+
+# In-memory data store used by Sidekiq for job queues
 gem "redis", "~> 5.0"
+
+# Adds SEO-friendly slugs to URLs instead of numeric IDs
+gem "friendly_id", "~> 5.4.0"
+
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -62,13 +68,6 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
-
-  gem "reek"
-  gem "flay"
-  gem "rubocop", require: false
-  gem "rubocop-rails", require: false
-  gem "rails_best_practices"
-  gem "traceroute"
 end
 
 group :development do
@@ -80,6 +79,8 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem "mocha"
+  gem "rails-controller-testing"
 end
 
 gem "tailwindcss-rails", "~> 4.6"

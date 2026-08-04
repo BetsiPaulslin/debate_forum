@@ -11,7 +11,7 @@ module DebateResult
     pro_pct = total.zero? ? 50 : (totals[:pro] * 100.0 / total).round
     con_pct = 100 - pro_pct
 
-    {
+    result = {
       pro_score: totals[:pro],
       con_score: totals[:con],
       pro_percentage: pro_pct,
@@ -23,6 +23,8 @@ module DebateResult
       duration: total_duration_hours,
       community_verdict: verdict
     }
+    result[:winner_percentage] = result["#{result[:winner]}_percentage".to_sym]
+    result
   end
 
   def top_pro_claim
@@ -50,20 +52,28 @@ module DebateResult
   end
 
   def top_contributors(limit = 3)
-    User
-      .joins(:claims)
-      .left_joins(claims: :final_votes)
-      .where(claims: { debate_id: id })
-      .select(<<~SQL, FinalVote.scores[:excellent], FinalVote.scores[:good])
-        users.*,
-        COALESCE(SUM(final_votes.score), 0) AS contribution_score,
-        COUNT(final_votes.id) FILTER (WHERE final_votes.score = ?) AS excellent_ratings,
-        COUNT(final_votes.id) FILTER (WHERE final_votes.score = ?) AS good_ratings,
-        COUNT(claims.id) as claims_count
-      SQL
-      .group("users.id")
-      .order(Arel.sql("contribution_score DESC"))
-      .limit(limit)
+    select_sql = ActiveRecord::Base.send(
+      :sanitize_sql_array,
+      [
+        <<~SQL.squish,
+          users.*,
+          COALESCE(SUM(final_votes.score), 0) AS contribution_score,
+          COUNT(final_votes.id) FILTER (WHERE final_votes.score = ?) AS excellent_ratings,
+          COUNT(final_votes.id) FILTER (WHERE final_votes.score = ?) AS good_ratings,
+          COUNT(DISTINCT claims.id) AS claims_count
+        SQL
+        FinalVote.scores[:excellent],
+        FinalVote.scores[:good]
+      ]
+    )
+  User
+    .joins(:claims)
+    .left_joins(claims: :final_votes)
+    .where(claims: { debate_id: id })
+    .select(select_sql)
+    .group("users.id")
+    .order(Arel.sql("contribution_score DESC"))
+    .limit(limit)
   end
 
   def rating_breakdown

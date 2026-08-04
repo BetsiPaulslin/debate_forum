@@ -1,4 +1,4 @@
-<% if @debate.final_votes.present? %>
+<% if @debate.final_votes_for_user(current_user).present? %>
   <%#= render "debates/show/partials/voting/pending_voting_bar",f: f, total_arguments: @claims.size %>
   <%= render "debates/show/partials/voting/submitted_voting_bar",f: f, total_arguments: @claims.size %>
 <% else %>

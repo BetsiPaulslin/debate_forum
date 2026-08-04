@@ -1,0 +1,12 @@
+
+<div id=<%= dom_id(report)%>>
+<% if report.resolved? %>
+  <%= render "admin/moderation_reports/resolved_report_card", report: report%>
+<% elsif report.analyzed_by_ai?%>
+  <%= render "admin/moderation_reports/ai_reviewed_report_card", report: report%>
+<% else %>
+  <%= render "admin/moderation_reports/pending_report_card", report: report%>
+<% end %>
+  <!-- Resolved/Dismissed View -->
+ 
+</div>

@@ -31,7 +31,7 @@ class HomeController < ApplicationController
     @grouped_community_activities = @community_activities.group_by(&:group_date)
 
     # @user_stats = UserStatsService.new(current_user).stats
-    @user_stats = current_user&.user_stat
+    @user_stats = current_user&.user_stat || {}
 
     @upcoming_debates = Debate
       .where(phase: "upcoming")

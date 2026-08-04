@@ -56,14 +56,17 @@ refreshCounts() {
 }
 
 updateUI() {
-  debugger
   const pct = this.totalValue === 0
     ? 0
     : Math.round((this.ratedCount / this.totalValue) * 100)
 
-  this.progressBarTarget.style.width = `${pct}%`
-  this.progressLabelTarget.textContent =
-    `${this.ratedCount} / ${this.totalValue} rated`
+  if(this.hasProgressBarTarget){
+    this.progressBarTarget.style.width = `${pct}%`
+  }
+  if(this.hasProgressLabelTarget){
+    this.progressLabelTarget.textContent =
+      `${this.ratedCount} / ${this.totalValue} rated`
+  }
 
   this.percentageTarget.textContent = `${pct}% complete`
   this.remainingTarget.textContent =

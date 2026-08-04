@@ -1,11 +1,108 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/users.yml
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+alice:
+  username: alice_wonder
+  email: alice@example.com
+  first_name: Alice
+  last_name: Wonder
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'Password123!') %>
+  admin: false
+  active: true
+  interests: ["Technology", "AI", "Ethics"]
+  biography: Passionate about AI ethics and future tech.
+  contribution_philosophy: Seek truth through respectful debate.
+  notification_preferences:
+    debate_invitation: true
+    reply: true
+    mention: true
+    voting_phase: true
+    verdict_announcement: true
+    moderator_announcement: true
+    pending_reply: true
+    pending_vote: true
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+bob:
+  username: bob_constructor
+  email: bob@example.com
+  first_name: Bob
+  last_name: Builder
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'Password123!') %>
+  admin: false
+  active: true
+  interests: ["Programming", "Web Development", "Software Architecture"]
+  biography: Software engineer with 10 years of experience.
+  contribution_philosophy: Code is law, but debate refines it.
+  notification_preferences:
+    debate_invitation: true
+    reply: true
+    mention: true
+    voting_phase: true
+    verdict_announcement: true
+    moderator_announcement: true
+    pending_reply: true
+    pending_vote: true
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+carol:
+  username: carol_scientist
+  email: carol@example.com
+  first_name: Carol
+  last_name: Scientist
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'Password123!') %>
+  admin: false
+  active: true
+  interests: ["Science", "AI", "Research"]
+  biography: PhD in Computer Science, focusing on AI.
+  contribution_philosophy: Evidence-based arguments only.
+  notification_preferences:
+    debate_invitation: true
+    reply: true
+    mention: true
+    voting_phase: true
+    verdict_announcement: true
+    moderator_announcement: true
+    pending_reply: true
+    pending_vote: true
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+dave:
+  username: dave_moderator
+  email: dave@example.com
+  first_name: Dave
+  last_name: Moderator
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'Password123!') %>
+  admin: true
+  active: true
+  interests: ["Politics", "Philosophy", "Ethics"]
+  biography: Platform moderator and debate enthusiast.
+  contribution_philosophy: Fair and balanced moderation.
+  notification_preferences:
+    debate_invitation: true
+    reply: true
+    mention: true
+    voting_phase: true
+    verdict_announcement: true
+    moderator_announcement: true
+    pending_reply: true
+    pending_vote: true
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+ai_user:
+  username: ai_moderator
+  email: ai@debate-forum.com
+  first_name: AI
+  last_name: Moderator
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'Password123!') %>
+  admin: true
+  active: true
+  system_user: true
+  interests: ["AI", "Moderation", "System"]
+  biography: AI system account for automated moderation.
+  notification_preferences: {}
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>

@@ -1,10 +1,11 @@
 class UsersController < ApplicationController
+  before_action :authenticate_user!, only: [ :edit, :update, :remove_avatar ]
+  before_action :authorize_current_user!, only: [ :edit, :update, :remove_avatar ]
+  before_action :set_user, only: [ :edit, :update, :remove_avatar ]
   def edit
-    @user = current_user
   end
 
   def update
-    @user = User.find(params[:id])
     if @user.update(user_params)
       flash.now[:notice] = "Profile updated successfully."
 
@@ -13,7 +14,24 @@ class UsersController < ApplicationController
         format.html { redirect_to edit_user_path(@user), notice: "Profile updated." }
       end
     else
-      render :edit, status: :unprocessable_entity
+      respond_to do |format|
+        format.turbo_stream do
+          flash.now[:alert] = @user.errors.full_messages.join(", ")
+
+          render turbo_stream: turbo_stream.replace(
+            "toast",
+            partial: "shared/toast",
+            locals: {
+              message: "Unable to update profile. Due to: #{@user.errors.full_messages.join(", ")}",
+              type: "error"
+            }
+          ), status: :unprocessable_entity
+        end
+        format.html do
+          flash.now[:alert] = @user.errors.full_messages.join(", ")
+          render :edit, status: :unprocessable_entity
+        end
+      end
     end
   end
 
@@ -22,18 +40,46 @@ class UsersController < ApplicationController
 
     @available =
       username.present? &&
-      !User.exists?(username: username)
+      username.length >= 3 &&
+      !User.find_by(username: username.downcase)
 
     @username = username
 
-    render :username_status
+    respond_to do |format|
+      format.turbo_stream
+      format.html do
+        if username.length < 3
+          flash.now[:alert] = "Username must be at least 3 characters."
+        elsif @available
+          flash.now[:notice] = "Username is available"
+        else
+          flash.now[:alert] = "User name already taken"
+        end
+
+        render "devise/registrations/new", status: :unprocessable_entity
+      end
+    end
   end
 
   def remove_avatar
-    @user = User.find(params[:id])
-    @user.avatar.purge
-
-    render :update
+    if @user.avatar.purge.nil?
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to edit_user_path(@user), notice: "Profile Picture removed." }
+      end
+    else
+      respond_to do |format|
+        render turbo_stream: turbo_stream.replace(
+            "toast",
+            partial: "shared/toast",
+            locals: {
+              message: "Unable to update remove profile picture",
+              type: "error"
+            }
+          ), status: :unprocessable_entity
+        format.html { render :edit, alert: "Unable to remove profile picture" }
+      end
+    end
   end
 
   def contributor
@@ -46,9 +92,11 @@ class UsersController < ApplicationController
 
     @stats = @user.stats
     @achievements = @user.user_achievements
+    @awards = @stats.awards
     @featured_contributions = @user.claims.includes(:debate, :discussion_votes).limit(5)
     @debate_history = @user.debates.order(created_at: :desc).limit(10)
     @is_own_profile = user_signed_in? && current_user == @user
+    @frequently_debated_topics = @user.frequently_debated_topics
 
     render :contributor
   end
@@ -75,22 +123,9 @@ class UsersController < ApplicationController
     @user = User.find(params[:id])
   end
 
-  def calculate_awards(user)
-    {
-      winning_arguments: user.claims.joins(:debate).where(debates: { phase: "verdict" }).count,
-      community_favorites: user.claims.where("discussion_votes_count >= ?", 10).count,
-      accepted_rebuttals: user.claims.where(stance: "con").count,
-      moderator_highlights: user.claims.where("discussion_votes_count >= ?", 20).count
-    }
-  end
+  def authorize_current_user!
+    return if current_user.admin? || current_user.id == params[:id]
 
-  def frequently_debated_topics(user)
-    user.claims
-        .joins(debate: :category)
-        .group("categories.name")
-        .count
-        .sort_by { |_, count| -count }
-        .first(6)
-        .to_h
+    redirect_to root_path, alert: "You are not authorized to access this page."
   end
 end

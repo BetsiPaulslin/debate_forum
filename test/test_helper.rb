@@ -1,6 +1,7 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
+require "mocha/minitest"
 
 module ActiveSupport
   class TestCase
@@ -11,5 +12,13 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
+
+    def sign_in(user)
+      post session_url, params: { email: user.email, password: "Password123!" }
+    end
+
+    def sign_out
+      delete session_url
+    end
   end
 end

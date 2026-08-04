@@ -1,11 +1,91 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/user_activities.yml
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+alice_created_debate:
+  user: alice
+  activity_type: debate_created
+  source_type: Debate
+  source_id: ai_debate
+  title: Should AI replace software engineers?
+  subtitle: Created a new debate
+  metadata:
+    debate_id: ai_debate
+    debate_title: Should AI replace software engineers?
+  created_at: <%= 30.days.ago %>
+  updated_at: <%= 30.days.ago %>
+
+bob_submitted_claim:
+  user: bob
+  activity_type: claim_submitted
+  source_type: Claim
+  source_id: claim_job_displacement
+  title: Massive job displacement inevitable
+  subtitle: Submitted a claim
+  metadata:
+    debate_id: ai_debate
+    debate_title: Should AI replace software engineers?
+  created_at: <%= 29.days.ago %>
+  updated_at: <%= 29.days.ago %>
+
+alice_replied:
+  user: alice
+  activity_type: reply
+  source_type: Reply
+  source_id: reply_ai_agree
+  title: AI will augment, not replace
+  subtitle: Replied to a claim
+  metadata:
+    claim_id: claim_ai_augment
+    debate_id: ai_debate
+  created_at: <%= 28.days.ago %>
+  updated_at: <%= 28.days.ago %>
+
+carol_voted:
+  user: carol
+  activity_type: vote_cast
+  source_type: FinalVote
+  source_id: carol_final_vote_ai_augment
+  title: Voted in debate
+  subtitle: Cast a vote
+  metadata:
+    debate_id: ai_debate
+  created_at: <%= 6.days.ago %>
+  updated_at: <%= 6.days.ago %>
+
+dave_won_debate:
+  user: dave
+  activity_type: debate_won
+  source_type: Debate
+  source_id: climate_debate
+  title: Climate Change - Is it too late?
+  subtitle: Won the debate
+  metadata:
+    debate_id: climate_debate
+    debate_title: Climate Change - Is it too late?
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+
+alice_joined_debate:
+  user: alice
+  activity_type: debate_joined
+  source_type: Debate
+  source_id: ubi_debate
+  title: Is Universal Basic Income the solution?
+  subtitle: Joined debate
+  metadata:
+    debate_id: ubi_debate
+    debate_title: Is Universal Basic Income the solution?
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+bob_claim_won:
+  user: bob
+  activity_type: claim_won
+  source_type: Claim
+  source_id: claim_job_displacement
+  title: Massive job displacement inevitable
+  subtitle: Winning claim
+  metadata:
+    debate_id: ai_debate
+    debate_title: Should AI replace software engineers?
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>

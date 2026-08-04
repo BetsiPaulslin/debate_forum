@@ -12,7 +12,7 @@ class DiscussionVotesController < ApplicationController
       respond_to do |format|
         format.html { redirect_to debate_path(@claim.debate), notice: "Vote recorded!" }
         format.turbo_stream { render "discussion_votes/update_vote_turbo_stream" }
-        format.json { render json: { success: true, vote_value: @vote.up? ? 1 : -1, total_votes: @claim.total_votes } }
+        format.json { render json: { success: true, vote_value: @vote.up? ? 1 : -1, total_votes: @claim.total_discussion_votes } }
       end
     else
       respond_to do |format|
@@ -27,7 +27,7 @@ class DiscussionVotesController < ApplicationController
       respond_to do |format|
         format.html { redirect_to debate_path(@claim.debate), notice: "Vote updated!" }
         format.turbo_stream { render "discussion_votes/update_vote_turbo_stream" }
-        format.json { render json: { success: true, vote_value: @vote.up? ? 1 : -1, total_votes: @claim.total_votes } }
+        format.json { render json: { success: true, vote_value: @vote.up? ? 1 : -1, total_votes: @claim.total_discussion_votes } }
       end
     else
       respond_to do |format|
@@ -42,7 +42,7 @@ class DiscussionVotesController < ApplicationController
       respond_to do |format|
         format.html { redirect_to debate_path(@claim.debate), notice: "Vote removed!" }
         format.turbo_stream
-        format.json { render json: { success: true, total_votes: @claim.total_votes } }
+        format.json { render json: { success: true, total_votes: @claim.total_discussion_votes } }
       end
     else
       respond_to do |format|

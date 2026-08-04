@@ -20,10 +20,6 @@ module DebatesHelper
   def verdict_winner(debate)
     verdict = debate.verdict_summary
     winner = verdict[:winner].to_s.capitalize
-    if winner == "Pro"
-      "#{winner} #{verdict[:pro_percentage]}%"
-    else
-      "#{winner} #{verdict[:con_percentage]}%"
-    end
+    "#{winner} #{verdict[:winner_percentage]}%"
   end
 end

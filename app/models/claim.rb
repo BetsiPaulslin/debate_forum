@@ -5,6 +5,7 @@ class Claim < ApplicationRecord
   has_many :discussion_votes, dependent: :destroy
   has_many :final_votes, dependent: :destroy
   has_many :replies, dependent: :destroy
+  has_many :moderation_reports, as: :reportable
 
   after_save :update_user_stats
   after_destroy :update_user_stats
@@ -93,6 +94,10 @@ class Claim < ApplicationRecord
     return 0 if ratings_count.zero?
 
     ((final_votes.excellent.count.to_f / ratings_count) * 100).round
+  end
+
+  def is_reported?
+    moderation_reports.where(status: "resolved", action_taken: [ "ban_user", "suspend_user", "warn_user" ]).present?
   end
 
   private

@@ -1,4 +1,4 @@
-<% last_submitted_at = @debate.final_votes.order(updated_at: :desc).first%>
+<% last_submitted_at = @debate.final_votes_for_user(current_user).order(updated_at: :desc).first%>
 <div id="submittedVoteStickyBar" class="sticky-bottom-bar visible">
     <div class="flex items-center gap-4 text-sm flex-1 min-w-0">
         <span class="text-green-400 font-medium">✓</span>

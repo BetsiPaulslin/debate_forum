@@ -1,6 +1,7 @@
 <div id="toast"
      class="toast <%= type %>"
-     data-controller="toast">
+     data-controller="toast"
+     data-action="clipboard:copied@document->toast#show">
   <span class="highlight" data-toast-target="message"><%= message %></span>
 </div>
 

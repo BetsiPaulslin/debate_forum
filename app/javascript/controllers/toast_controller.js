@@ -18,4 +18,20 @@ export default class extends Controller {
   disconnect() {
     clearTimeout(this.timeout)
   }
+
+  show(event) {
+    const { message, type } = event.detail
+
+    this.messageTarget.textContent = message
+
+    this.element.classList.remove("success", "error")
+    this.element.classList.add(type)
+    this.element.classList.add("show")
+
+    clearTimeout(this.timeout)
+
+    this.timeout = setTimeout(() => {
+      this.element.classList.remove("show")
+    }, 3000)
+  }
 }
