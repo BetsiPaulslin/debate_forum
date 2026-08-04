@@ -47,7 +47,6 @@ A full-featured debate platform built with Ruby on Rails 8 where users can creat
 - Sidekiq - Background jobs
 - Devise - Authentication
 - FriendlyId - SEO-friendly slugs
-- Kaminari - Pagination
 
 ### Frontend
 - Hotwire Turbo - Real-time updates
@@ -299,19 +298,6 @@ test/                   # Minitest tests
 | `OllamaService` | Interfaces with local LLM |
 | `TrendingTagsService` | Computes trending debate tags |
 | `DebateVerdictService` | AI verdict generation |
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Write tests for your changes
-4. Commit your changes (`git commit -m 'Add amazing feature'`)
-5. Push to the branch (`git push origin feature/amazing-feature`)
-6. Open a Pull Request
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details
 
 ## Acknowledgments
 
