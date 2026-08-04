@@ -219,9 +219,8 @@ class ReportsControllerTest < ActionDispatch::IntegrationTest
       details: "Test details."
     }
 
-    assert_raises(NameError) do
-      post reports_path, params: report_params
-    end
+    post reports_path, params: report_params
+    assert_response :bad_request
   end
 
   test "should handle report creation failure" do

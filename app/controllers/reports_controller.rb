@@ -3,6 +3,11 @@
 class ReportsController < ApplicationController
   before_action :authenticate_user!
 
+  REPORTABLE_TYPES = {
+    "Claim" => Claim,
+    "Reply" => Reply
+  }.freeze
+
   def modal
     @reportable_type = params[:reportable_type]
     @reportable_id = params[:reportable_id]
@@ -14,7 +19,9 @@ class ReportsController < ApplicationController
   end
 
   def create
-    reportable = params[:reportable_type].constantize.find(params[:reportable_id])
+    reportable = REPORTABLE_TYPES.fetch(params[:reportable_type]) do
+      raise ActionController::BadRequest, "Invalid reportable type"
+    end.find(params[:reportable_id])
 
     @report = ModerationReport.report_by_user!(
       current_user,

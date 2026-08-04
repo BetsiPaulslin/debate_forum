@@ -17,7 +17,6 @@ class FinalVotesController < ApplicationController
     end
 
   rescue ActiveRecord::RecordInvalid => e
-    pp e
     respond_to do |format|
       format.turbo_stream do
         render turbo_stream: turbo_stream.replace(

@@ -52,7 +52,7 @@ class DiscussionVotesControllerTest < ActionDispatch::IntegrationTest
   test "should create vote with turbo_stream format" do
     DiscussionVote.where(user: @user, claim: @claim).destroy_all
 
-    post debate_claim_discussion_vote_path(@debate, @claim), 
+    post debate_claim_discussion_vote_path(@debate, @claim),
          params: { discussion_vote: { vote_value: "up" } },
          headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
@@ -63,7 +63,7 @@ class DiscussionVotesControllerTest < ActionDispatch::IntegrationTest
   test "should create vote with json format" do
     DiscussionVote.where(user: @user, claim: @claim).destroy_all
 
-    post debate_claim_discussion_vote_path(@debate, @claim), 
+    post debate_claim_discussion_vote_path(@debate, @claim),
          params: { discussion_vote: { vote_value: "up" } },
          as: :json
 
@@ -120,7 +120,7 @@ class DiscussionVotesControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to debate_path(@debate)
     assert_equal "Vote updated!", flash[:notice]
-    
+
     vote.reload
     assert vote.down?
   end
@@ -128,7 +128,7 @@ class DiscussionVotesControllerTest < ActionDispatch::IntegrationTest
   test "should update vote with turbo_stream format" do
     vote = DiscussionVote.find_or_create_by(user: @user, claim: @claim) { |v| v.vote_value = "up" }
 
-    patch debate_claim_discussion_vote_path(@debate, @claim), 
+    patch debate_claim_discussion_vote_path(@debate, @claim),
           params: { discussion_vote: { vote_value: "down" } },
           headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
@@ -139,7 +139,7 @@ class DiscussionVotesControllerTest < ActionDispatch::IntegrationTest
   test "should update vote with json format" do
     vote = DiscussionVote.find_or_create_by(user: @user, claim: @claim) { |v| v.vote_value = 1 }
 
-    patch debate_claim_discussion_vote_path(@debate, @claim), 
+    patch debate_claim_discussion_vote_path(@debate, @claim),
           params: { discussion_vote: { vote_value: -1 } },
           as: :json
 

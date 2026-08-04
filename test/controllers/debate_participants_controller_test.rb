@@ -31,7 +31,7 @@ class DebateParticipantsControllerTest < ActionDispatch::IntegrationTest
     DebateParticipant.where(user: @user, debate: @debate).destroy_all
 
     post join_debate_path(@debate), headers: { "Accept" => "text/vnd.turbo-stream.html" }
-    
+
     assert_response :success
     assert_equal "text/vnd.turbo-stream.html", response.media_type
   end
@@ -39,11 +39,11 @@ class DebateParticipantsControllerTest < ActionDispatch::IntegrationTest
   test "should record user activity when joining" do
     # Stub the service
     UserActivityService.stubs(:record_debate_joined).returns(true)
-    
+
     DebateParticipant.where(user: @user, debate: @debate).destroy_all
 
     UserActivityService.expects(:record_debate_joined).with(@user, @debate).once
-    
+
     post join_debate_path(@debate)
   end
 
@@ -90,7 +90,7 @@ class DebateParticipantsControllerTest < ActionDispatch::IntegrationTest
     DebateParticipant.find_or_create_by(user: @user, debate: @debate)
 
     delete leave_debate_path(@debate), headers: { "Accept" => "text/vnd.turbo-stream.html" }
-    
+
     assert_response :success
     assert_equal "text/vnd.turbo-stream.html", response.media_type
   end
